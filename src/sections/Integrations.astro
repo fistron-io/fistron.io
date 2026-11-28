@@ -9,6 +9,7 @@ const all = await list("integrations");
 const groups = [
   { status: "available" as const, items: all.filter((i) => i.status === "available") },
   { status: "in-development" as const, items: all.filter((i) => i.status === "in-development") },
+  { status: "planned" as const, items: all.filter((i) => i.status === "planned") },
 ].filter((g) => g.items.length > 0);
 ---
 
@@ -49,8 +50,13 @@ const groups = [
     background: var(--surface-card);
     border: 1px solid var(--color-control);
   }
-  .in-development li {
+  .in-development li,
+  .planned li {
     border: 1px dashed var(--color-dashed);
     color: var(--color-ink-2);
+  }
+  /* planned: nothing is built yet, so its chips are the quietest */
+  .planned li {
+    color: var(--color-muted);
   }
 </style>

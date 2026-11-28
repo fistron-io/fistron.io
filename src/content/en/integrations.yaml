@@ -1,9 +1,13 @@
-# status: available | in-development
+# status: available | in-development | planned
+- { id: github, name: "GitHub pull requests, issues and Projects", status: available }
+- { id: gitlab, name: "GitLab merge requests and issues", status: available }
 - { id: kubernetes, name: "Kubernetes via MCP", status: available }
 - { id: http-tls, name: "HTTP and TLS probe", status: available }
 - { id: junit, name: "JUnit XML", status: available }
 - { id: ci-logs, name: "CI logs and diffs", status: available }
-- { id: llm, name: "OpenAI-compatible LLMs", status: available }
+- { id: llm, name: "OpenAI-compatible LLMs (a cloud API, a gateway, vLLM, Ollama)", status: available }
+- { id: anthropic, name: "Anthropic's Messages API", status: available }
+- { id: bedrock, name: "Amazon Bedrock", status: available }
 - { id: holmesgpt, name: "HolmesGPT investigation", status: available }
 - { id: diff-cover, name: "diff-cover", status: available }
 - { id: coverage-py, name: "coverage.py with test contexts", status: available }
@@ -20,3 +24,5 @@
 - { id: opentelemetry, name: "OpenTelemetry", status: in-development }
 - { id: tcms, name: "Test management systems", status: in-development }
 - { id: opa, name: "OPA policies", status: in-development }
+- { id: managed-models, name: "Fistron Managed models", status: in-development }
+- { id: sovereign-llm, name: "Fistron Sovereign LLM, hosted in the EU", status: planned }

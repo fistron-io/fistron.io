@@ -1,96 +1,98 @@
 # Native CI support, separate from generic file-based evidence ingestion.
-# A candidate is not an implemented integration or a promised delivery date.
+# support: available (the adapter is there), limited (some features only) or
+# planned (on the roadmap, no adapter yet and no date; pilots decide the order).
+# The guide's Supported platforms says what works on each, feature by feature.
 - id: gitlab-ci
   name: "GitLab CI"
   logo: "gitlab"
   support: available
   label: "Available now"
   featured: true
-  detail: "Import failed jobs, read merge requests and test reports, run Fistron in CI and optionally re-run a failed job under policy."
+  detail: "Import and investigate failed jobs, read merge requests and their test reports, run Fistron in your pipeline, start a test or staging pipeline for each merge request and re-run a failed job under your policy."
 - id: github-actions
   name: "GitHub Actions"
   logo: "githubactions"
   support: available
   label: "Available now"
   featured: true
-  detail: "Import failed jobs, read pull requests, job logs and JUnit artifacts, run Fistron in a workflow after a failed run and assess pull requests. Job re-runs are not implemented."
+  detail: "Import and investigate failed jobs, read pull requests, job logs and JUnit and Cucumber artifacts, run Fistron in a workflow, review pull requests and start a test or staging workflow for each pull request. Re-running a failed job is not implemented."
 - id: jenkins
   name: "Jenkins"
   logo: "jenkins"
-  support: limited
-  label: "Limited · read-only, and CI changes"
+  support: available
+  label: "Available now"
   featured: true
-  detail: "Read-only today, through the REST API or the Jenkins MCP Server plugin: the CI history with test reports and the case of a failed build. The test tiers' change of a declarative Jenkinsfile is proposed as a pull or merge request, checked by your Jenkins' own linter if you allow it. Running Fistron as a Jenkins job and re-running builds are not implemented."
+  detail: "Through the REST API or the Jenkins MCP Server plugin: the Daily CI review, the CI history with test reports, a failed build's analysis and investigation, Fistron as a stage of your Jenkinsfile and a test or staging job started for each pull request. The test tiers' change of a Jenkinsfile is proposed as a pull or merge request. Re-running a failed build is not implemented."
 - id: azure-pipelines
   name: "Azure DevOps Pipelines"
   logo: "azuredevops"
-  support: candidate
-  label: "Candidate · no adapter yet"
+  support: planned
+  label: "Planned"
   featured: true
-  detail: "Build, repository and test-result integration is a roadmap candidate, to be scoped with pilot teams."
+  detail: "Builds, the repository and test results, to be scoped with pilot teams."
 - id: bitbucket
   name: "Bitbucket Pipelines"
   logo: "bitbucket"
-  support: candidate
-  label: "Candidate · no adapter yet"
+  support: planned
+  label: "Planned"
   detail: "Pipeline logs and test artifacts."
 - id: circleci
   name: "CircleCI"
   logo: "circleci"
-  support: candidate
-  label: "Candidate · no adapter yet"
+  support: planned
+  label: "Planned"
   detail: "Pipelines, job logs and stored test results."
 - id: aws
   name: "AWS CodeBuild / CodePipeline"
   logo: "aws"
-  support: candidate
-  label: "Candidate · no adapter yet"
+  support: planned
+  label: "Planned"
   detail: "Build evidence and CodeBuild test reports."
 - id: google-cloud-build
   name: "Google Cloud Build"
   logo: "googlecloud"
-  support: candidate
-  label: "Candidate · no adapter yet"
+  support: planned
+  label: "Planned"
   detail: "Build logs and JUnit artifacts."
 - id: teamcity
   name: "TeamCity"
   logo: "teamcity"
-  support: candidate
-  label: "Candidate · no adapter yet"
+  support: planned
+  label: "Planned"
   detail: "Builds and per-test results."
 - id: buildkite
   name: "Buildkite"
   logo: "buildkite"
-  support: candidate
-  label: "Candidate · no adapter yet"
+  support: planned
+  label: "Planned"
   detail: "Builds, jobs, logs and Test Engine results."
 - id: tekton
   name: "Tekton"
   logo: "tekton"
-  support: candidate
-  label: "Candidate · no adapter yet"
+  support: planned
+  label: "Planned"
   detail: "Kubernetes-native runs, pod logs and artifacts."
 - id: argo
   name: "Argo Workflows"
   logo: "argo"
-  support: candidate
-  label: "Candidate · no adapter yet"
+  support: planned
+  label: "Planned"
   detail: "Kubernetes-native workflows, pod logs and artifacts."
 - id: travis
   name: "Travis CI"
   logo: "travisci"
-  support: candidate
-  label: "Candidate · no adapter yet"
+  support: planned
+  label: "Planned"
   detail: "Build logs and test artifacts."
 - id: drone
   name: "Drone"
   logo: "drone"
-  support: candidate
-  label: "Candidate · no adapter yet"
+  support: planned
+  label: "Planned"
   detail: "Pipeline logs and test artifacts."
 - id: woodpecker
   name: "Woodpecker CI"
   logo: "woodpecker"
-  support: candidate
-  label: "Candidate · no adapter yet"
+  support: planned
+  label: "Planned"
   detail: "Pipeline logs and test artifacts."

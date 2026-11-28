@@ -4,25 +4,27 @@ import Coffee from "./Coffee.astro";
 import Working from "./Working.astro";
 
 /** "Available now" (the status icon passed, and Fištrónek having his coffee
- * beside it) or "In development" (running, and Fištrónek at work beside it).
+ * beside it), "In development" (running, and Fištrónek at work beside it) or
+ * "Planned" (pending, without a crow: nothing is being built yet).
  * The status icon stays and does not move; only the crow does.
  * With ``href``, a link: to where the feature is described (its page of the guide). */
 interface Props {
-  status: "available" | "in-development";
+  status: "available" | "in-development" | "planned";
   tone?: "light" | "dark";
   href?: string;
   title?: string; // what the link opens
 }
 const { status, tone = "light", href, title } = Astro.props;
 const available = status === "available";
-const label = available ? "Available now" : "In development";
+const planned = status === "planned";
+const label = available ? "Available now" : planned ? "Planned" : "In development";
 const Tag = href ? "a" : "span";
 ---
 
 <Tag class:list={["badge", tone, available ? "available" : "pending"]} href={href} title={title}>
-  <StatusIcon state={available ? "passed" : "running"} size={14} />
+  <StatusIcon state={available ? "passed" : planned ? "pending" : "running"} size={14} />
   {label}
-  {available ? <Coffee size={28} /> : <Working size={28} />}
+  {available ? <Coffee size={28} /> : planned ? null : <Working size={28} />}
 </Tag>
 
 <style>

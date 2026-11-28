@@ -89,10 +89,11 @@ dogfood:
 
 platforms:
   title: "Your CI. One quality control plane."
-  intro: "Fistron is built around evidence, so teams can keep their CI platforms. GitLab CI and GitHub Actions are the implemented adapters. Here is exactly what works today and what is being considered next."
-  note: "GitLab CI and GitHub Actions have native CI adapters today; re-running a failed job works on GitLab only. Jenkins is read today (the CI history and failed builds), and the test tiers' change of a Jenkinsfile is proposed as a request. Running in Jenkins and Azure DevOps are the likely next candidates; pilot needs determine the order."
-  linkLabel: "Explore more platform candidates"
-  caption: "These platforms are listed in the roadmap for evaluation. No native adapters or delivery dates are committed. Descriptions show the intended evidence sources."
+  intro: "Fistron is built around evidence, so teams can keep their CI platforms. GitHub Actions, GitLab CI and Jenkins are available now; twelve more are planned. Here is exactly what works today and what comes next."
+  note: "GitHub Actions, GitLab CI and Jenkins have native adapters today, and Fistron runs in each of their pipelines; the Daily CI review reads Jenkins, and re-running a failed job works on GitLab only. The planned platforms follow in the order pilot teams need them."
+  secondaryCta: "Every platform, code host, tracker and model, and what works on each: Supported platforms in the guide"
+  linkLabel: "Explore the planned platforms"
+  caption: "Planned: on the roadmap, without a native adapter yet and without a date. Descriptions show the evidence each is to read."
   paragraphs:
     - "Already have the artifacts? Fistron can analyse supplied CI logs, diffs and JUnit files without a native platform adapter. This does not include automatic collection, CI setup or job re-runs on those platforms."
     - "Using more than one CI? Tell us which workflow needs evidence first."

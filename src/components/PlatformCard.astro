@@ -6,8 +6,8 @@ interface Props {
   platform: CollectionEntry<"platforms">["data"];
 }
 const { platform } = Astro.props;
-/** Supported, supported with limits, or a candidate not yet tried. */
-const STATE = { available: "passed", limited: "warning", candidate: "pending" } as const;
+/** Supported, supported with limits, or planned without an adapter yet. */
+const STATE = { available: "passed", limited: "warning", planned: "pending" } as const;
 ---
 
 <li class:list={["platform", platform.support]}>

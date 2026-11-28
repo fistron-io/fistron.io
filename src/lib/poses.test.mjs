@@ -44,12 +44,13 @@ test("the pages Martin named have their pose", () => {
 });
 
 // Decided 2026-11-14: coffee beside "Available now", the pair of working beside
-// "In development", the same size and place; the status icon stays.
+// "In development", the same size and place; the status icon stays. "Planned"
+// (2026-11-28, the supported platforms): no crow, nothing is being built yet.
 test("everything available now has Fištrónek with his coffee beside it", () => {
   assert.equal(AVAILABLE_NOW, "coffee");
   const badge = read("../components/StatusBadge.astro");
-  assert.match(badge, /\{available \? <Coffee size=\{28\} \/> : <Working size=\{28\} \/>\}/);
-  assert.match(badge, /<StatusIcon state=\{available \? "passed" : "running"\}/);
+  assert.match(badge, /\{available \? <Coffee size=\{28\} \/> : planned \? null : <Working size=\{28\} \/>\}/);
+  assert.match(badge, /<StatusIcon state=\{available \? "passed" : planned \? "pending" : "running"\}/);
   assert.match(read("../pages/pricing.astro"), /m\.state === "available" && <Coffee size=\{26\} \/>/);
 });
 

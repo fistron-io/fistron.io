@@ -22,7 +22,7 @@ function orderedList(name: string) {
 
 /** Every feature shown on the site is either available now (also while it is
  * being validated) or in development. */
-const status = z.enum(["available", "in-development"]);
+const status = z.enum(["available", "in-development", "planned"]);
 
 /** A roadmap stage's own state, and each of its milestones'. */
 const stageStatus = z.enum(["implemented", "in-development", "planned"]);
@@ -243,7 +243,7 @@ const platforms = defineCollection({
     order,
     name: z.string(),
     logo: z.string().regex(/^[a-z0-9-]+$/),
-    support: z.enum(["available", "limited", "candidate"]),
+    support: z.enum(["available", "limited", "planned"]),
     label: z.string(),
     detail: z.string(),
     featured: z.boolean().default(false),

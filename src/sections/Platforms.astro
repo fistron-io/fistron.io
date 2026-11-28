@@ -4,6 +4,7 @@ import Section from "../components/Section.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import PlatformCard from "../components/PlatformCard.astro";
 import Fistronek from "../components/Fistronek.astro";
+import { site } from "../config/site";
 
 const copy = await section("platforms");
 const platforms = await list("platforms");
@@ -23,6 +24,11 @@ const platforms = await list("platforms");
     {platforms.filter((p) => p.featured).map((platform) => <PlatformCard platform={platform} />)}
   </ul>
   <p class="note">{copy.note}</p>
+  {copy.secondaryCta && (
+    <p class="note">
+      <a href={`${site.services.docs.url}/supported-platforms/`}>{copy.secondaryCta}</a>
+    </p>
+  )}
   <details class="more">
     <summary>{copy.linkLabel}</summary>
     <p class="caption">{copy.caption}</p>
