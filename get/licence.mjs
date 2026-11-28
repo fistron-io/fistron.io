@@ -4,13 +4,19 @@
 // of the core's licences; it is verified here as the core verifies it
 // (src/licence.rs of fistron-core): its issuer and audience, its validity
 // period, and for a trial key's licence the plan trial. The free licence
-// bundled with every core gives no download.
+// bundled with every core gives no download. An online key (fistron-account's,
+// Fistron ADR 0152 point 4: a licence bought by card, a trial, the licence of
+// one CI run) is trusted as the core trusts it, for the plans trial,
+// individual and team only, and the licence says so (`online`): the
+// air-gapped bundle and the control plane's image are not for those.
 
 const HEADER = "v4.public.";
 const IMPLICIT_ASSERTION = new TextEncoder().encode("fistron-core licence v1");
 const ISSUER = "fistron";
 const AUDIENCE = "fistron-core";
 const PLANS = ["trial", "individual", "team", "business", "enterprise"];
+// what an online key may sign (fistron-core's src/keys.rs, ONLINE_KEYS)
+const ONLINE_PLANS = ["trial", "individual", "team"];
 
 function fromBase64url(text) {
   if (!/^[A-Za-z0-9_-]*$/.test(text)) throw new Error("not base64url");
@@ -73,7 +79,7 @@ async function verified(token, keys) {
   const signature = body.slice(body.length - 64);
   const signed = pae(new TextEncoder().encode(HEADER), message, footer, IMPLICIT_ASSERTION);
   for (const key of keys) {
-    if (await verifies(key.bytes, signed, signature)) return { payload: message, trial: key.trial };
+    if (await verifies(key.bytes, signed, signature)) return { payload: message, trial: key.trial, online: key.online };
   }
   return null;
 }
@@ -91,10 +97,11 @@ function at(text) {
  * `{ok: true, licence}` or `{ok: false, reason}`; the reason never repeats
  * the token.
  */
-export async function checkLicence(token, { releaseKeys = [], trialKeys = [], now = Date.now() } = {}) {
+export async function checkLicence(token, { releaseKeys = [], trialKeys = [], onlineKeys = [], now = Date.now() } = {}) {
   const keys = [
-    ...releaseKeys.map((k) => ({ bytes: publicKeyBytes(k), trial: false })),
-    ...trialKeys.map((k) => ({ bytes: publicKeyBytes(k), trial: true })),
+    ...releaseKeys.map((k) => ({ bytes: publicKeyBytes(k), trial: false, online: false })),
+    ...trialKeys.map((k) => ({ bytes: publicKeyBytes(k), trial: true, online: false })),
+    ...onlineKeys.map((k) => ({ bytes: publicKeyBytes(k), trial: false, online: true })),
   ];
   const found = typeof token === "string" ? await verified(token.trim(), keys) : null;
   if (found === null) return { ok: false, reason: "not a licence signed by Fistron" };
@@ -114,12 +121,16 @@ export async function checkLicence(token, { releaseKeys = [], trialKeys = [], no
   }
   if (!PLANS.includes(claims.plan)) return { ok: false, reason: "the free licence gives no download of the core" };
   if (found.trial && claims.plan !== "trial") return { ok: false, reason: "not a licence signed by Fistron" };
+  if (found.online && !ONLINE_PLANS.includes(claims.plan)) return { ok: false, reason: "not a licence signed by Fistron" };
   if ((claims.plan === "trial") !== (claims.tier === "free")) return { ok: false, reason: "the plan and the tier differ" };
-  return { ok: true, licence: { id: claims.jti, plan: claims.plan, licensee: claims.sub, expires: claims.exp } };
+  return {
+    ok: true,
+    licence: { id: claims.jti, plan: claims.plan, licensee: claims.sub, expires: claims.exp, online: found.online },
+  };
 }
 
 /** The trusted keys from a Worker's variables (each a list of PASERK k4.public). */
 export function keysOf(env) {
   const list = (value) => (Array.isArray(value) ? value : value ? JSON.parse(value) : []);
-  return { releaseKeys: list(env.LICENCE_KEYS), trialKeys: list(env.TRIAL_KEYS) };
+  return { releaseKeys: list(env.LICENCE_KEYS), trialKeys: list(env.TRIAL_KEYS), onlineKeys: list(env.ONLINE_KEYS) };
 }

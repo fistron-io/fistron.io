@@ -23,6 +23,9 @@
     // the keys a licence for the core is signed with (fistron-core's
     // keys/release/ and keys/trial/): a new key is added here before it signs
     "LICENCE_KEYS": ["k4.public.ENRswBMS45wKfG-P3y2yS-aVjTtDBY5GPBi5NMUVtlo"],
-    "TRIAL_KEYS": []
+    "TRIAL_KEYS": [],
+    // fistron-account's online keys (fistron-core's keys/online/): a licence bought by
+    // card, a trial, a CI run's; the plans trial, individual and team only
+    "ONLINE_KEYS": ["k4.public.gkZR_jKJD8EsNG0fcdtRxUtpoXNFJuoe3A6Fg5iuZgk"]
   }
 }

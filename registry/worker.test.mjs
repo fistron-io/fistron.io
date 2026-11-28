@@ -6,7 +6,12 @@ import { licence, licenceKeys } from "../get/testlicence.mjs";
 import worker, { granted, issue, routeOf } from "./worker.mjs";
 
 const DIGEST = `sha256:${"a".repeat(64)}`;
-const REPOSITORIES = { fistron: "open", "charts/fistron": "open", "fistron-core": "licence" };
+const REPOSITORIES = {
+  fistron: "open",
+  "charts/fistron": "open",
+  "fistron-core": "licence",
+  "fistron-control-plane": "licence",
+};
 
 /** ghcr.io as the tests see it: its token, a manifest, a blob's redirect; every call recorded. */
 function ghcr(calls) {
@@ -106,6 +111,26 @@ test("the core only with a valid licence or trial as the password", async () => 
   assert.ok(!JSON.stringify(wrong.body).includes(expired));
   const foreign = await tokenFor("repository:fistron-core:pull", await licence({ plan: "team", tier: "paid" }, { foreign: true }));
   assert.equal(foreign.status, 401);
+});
+
+test("a licence bought online, or a CI run's, pulls the core and never the control plane", async () => {
+  const run = await licence(
+    { plan: "individual", tier: "paid", run: { platform: "github", repository: "ada/shop", run: "7" } },
+    { online: true },
+  );
+  const both = async (token) => {
+    const scopes = ["fistron-core", "fistron-control-plane"].map((n) => `scope=repository:${n}:pull`).join("&");
+    const headers = { Authorization: `Basic ${btoa(`licence:${token}`)}` };
+    const answer = await at(`/token?service=registry.fistron.io&${scopes}`, { headers });
+    assert.equal(answer.status, 200);
+    return (await answer.json()).token;
+  };
+  const online = await both(run);
+  assert.equal((await pull("/v2/fistron-core/manifests/0.1.0", online)).status, 200);
+  assert.equal((await pull("/v2/fistron-control-plane/manifests/0.1.0", online)).status, 401);
+  // the release key's licence pulls both
+  const contract = await both(await licence({ plan: "enterprise", tier: "paid" }));
+  assert.equal((await pull("/v2/fistron-control-plane/manifests/0.1.0", contract)).status, 200);
 });
 
 test("a token is ours, for its repositories, for five minutes", async () => {

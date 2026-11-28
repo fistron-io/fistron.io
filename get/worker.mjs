@@ -29,7 +29,9 @@
 //                               ADR 0161 point 3): only with a licence of a
 //                               plan that has it (SOURCE)
 // The bucket is the binding DL; the trusted licence keys the variables
-// LICENCE_KEYS and TRIAL_KEYS (lists of PASERK k4.public).
+// LICENCE_KEYS, TRIAL_KEYS and ONLINE_KEYS (lists of PASERK k4.public). A licence
+// of an online key (a purchase by card, a CI run's) gives the core, never the
+// air-gapped bundle: Team on-premises comes by contract.
 
 import { checkLicence, keysOf } from "./licence.mjs";
 
@@ -151,6 +153,9 @@ async function dl(request, env, url) {
     }
     const checked = await checkLicence(token, keysOf(env));
     if (!checked.ok) return say(403, `${what} is not downloaded: ${checked.reason}.`, challenge);
+    if (checked.licence.online && file.key.startsWith("bundle/")) {
+      return say(403, "The air-gapped bundle comes with a licence by contract, not with one bought online.", challenge);
+    }
     if (file.plans && !file.plans.includes(checked.licence.plan)) {
       const plans = file.plans.join(" and ");
       return say(403, `This source comes with ${plans}, not with your plan ${checked.licence.plan}.`, challenge);

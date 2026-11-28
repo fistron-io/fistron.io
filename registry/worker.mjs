@@ -12,7 +12,10 @@
 // licensed ones to a valid licence or trial (../get/licence.mjs), as a
 // short-lived token signed with the secret TOKEN_SECRET (HMAC-SHA256). Which
 // repositories exist, and which need a licence, is the variable REPOSITORIES
-// ({"name": "open" | "licence"}). Only GET and HEAD: nothing is pushed here.
+// ({"name": "open" | "licence"}). A licence of an online key (a purchase by
+// card, the licence of one CI run that fistron-action signs in with) gives
+// only the licensed repositories of ONLINE_REPOSITORIES (the core's image),
+// never the control plane's. Only GET and HEAD: nothing is pushed here.
 
 import { checkLicence, keysOf } from "../get/licence.mjs";
 
@@ -26,6 +29,11 @@ const base64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, 
 
 function repositoriesOf(env) {
   return typeof env.REPOSITORIES === "string" ? JSON.parse(env.REPOSITORIES) : (env.REPOSITORIES ?? {});
+}
+
+function onlineRepositoriesOf(env) {
+  const given = env.ONLINE_REPOSITORIES;
+  return typeof given === "string" ? JSON.parse(given) : (given ?? ["fistron-core"]);
 }
 
 async function hmac(secret, text) {
@@ -94,6 +102,7 @@ async function token(request, env, url) {
     .filter((name) => name in repositories);
   const given = password(request);
   let licensed = false;
+  let online = false;
   if (given !== null) {
     const checked = await checkLicence(given, keysOf(env));
     if (!checked.ok) {
@@ -102,8 +111,12 @@ async function token(request, env, url) {
       });
     }
     licensed = true;
+    online = checked.licence.online === true;
   }
-  const repos = asked.filter((name) => repositories[name] === "open" || licensed);
+  const forOnline = onlineRepositoriesOf(env);
+  const repos = asked.filter(
+    (name) => repositories[name] === "open" || (licensed && (!online || forOnline.includes(name))),
+  );
   const issued = await issue(env.TOKEN_SECRET, repos);
   return new Response(
     JSON.stringify({ token: issued, access_token: issued, expires_in: TOKEN_SECONDS, issued_at: new Date().toISOString() }),

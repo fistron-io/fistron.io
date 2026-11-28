@@ -14,16 +14,21 @@ async function pair() {
 
 const release = pair();
 const trial = pair();
+const online = pair();
 const foreign = pair();
 
 /** The trusted keys of the Worker in the tests. */
 export async function licenceKeys() {
-  return { LICENCE_KEYS: [(await release).paserk], TRIAL_KEYS: [(await trial).paserk] };
+  return {
+    LICENCE_KEYS: [(await release).paserk],
+    TRIAL_KEYS: [(await trial).paserk],
+    ONLINE_KEYS: [(await online).paserk],
+  };
 }
 
 /** A licence token with `claims` over the defaults (a year from now, Fistron's, for the core). */
 export async function licence(claims, which = {}) {
-  const key = await (which.trial ? trial : which.foreign ? foreign : release);
+  const key = await (which.trial ? trial : which.online ? online : which.foreign ? foreign : release);
   const payload = new TextEncoder().encode(
     JSON.stringify({
       iss: "fistron",

@@ -40,6 +40,28 @@ test("a paid licence and a trial's", async () => {
   assert.equal((await checkLicence(mixed, keys)).reason, "the plan and the tier differ");
 });
 
+test("an online key's licence: trial, individual and team only, and said so", async () => {
+  const keys = keysOf(await licenceKeys());
+  for (const [plan, tier] of [["individual", "paid"], ["team", "paid"], ["trial", "free"]]) {
+    const found = await checkLicence(await licence({ plan, tier }, { online: true }), keys);
+    assert.equal(found.ok, true, plan);
+    assert.equal(found.licence.online, true);
+  }
+  // a CI run's licence: bound to its run, the same check
+  const run = await licence({ plan: "individual", tier: "paid", run: { platform: "github", repository: "ada/shop", run: "7" } }, { online: true });
+  assert.equal((await checkLicence(run, keys)).ok, true);
+  for (const plan of ["business", "enterprise"]) {
+    const higher = await licence({ plan, tier: "paid" }, { online: true });
+    assert.equal((await checkLicence(higher, keys)).reason, "not a licence signed by Fistron", plan);
+  }
+  // the release key's licence is not online
+  assert.equal((await checkLicence(await licence({ plan: "team", tier: "paid" }), keys)).licence.online, false);
+  // without ONLINE_KEYS no online licence verifies
+  const without = keysOf({ ...(await licenceKeys()), ONLINE_KEYS: [] });
+  const bought = await licence({ plan: "individual", tier: "paid" }, { online: true });
+  assert.equal((await checkLicence(bought, without)).reason, "not a licence signed by Fistron");
+});
+
 test("a changed licence is no licence", async () => {
   const keys = keysOf(await licenceKeys());
   const token = await licence({ plan: "individual", tier: "paid" });

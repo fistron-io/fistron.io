@@ -106,6 +106,17 @@ test("dl.fistron.io: the core only with a valid licence or trial", async () => {
   }
 });
 
+test("dl.fistron.io: a licence bought online gives the core, not the air-gapped bundle", async () => {
+  const bought = await licence({ plan: "individual", tier: "paid" }, { online: true });
+  const core = await fetchAt("dl.fistron.io", CORE, { headers: { Authorization: `Bearer ${bought}` } });
+  assert.equal(core.status, 200);
+  const bundle = await fetchAt("dl.fistron.io", "/bundle/0.1.0/fistron-bundle.tar", {
+    headers: { Authorization: `Bearer ${bought}` },
+  });
+  assert.equal(bundle.status, 403);
+  assert.match(await bundle.text(), /comes with a licence by contract/);
+});
+
 test("dl.fistron.io: the source only to the plans that have it (Fistron ADR 0161)", async () => {
   const files = {
     ...FILES,

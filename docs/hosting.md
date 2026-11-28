@@ -89,9 +89,11 @@ channels of (`scripts/channel.sh`):
   (the closed core) and `/bundle/<version>/<file>` (the air-gapped bundle,
   whose images include the core), only with a valid licence or pilot as
   the bearer token (`get/licence.mjs`: verified as the core
-  verifies it, with the keys `LICENCE_KEYS` and `TRIAL_KEYS`; an expired
-  licence, the free licence and another key's are refused, and the answer
-  never repeats the token).
+  verifies it, with the keys `LICENCE_KEYS`, `TRIAL_KEYS` and
+  `ONLINE_KEYS`; an expired licence, the free licence and another key's are
+  refused, and the answer never repeats the token). An online key's licence
+  (fistron-account's: bought by card, a trial, one CI run's) is of the plans
+  trial, individual and team only, and gives the core, not the bundle.
 
 **`registry-fistron-io`** (`registry/worker.mjs`, `registry/wrangler.jsonc`)
 on registry.fistron.io: a pull-only proxy of `ghcr.io/fistron-io`, with the
