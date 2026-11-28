@@ -2,9 +2,12 @@
 # support: available (the adapter is there), limited (some features only) or
 # planned (on the roadmap, no adapter yet and no date; pilots decide the order).
 # The guide's Supported platforms says what works on each, feature by feature.
+# logo: only where the owner's rules allow a third party to show it; GitLab,
+# Microsoft (Azure DevOps), Atlassian (Bitbucket), AWS and Google Cloud allow
+# their logos only by licence or to partners, so their cards show the name
+# with Fistron's own mark of a CI system (decided 2026-11-28).
 - id: gitlab-ci
   name: "GitLab CI"
-  logo: "gitlab"
   support: available
   label: "Available now"
   featured: true
@@ -25,14 +28,12 @@
   detail: "Through the REST API or the Jenkins MCP Server plugin: the Daily CI review, the CI history with test reports, a failed build's analysis and investigation, Fistron as a stage of your Jenkinsfile and a test or staging job started for each pull request. The test tiers' change of a Jenkinsfile is proposed as a pull or merge request. Re-running a failed build is not implemented."
 - id: azure-pipelines
   name: "Azure DevOps Pipelines"
-  logo: "azuredevops"
   support: planned
   label: "Planned"
   featured: true
   detail: "Builds, the repository and test results, to be scoped with pilot teams."
 - id: bitbucket
   name: "Bitbucket Pipelines"
-  logo: "bitbucket"
   support: planned
   label: "Planned"
   detail: "Pipeline logs and test artifacts."
@@ -44,13 +45,11 @@
   detail: "Pipelines, job logs and stored test results."
 - id: aws
   name: "AWS CodeBuild / CodePipeline"
-  logo: "aws"
   support: planned
   label: "Planned"
   detail: "Build evidence and CodeBuild test reports."
 - id: google-cloud-build
   name: "Google Cloud Build"
-  logo: "googlecloud"
   support: planned
   label: "Planned"
   detail: "Build logs and JUnit artifacts."

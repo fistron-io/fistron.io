@@ -5,12 +5,6 @@
     "source": "https://github.com/cncf/artwork/blob/c2e619cdf85e8bac090ceca7c0834c5cfedf9426/projects/argo/icon/black/argo-icon-black.svg"
   },
   {
-    "title": "Bitbucket",
-    "hex": "0052CC",
-    "source": "https://atlassian.design/resources/logo-library",
-    "guidelines": "https://atlassian.design/foundations/logos"
-  },
-  {
     "title": "Buildkite",
     "hex": "14CC80",
     "source": "https://buildkite.com/brand-assets",
@@ -30,17 +24,6 @@
     "title": "GitHub Actions",
     "hex": "2088FF",
     "source": "https://github.com/features/actions"
-  },
-  {
-    "title": "GitLab",
-    "hex": "FC6D26",
-    "source": "https://about.gitlab.com/press/press-kit/",
-    "guidelines": "https://about.gitlab.com/handbook/marketing/corporate-marketing/brand-activation/trademark-guidelines/"
-  },
-  {
-    "title": "Google Cloud",
-    "hex": "4285F4",
-    "source": "https://cloud.google.com"
   },
   {
     "title": "Jenkins",

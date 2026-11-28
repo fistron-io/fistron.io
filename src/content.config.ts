@@ -242,7 +242,8 @@ const platforms = defineCollection({
   schema: z.object({
     order,
     name: z.string(),
-    logo: z.string().regex(/^[a-z0-9-]+$/),
+    // none where the owner allows its logo only by licence or to partners: the name alone
+    logo: z.string().regex(/^[a-z0-9-]+$/).optional(),
     support: z.enum(["available", "limited", "planned"]),
     label: z.string(),
     detail: z.string(),

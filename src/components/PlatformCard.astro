@@ -12,9 +12,23 @@ const STATE = { available: "passed", limited: "warning", planned: "pending" } as
 
 <li class:list={["platform", platform.support]}>
   <div class="identity">
-    <div class="logo">
-      <img src={`/platforms/${platform.logo}.svg`} alt="" width="40" height="40" loading="lazy" decoding="async" />
-    </div>
+    {
+      platform.logo ? (
+        <div class="logo">
+          <img src={`/platforms/${platform.logo}.svg`} alt="" width="40" height="40" loading="lazy" decoding="async" />
+        </div>
+      ) : (
+        <div class="logo kind" aria-hidden="true">
+          {/* Fistron's own mark of a CI system (a pipeline's stages), never the vendor's */}
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="8" height="10" rx="2" />
+            <rect x="21" y="5" width="8" height="10" rx="2" />
+            <rect x="21" y="19" width="8" height="10" rx="2" />
+            <path d="M11 16h4m0 0v-6h6m-6 6v8h6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      )
+    }
     <h3>{platform.name}</h3>
   </div>
   <p class="support">
@@ -53,6 +67,11 @@ const STATE = { available: "passed", limited: "warning", planned: "pending" } as
   }
   img {
     object-fit: contain;
+  }
+  .kind {
+    background: var(--surface-card);
+    border: 1px solid var(--color-line);
+    color: var(--color-indigo);
   }
   h3 {
     font-size: 1.0625rem;
