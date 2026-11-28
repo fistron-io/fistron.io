@@ -55,9 +55,10 @@ Astro documentation: https://docs.astro.build
   and its schemas, what may be marked available, the CI platforms and
   their logos, the sections and languages, the brand on the site (the
   light and dark theme, the mascot), the services on other hosts, the
-  legal pages and the operator, the pilot form and the plans on /pricing/.
-- [docs/hosting.md](docs/hosting.md): the hosting, get.fistron.io,
-  dl.fistron.io and registry.fistron.io, and going public.
+  legal pages and the operator, the Pilot and contact forms and the plans
+  on /pricing/.
+- [docs/hosting.md](docs/hosting.md): the hosting, the forms' Worker,
+  get.fistron.io, dl.fistron.io and registry.fistron.io, and going public.
 - The brand itself (tokens, logo, mascot, status icons):
   https://github.com/fistron-io/brand.
 

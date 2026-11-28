@@ -13,9 +13,10 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const LEGAL = "src/content/en/legal";
-const SCANNED = ["src", "public", "docs", "scripts", "get", "registry", "README.md"];
-const TEXT = new Set([".astro", ".ts", ".mjs", ".js", ".md", ".yaml", ".yml", ".json", ".txt", ".html", ".svg", ".css"]);
-const SHOWN = new Set(["fistron-support@keystartechnology.cz", "security@fistron.io"]);
+const SCANNED = ["src", "public", "docs", "scripts", "get", "registry", "forms", "README.md", "wrangler.jsonc"];
+const TEXT = new Set([".astro", ".ts", ".mjs", ".js", ".md", ".yaml", ".yml", ".json", ".jsonc", ".txt", ".html", ".svg", ".css"]);
+// the public address, the one for vulnerabilities, and the forms' sender (seen in the mailbox)
+const SHOWN = new Set(["fistron-support@keystartechnology.cz", "security@fistron.io", "forms@fistron.io"]);
 const EXAMPLE = /@([a-z0-9-]+\.)*(example\.(com|org|net)|[a-z0-9-]+\.(test|example))$/i;
 const ADDRESS = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
 // a note in brackets, not the text of a Markdown link
@@ -29,7 +30,7 @@ function files(root, path) {
   } catch {
     return [];
   }
-  if (stat.isFile()) return TEXT.has(extname(path)) || path === "README.md" ? [path] : [];
+  if (stat.isFile()) return TEXT.has(extname(path)) ? [path] : [];
   return readdirSync(full).flatMap((name) => files(root, join(path, name)));
 }
 

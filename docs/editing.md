@@ -8,15 +8,16 @@ form and the plans. Moved from the README, which keeps what does not age fast.
 
 | Page | What it holds |
 |---|---|
-| `/` | The story in order: hero, the problem, the solutions, how Fistron differs, how it works, conclusions you can check, where Fistron is today, the demo request |
+| `/` | The story in order: hero, the problem, the solutions, how Fistron differs, how it works, conclusions you can check, where Fistron is today, the Pilot form |
 | `/solutions/` and `/solutions/<id>/` | Every solution as a card, and a page each (`solutions.yaml`), with the questions Fistron answers |
 | `/why-fistron/` | How Fistron differs in detail, why now, Fistron on Fistron, starting with one project |
 | `/platform/` | How it works, CI platforms, integrations, deployment |
 | `/roadmap/` | The roadmap (`roadmap.yaml`); the homepage shows the same stages in three columns |
 | `/partners/` | Platform partners |
 | `/legal/` and `/legal/<id>/` | Who runs the site and sells Fistron, and the legal pages: privacy, terms and licence, refunds |
+| `/contact/` | The contact form with a purpose (`contact-purposes.yaml`) |
 
-The demo request lives on the homepage (`/#demo`); every other page ends with a band that links to it.
+The Pilot form lives on the homepage (`/#trial`); every other page ends with a band that links to it, or to the contact form (`/contact/?purpose=<id>`).
 
 ## Editing content
 
@@ -304,17 +305,30 @@ effective date, and when the site's sources hold any other e-mail address
 than those two or one at a reserved example domain: the addresses of the
 forms' mailbox and of suppliers' accounts are never shown.
 
-## Pilot form
+## Pilot form and contact form
 
-The "Start your pilot, free for 30 days" form (`#trial`, Fistron ADR 0122;
-the Trial renamed the Pilot by ADR 0192) posts the name,
-the work e-mail and the company as JSON to the control plane's pilots,
-`site.trialFormAction` (`https://app.fistron.io/api/v1/trials` once pilots
-are on there). A hidden field `website` stays empty for people; robots fill
-it and get the same answer. While `trialFormAction` is unset, submitting
-shows a note instead of sending data; set, it shows the success panel
-("Evidence: 1. Confidence: high.": check your e-mail) or an error.
-Connecting it needs the privacy notice for the e-mail and the name.
+Two forms, both through the forms' Worker (docs/hosting.md, "The forms'
+Worker"), each with the proof of work solved in the background once the
+person starts on it (`src/lib/forms-client.ts`), the hidden field `website`,
+and their answers from `formMessages` in `sections.yaml`. Without
+JavaScript they are not shown; the page gives the public address instead.
+
+- **The Pilot form** ("Start your pilot, free for 30 days", `#trial` on the
+  homepage, Fistron ADR 0122; the Trial renamed the Pilot by ADR 0192): the
+  name, the work e-mail and the company, through `/api/pilot` to the
+  control plane's pilots. While `site.trialFormAction` is unset, submitting
+  shows a note instead of sending; set to `"/api/pilot"`, it shows the
+  success panel ("Evidence: 1. Confidence: high.": check your e-mail) or the
+  Worker's answer.
+- **The contact form** (`/contact/`, the founder's decision of
+  2026-11-28): one form with a purpose from `contact-purposes.yaml` (a demo,
+  a question, Fistron for Startups, Team by invoice, Individual), which a
+  button preselects with `/contact/?purpose=<id>`; a purpose's `note` is
+  shown when it is chosen, and `committers: true` asks for the active
+  committers. The ids are the Worker's (`forms/validate.mjs`), and a test
+  compares them. Get Individual and Buy Team on /pricing/ (`href` in
+  `pricing.yaml`) and Apply for the Startup Pilot lead here while paying by
+  card is not open.
 
 ## The plans on /pricing/
 

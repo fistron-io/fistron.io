@@ -1,15 +1,18 @@
 ---
 import Section from "./Section.astro";
 
-/** The closing band of a page other than the homepage: the demo request lives on the homepage. */
+/** The closing band of a page other than the homepage: the Pilot form on the homepage, or the contact form. */
 interface Props {
   title?: string;
   primary?: string;
+  /** Where the primary button leads: the Pilot form, or the contact form with a purpose. */
+  href?: string;
   secondary?: { label: string; href: string };
 }
 const {
   title = "See Fistron on your toolchain",
   primary = "Start your pilot, free for 30 days",
+  href = "/#trial",
   secondary,
 } = Astro.props;
 ---
@@ -18,7 +21,7 @@ const {
   <div class="cta">
     <h2 id="cta-title">{title}</h2>
     <div class="buttons">
-      <a href="/#trial" class="btn btn-secondary">{primary}</a>
+      <a href={href} class="btn btn-secondary">{primary}</a>
       {secondary && <a href={secondary.href} class="btn ghost">{secondary.label}</a>}
     </div>
   </div>

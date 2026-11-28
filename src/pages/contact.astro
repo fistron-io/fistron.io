@@ -1,0 +1,173 @@
+---
+import "../styles/forms.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import Fistronek from "../components/Fistronek.astro";
+import StatusIcon from "../components/StatusIcon.astro";
+import { section, listWithIds } from "../lib/content";
+import { site } from "../config/site";
+
+/**
+ * The contact form (the founder's decision of 2026-11-28): one form with a
+ * purpose, which a button preselects with ?purpose=<id>; the Pilot has its own
+ * form on the homepage. It goes to the forms' Worker (forms/worker.mjs) and
+ * becomes an e-mail to Fistron; nothing is kept on the site.
+ */
+const page = await section("contactPage");
+const { messages = {} } = await section("formMessages");
+const purposes = await listWithIds("contactPurposes");
+---
+
+<BaseLayout title={page.title} description={page.intro}>
+  <PageHeader title={page.title} intro={page.intro} />
+  <Section>
+    <div class="layout">
+      <div class="aside">
+        <p>{page.note}</p>
+        <p><a href="/#trial">{page.linkLabel} →</a></p>
+        <address class="operator">
+          {site.operator.name}<br />
+          {site.operator.address}<br />
+          <a href={`mailto:${site.operator.email}`}>{site.operator.email}</a>
+        </address>
+        <p class="privacy">How we handle what you send: <a href="/legal/privacy/">Privacy Policy</a>.</p>
+      </div>
+      <div class="panel">
+        <noscript><p class="form-noscript">{messages.noscript}</p></noscript>
+        <form
+          class="site-form"
+          id="contact-form"
+          hidden
+          data-path="/api/contact"
+          data-counted={JSON.stringify(purposes.filter((p) => p.committers).map((p) => p.id))}
+          data-success="contact-success"
+          data-messages={JSON.stringify(messages)}
+        >
+          <label data-label="What you need"
+            >What you need
+            <select name="purpose" required>
+              {purposes.map((p) => <option value={p.id}>{p.label}</option>)}
+            </select>
+          </label>
+          {
+            purposes
+              .filter((p) => p.note)
+              .map((p) => (
+                <p class="hint" data-note-for={p.id} hidden>
+                  {p.note}
+                </p>
+              ))
+          }
+          <div class="pair">
+            <label data-label="Name"
+              >Name<input type="text" name="name" autocomplete="name" maxlength="100" required /></label
+            >
+            <label data-label="Work e-mail"
+              >Work e-mail<input type="email" name="email" autocomplete="email" maxlength="254" placeholder="ada@example.com" required
+              /></label
+            >
+          </div>
+          <div class="pair">
+            <label data-label="Company"
+              ><span>Company <span class="optional">(optional)</span></span><input
+                type="text"
+                name="company"
+                autocomplete="organization"
+                maxlength="120"
+              /></label
+            >
+            <label data-label="Active committers" data-committers hidden
+              >Active committers<input type="number" name="committers" min="1" max="100000" inputmode="numeric" /></label
+            >
+          </div>
+          <label data-label="Message"
+            ><span>Message <span class="optional" data-message-optional>(optional)</span></span><textarea
+              name="message"
+              rows="5"
+              maxlength="4000"></textarea></label
+          >
+          <label class="hp" aria-hidden="true"
+            >Website<input type="text" name="website" tabindex="-1" autocomplete="off" value="" /></label
+          >
+          <button type="submit" class="btn btn-primary">{page.primaryCta}</button>
+          <p class="status" role="status" hidden></p>
+          <p class="error" role="alert" tabindex="-1" hidden></p>
+        </form>
+        <div class="form-success" id="contact-success" role="status" tabindex="-1" hidden>
+          <div class="success-crow"><Fistronek pose="main" /></div>
+          <div>
+            <p class="success-label"><StatusIcon state="passed" size={16} />{page.successLabel}</p>
+            <p class="success-title">{page.successTitle}</p>
+            <p class="success-text">{page.successText}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<script>
+  import { wireForm } from "../lib/forms-client";
+
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+  if (form) {
+    const purpose = form.querySelector<HTMLSelectElement>("select[name=purpose]")!;
+    const committers = form.querySelector<HTMLElement>("[data-committers]")!;
+    const counted = new Set(JSON.parse(form.dataset.counted ?? "[]") as string[]);
+    const message = form.querySelector<HTMLTextAreaElement>("textarea[name=message]")!;
+    const optional = form.querySelector<HTMLElement>("[data-message-optional]")!;
+    const show = () => {
+      for (const note of form.querySelectorAll<HTMLElement>("[data-note-for]"))
+        note.hidden = note.dataset.noteFor !== purpose.value;
+      committers.hidden = !counted.has(purpose.value);
+      // a question needs its text; everything else may come without one
+      message.required = purpose.value === "contact";
+      optional.hidden = message.required;
+    };
+    // the button that led here chose the purpose (/contact/?purpose=team-invoice)
+    const asked = new URLSearchParams(location.search).get("purpose");
+    if (asked && [...purpose.options].some((o) => o.value === asked)) purpose.value = asked;
+    purpose.addEventListener("change", show);
+    show();
+    wireForm(form, (f) => {
+      const fields = Object.fromEntries(new FormData(f)) as Record<string, string>;
+      if (!counted.has(fields.purpose ?? "")) delete fields.committers;
+      return fields;
+    });
+  }
+</script>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 48px 64px;
+    align-items: start;
+  }
+  .aside {
+    display: grid;
+    gap: 16px;
+  }
+  .operator {
+    font-style: normal;
+    line-height: 1.7;
+    color: var(--color-ink-2);
+  }
+  .privacy {
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+  .panel .site-form,
+  .panel .form-success {
+    border: 1px solid var(--color-line);
+  }
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .panel {
+      order: -1;
+    }
+  }
+</style>

@@ -1,16 +1,35 @@
-// Cloudflare Workers configuration: serves the static build in dist/.
+// Cloudflare Workers configuration: serves the static build in dist/, and the
+// forms' Worker (forms/worker.mjs) on /api/* only.
 // https://developers.cloudflare.com/workers/static-assets/
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "fistron-io",
   "compatibility_date": "2026-10-03",
+  "main": "forms/worker.mjs",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // every page and asset is served without running the Worker (no
+    // invocation, no cost, nothing to flood); only the forms run it
+    "run_worker_first": ["/api/*"]
   },
-  // Served only on fistron.io, behind Cloudflare Access while private.
-  // No *.workers.dev address and no public preview URLs that would bypass Access.
+  // Served only on fistron.io. No *.workers.dev address and no public preview
+  // URLs that would bypass the zone's rules (and Cloudflare Access while private).
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "fistron.io", "custom_domain": true }]
+  "routes": [{ "pattern": "fistron.io", "custom_domain": true }],
+  // the forms' limits in one place (forms/gate.mjs): one SQLite Durable Object
+  "durable_objects": { "bindings": [{ "name": "FORM_GATE", "class_name": "FormGate" }] },
+  "migrations": [{ "tag": "forms-1", "new_sqlite_classes": ["FormGate"] }],
+  // Email Routing's sending: the contact form's e-mail to the forms' mailbox,
+  // a verified destination address named by the secret FORMS_TO
+  "send_email": [{ "name": "FORMS_MAIL" }],
+  "vars": {
+    "FORMS_FROM": "forms@fistron.io",
+    "PILOT_URL": "https://app.fistron.io/api/v1/trials"
+  }
+  // Secrets (npx wrangler secret put <name>; never in this file):
+  //   ALTCHA_HMAC_KEY  signs the proof-of-work challenges
+  //   FORMS_TO         the forms' mailbox
+  //   PILOT_FORM_KEY   the key the control plane requires of this Worker
 }

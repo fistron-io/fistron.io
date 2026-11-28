@@ -21,6 +21,51 @@ Manual deployment from a workstation: `npx wrangler login`, then
 `npm run deploy`. `npx wrangler deploy --dry-run` validates the
 configuration without deploying.
 
+## The forms' Worker
+
+The same Worker runs code on `/api/*` only (`main: forms/worker.mjs`,
+`assets.run_worker_first: ["/api/*"]`): every page and asset is served as a
+static asset without running it, so a flood of page requests costs no
+invocation. The founder's handover of 2026-11-28 and decisions:
+
+| Path | What it does |
+|---|---|
+| `GET /api/challenge` | A proof-of-work challenge (ALTCHA's `altcha-lib`, MIT, self-hosted: PBKDF2/SHA-256, signed, ten minutes) |
+| `POST /api/contact` | The contact form (/contact/): one e-mail to the forms' mailbox from `FORMS_FROM`, Reply-To the visitor, subject `[fistron.io] <purpose>: <name> (<company>)` |
+| `POST /api/pilot` | The Pilot form: passed on to the control plane's pilots (`PILOT_URL`) with the header `X-Fistron-Form-Key` |
+
+The layers, all first-party (`forms/handler.mjs`): the same origin; the
+hidden field `website` (filled: the same answer as a success, nothing done);
+the proof solved, at least three seconds after it was issued, used once;
+the fields checked on the server (`forms/validate.mjs`); then the limits of
+one Durable Object, `FormGate` with SQLite (`forms/gate.mjs`): 5
+submissions in 10 minutes per address (kept as its SHA-256 for those 10
+minutes), 100 e-mails a day from all forms, 20 pilots an hour. Nothing else
+is stored: what a form sends lives in the mailbox only. Without JavaScript
+a form is not shown and the page gives the public address instead.
+
+Set up once, in Cloudflare's dashboard and with wrangler:
+
+1. Email Routing on the zone fistron.io (the sender `FORMS_FROM`,
+   `forms@fistron.io`, is an address of it), and the forms' mailbox as a
+   **verified destination address** (Email > Email Routing > Destination
+   addresses). The binding `FORMS_MAIL` sends only to verified addresses.
+2. The secrets, never in the repository:
+   `npx wrangler secret put ALTCHA_HMAC_KEY` (e.g. `openssl rand -hex 32`),
+   `npx wrangler secret put FORMS_TO` (the forms' mailbox),
+   `npx wrangler secret put PILOT_FORM_KEY` (the same value as the control
+   plane's `FISTRON_CP_TRIAL_FORM_KEY`).
+3. Deploy (`npm run deploy`): the migration `forms-1` creates the Durable
+   Object. Then `site.trialFormAction = "/api/pilot"` opens the Pilot form
+   once the control plane's pilots are open.
+
+Without a setting, a form answers 503 and the page says to write to the
+public address. Locally: `npm run build`, then `npx wrangler dev --var
+ALTCHA_HMAC_KEY:test --var FORMS_TO:mailbox@example.com` serves the site and
+the Worker, and writes each e-mail to `.wrangler/tmp/email/` instead of
+sending it. `npm run check` runs the forms' tests (`forms/*.test.mjs`), with
+the proof solved as a browser solves it.
+
 ## get.fistron.io, dl.fistron.io and registry.fistron.io
 
 Where customers install from, without GitHub (Fistron ADR 0155 point 1).
@@ -76,7 +121,9 @@ runs their tests (`node --test get/*.test.mjs registry/*.test.mjs`).
 2. Build with `PUBLIC_INDEXABLE=true` (removes the `noindex` meta tag).
 3. Replace `public/robots.txt` with one that allows crawling and points to a
    sitemap.
-4. Connect the demo form and publish a privacy notice.
+4. Set up the forms' Worker (above) and check that the legal pages
+   (`src/content/en/legal/`) are final: `draft: false` with their
+   `effective` date.
 5. Have the mascot illustrations refined.
 6. Re-verify the survey figures in `src/content/en/signals.yaml` against their
    sources, and remove any that cannot be confirmed.

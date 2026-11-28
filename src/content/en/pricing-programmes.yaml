@@ -17,4 +17,5 @@
     - "20 places in the first year"
   note: "Not included: Fistroneer days (at the standard price), on-premises, Business and Enterprise. Apply with the contact form until the application form is ready."
   cta: "Apply"
+  href: "/contact/?purpose=startups"
   more: { label: "Fistron for Startups", href: "/startups/" }

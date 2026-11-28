@@ -81,10 +81,10 @@ export const site = {
   indexable: import.meta.env.PUBLIC_INDEXABLE === "true",
 
   /**
-   * The control plane's trials (Fistron ADR 0122): the form posts the name,
-   * the work e-mail and the company as JSON, e.g.
-   * "https://app.fistron.io/api/v1/trials". While undefined, the form says so
-   * instead of sending anything.
+   * The Pilot form (Fistron ADR 0122): "/api/pilot", the forms' Worker
+   * (forms/worker.mjs), which passes it on to the control plane's pilots. While
+   * undefined, the form says pilots open soon instead of sending anything: set it
+   * once the control plane's pilots are open and the Worker has PILOT_FORM_KEY.
    */
   trialFormAction: undefined as string | undefined,
 };

@@ -157,6 +157,28 @@ demo:
   successText: "Check your e-mail: verify your address and choose your password, then sign in. Fištrónek is already setting up your organisation."
   errorText: "That didn't go through. Please try again in a moment."
 
+contactPage:
+  title: "Contact"
+  intro: "A demo with us, a question, Fistron for Startups, Team paid by invoice or Individual: choose what you need and we answer by e-mail."
+  primaryCta: "Send"
+  successLabel: "Message sent"
+  successTitle: "Evidence: 1. Confidence: high."
+  successText: "We answer from fistron-support@keystartechnology.cz. Fištrónek already put your message on the top of the pile."
+  note: "To start a pilot on your own code, free for 30 days, use the Pilot form instead."
+  linkLabel: "Start your pilot"
+
+formMessages:
+  title: "The forms' answers"
+  messages:
+    noscript: "This form needs JavaScript. Write to us at fistron-support@keystartechnology.cz instead."
+    sending: "Sending…"
+    invalid: "Please check these fields:"
+    later: "You sent several forms just now. Please try again in ten minutes."
+    full: "We cannot take more messages today. Please write to fistron-support@keystartechnology.cz."
+    fullPilot: "Many pilots were asked for just now. Please try again in an hour."
+    check: "Your browser's check did not pass. Please reload the page and try again."
+    unavailable: "That didn't go through. Please try again in a moment, or write to fistron-support@keystartechnology.cz."
+
 notFound:
   title: "This page went flaky."
   intro: "It was here on the last run. Fištrónek is chasing it down. In the meantime, the homepage passes every time."

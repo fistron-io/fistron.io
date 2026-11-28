@@ -32,6 +32,7 @@ type Card = {
   features: string[];
   note?: string;
   cta: string;
+  href: string; // the Pilot form, or the contact form with a purpose
   featured?: boolean;
   more?: { label: string; href: string };
 };
@@ -125,7 +126,7 @@ const fixedOf = (id?: string) => {
                     <a href={t.more.href}>{t.more.label} →</a>
                   </p>
                 )}
-                <a href="/#trial" class:list={["btn", t.featured ? "btn-primary" : "btn-secondary"]}>
+                <a href={t.href} class:list={["btn", t.featured ? "btn-primary" : "btn-secondary"]}>
                   {t.cta}
                 </a>
               </li>

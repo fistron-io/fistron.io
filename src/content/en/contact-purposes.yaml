@@ -1,0 +1,20 @@
+# The contact form's purposes on /contact/, in file order (the founder's
+# decision of 2026-11-28: the Pilot has its own form, everything else is one
+# contact form with a purpose). A button preselects one with
+# /contact/?purpose=<id>. The ids and which ask for the active committers are
+# the Worker's (forms/validate.mjs); forms/forms.test.mjs compares them.
+- id: demo
+  label: "A demo with us"
+- id: contact
+  label: "A question"
+- id: startups
+  label: "Fistron for Startups: apply for the Startup Pilot"
+  note: "Tell us your company with its founding date and country, or \"not founded yet\" with your name and a few sentences about your product; your website, how many engineers, your GitHub or GitLab organisation, and who referred you."
+  committers: true
+- id: team-invoice
+  label: "Team, paid by invoice"
+  note: "Paying by card is coming: until then, leave your details and we set your team up."
+  committers: true
+- id: individual
+  label: "Individual"
+  note: "Paying by card is coming: until then, leave your details and we set you up."

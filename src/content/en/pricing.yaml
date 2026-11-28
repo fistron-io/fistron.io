@@ -45,6 +45,7 @@
     - "Every new version and fix while your licence is valid; a fix in the newest version, one command away"
   note: "No team GUI, team history, compliance or Fistroneer; help through the guide and e-mail. Not for an organisation to buy for its people: they get the organisation's licence with Team. Paying by card is coming: until then, leave your details and we set you up."
   cta: "Get Individual"
+  href: "/contact/?purpose=individual"
 - id: team
   name: "Team"
   price: "EUR 25"
@@ -68,6 +69,7 @@
     - "Every new version and fix while your licence is valid; from Fistron 1.0, fixes in the previous minor version too"
   note: "Paying by card is coming: until then, leave your details and we set your team up."
   cta: "Buy Team"
+  href: "/contact/?purpose=team-invoice"
 - id: business
   name: "Business"
   price: "EUR 45"

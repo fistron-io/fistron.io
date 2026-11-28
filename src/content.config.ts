@@ -50,6 +50,8 @@ const sections = defineCollection({
     successTitle: z.string().optional(),
     successText: z.string().optional(),
     errorText: z.string().optional(),
+    /** The forms' answers by the Worker's error (forms/worker.mjs), on formMessages. */
+    messages: z.record(z.string(), z.string()).optional(),
   }),
 });
 
@@ -156,6 +158,7 @@ const pricing = defineCollection({
     features: z.array(z.string()).min(1),
     note: z.string().optional(), // what it does not include or what is coming
     cta: z.string(),
+    href: z.string().startsWith("/").default("/#trial"), // where the button leads: the Pilot form, or /contact/
     featured: z.boolean().default(false),
   }),
 });
@@ -172,7 +175,19 @@ const pricingProgrammes = defineCollection({
     features: z.array(z.string()).min(1),
     note: z.string().optional(),
     cta: z.string(),
+    href: z.string().startsWith("/"),
     more: z.object({ label: z.string(), href: z.string().startsWith("/") }),
+  }),
+});
+
+/** The contact form's purposes on /contact/ (forms/validate.mjs has the same ids). */
+const contactPurposes = defineCollection({
+  loader: orderedList("contact-purposes"),
+  schema: z.object({
+    order,
+    label: z.string(),
+    note: z.string().optional(),
+    committers: z.boolean().default(false), // asks how many active committers
   }),
 });
 
@@ -397,4 +412,5 @@ export const collections = {
   platforms,
   roadmap,
   legal,
+  contactPurposes,
 };

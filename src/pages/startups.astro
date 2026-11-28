@@ -37,7 +37,7 @@ const parts = [
     <div class="lead">
       {page.paragraphs?.map((p) => <p>{p}</p>)}
       <p class="actions">
-        <a href="/#trial" class="btn btn-primary">{page.primaryCta}</a>
+        <a href="/contact/?purpose=startups" class="btn btn-primary">{page.primaryCta}</a>
         <a href="/pricing/" class="btn btn-secondary">See it beside the Pilot</a>
       </p>
     </div>
@@ -65,6 +65,7 @@ const parts = [
   <CallToAction
     title="Grow your product with Fistron from the first engineer on"
     primary={page.primaryCta}
+    href="/contact/?purpose=startups"
     secondary={{ label: "Expand and grow your business", href: "/solutions/expand-and-grow/" }}
   />
 </BaseLayout>

@@ -215,7 +215,11 @@ const related = { offer: Offer, "open-core": OpenCore, ci: CiFailure, outcomes: 
     </ul>
   </Section>
 
-  <CallToAction primary={page.primaryCta} secondary={{ label: page.secondaryCta ?? "All solutions", href: "/solutions/" }} />
+  <CallToAction
+    primary={page.primaryCta}
+    href="/contact/?purpose=demo"
+    secondary={{ label: page.secondaryCta ?? "All solutions", href: "/solutions/" }}
+  />
 </BaseLayout>
 
 <style>
