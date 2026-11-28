@@ -1,0 +1,143 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import Section from "../../components/Section.astro";
+import { legalPages, legalHref } from "../../lib/legal";
+
+/** One legal page: its text is the Markdown file of src/content/en/legal/, as it is. */
+export const getStaticPaths = (async () => {
+  const pages = await legalPages();
+  return pages.map((page) => ({ params: { id: page.id }, props: { page, others: pages.filter((p) => p.id !== page.id) } }));
+}) satisfies GetStaticPaths;
+
+const { page, others } = Astro.props;
+const { Content } = await render(page);
+const effective = page.data.effective?.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<BaseLayout title={page.data.title} description={page.data.summary}>
+  <PageHeader title={page.data.title} intro={page.data.summary} parent={{ label: "Legal", href: "/legal/" }} />
+  <Section>
+    <div class="layout">
+      <article class="legal-text">
+        {
+          page.data.draft ? (
+            <p class="state draft" role="note">
+              <strong>Draft for legal review.</strong> This text is not in force yet; the final wording replaces it
+              after the review, with the day it takes effect.
+            </p>
+          ) : (
+            <p class="state">Effective from {effective}.</p>
+          )
+        }
+        <Content />
+      </article>
+      <nav class="others" aria-label="Other legal pages">
+        <h2>Also</h2>
+        <ul>
+          {
+            others.map((other) => (
+              <li>
+                <a href={legalHref(other.id)}>{other.data.title}</a>
+              </li>
+            ))
+          }
+          <li><a href="/legal/">Who we are</a></li>
+        </ul>
+      </nav>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 46rem) minmax(0, 14rem);
+    gap: 48px 64px;
+    align-items: start;
+  }
+  .state {
+    margin-bottom: 32px;
+    padding: 14px 18px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-paper);
+    font-size: 0.9375rem;
+  }
+  .state.draft {
+    border-style: dashed;
+    border-color: var(--color-dashed);
+  }
+  .legal-text :global(h2) {
+    margin: 40px 0 12px;
+    font-size: 1.375rem;
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+  .legal-text :global(p),
+  .legal-text :global(ul),
+  .legal-text :global(ol) {
+    margin: 0 0 14px;
+  }
+  .legal-text :global(li) {
+    margin-bottom: 6px;
+  }
+  .legal-text :global(table) {
+    width: 100%;
+    margin: 8px 0 20px;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .legal-text :global(th),
+  .legal-text :global(td) {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .legal-text :global(th) {
+    font-weight: 600;
+    color: var(--color-heading);
+    border-bottom-color: var(--color-control);
+  }
+  .others {
+    position: sticky;
+    top: 6rem;
+    font-size: 0.9375rem;
+  }
+  .others h2 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  .others ul {
+    margin-top: 10px;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .others {
+      position: static;
+    }
+  }
+  @media (max-width: 720px) {
+    /* a wide table scrolls by itself instead of the page */
+    .legal-text :global(table) {
+      display: block;
+      overflow-x: auto;
+    }
+    .legal-text :global(th),
+    .legal-text :global(td) {
+      min-width: 9rem;
+    }
+  }
+</style>

@@ -1,8 +1,8 @@
 # Editing the site
 
 What each page holds, where its copy lives and how it is checked, the
-brand on the site, the services on other hosts, the pilot form and the
-plans. Moved from the README, which keeps what does not age fast.
+brand on the site, the services on other hosts, the legal pages, the pilot
+form and the plans. Moved from the README, which keeps what does not age fast.
 
 ## Pages
 
@@ -14,6 +14,7 @@ plans. Moved from the README, which keeps what does not age fast.
 | `/platform/` | How it works, CI platforms, integrations, deployment |
 | `/roadmap/` | The roadmap (`roadmap.yaml`); the homepage shows the same stages in three columns |
 | `/partners/` | Platform partners |
+| `/legal/` and `/legal/<id>/` | Who runs the site and sells Fistron, and the legal pages: privacy, terms and licence, refunds |
 
 The demo request lives on the homepage (`/#demo`); every other page ends with a band that links to it.
 
@@ -280,6 +281,28 @@ live, `NavLink` shows its name with a "Coming soon" tag (a short "Soon" in
 the header) instead of a link, so no page points at a host that doesn't
 answer; the pilot's section shows "Try the demo" only once the demo is live.
 Set `live: true` once the host is up.
+
+## Legal pages and the operator
+
+The founder's handover of 2026-11-28: the Privacy Policy, the Terms of
+Service and Licence and the Refund Policy, linked from the footer of every
+page and from /pricing/; a Data Processing Agreement comes later. Each is
+one Markdown file per document and language,
+`src/content/en/legal/<id>.md`, so the final wording replaces a file and
+no code. Its frontmatter: `title`, `summary`, `order`, `draft` and
+`effective` (the day it takes effect). A draft is shown with a notice that
+it is not in force; a final text (`draft: false`) names its `effective`
+date, and the build fails without it. The Czech texts come with the Czech
+localisation, as `src/content/cs/legal/`.
+
+`site.operator` in `src/config/site.ts` is the company's identification in
+the footer and on /legal/, with the one public address for contact,
+support, complaints, refunds and privacy requests; vulnerabilities go to
+security@fistron.io. `scripts/check-legal.mjs` (part of `npm run check`)
+fails when a final text keeps a draft's note in brackets or has no
+effective date, and when the site's sources hold any other e-mail address
+than those two or one at a reserved example domain: the addresses of the
+forms' mailbox and of suppliers' accounts are never shown.
 
 ## Pilot form
 

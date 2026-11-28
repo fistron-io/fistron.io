@@ -1,5 +1,5 @@
 import { defineCollection } from "astro:content";
-import { file } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { parse } from "yaml";
 
@@ -341,6 +341,25 @@ const dogfoodStats = defineCollection({
   schema: z.object({ order, value: z.string(), text: z.string() }),
 });
 
+/**
+ * The legal pages (the founder's handover of 2026-11-28): one Markdown file per
+ * document and language under src/content/<locale>/legal/, so the advocate's final
+ * wording replaces a file without touching code. A draft is shown with a notice that it
+ * is not in force; a final text names the day it takes effect (scripts/check-legal.mjs).
+ */
+const legal = defineCollection({
+  loader: glob({ pattern: "*.md", base: `${dir}/legal` }),
+  schema: z
+    .object({
+      title: z.string(),
+      summary: z.string(),
+      order: z.number(),
+      effective: z.date().nullable().optional(),
+      draft: z.boolean(),
+    })
+    .refine((page) => page.draft || page.effective, { message: "a final legal text names its effective date" }),
+});
+
 export const collections = {
   solutions,
   fistroneer,
@@ -377,4 +396,5 @@ export const collections = {
   integrations,
   platforms,
   roadmap,
+  legal,
 };

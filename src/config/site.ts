@@ -18,6 +18,21 @@ export const site = {
   /** The category: the page title and the footer lead with it. */
   category: "End-to-end autonomous Assurance as a Platform (AaaP)",
 
+  /**
+   * Who runs the site and sells Fistron: shown in the footer of every page and on
+   * /legal/ (the founder's handover of 2026-11-28). The one public address for contact,
+   * support, complaints, refunds and privacy requests; vulnerabilities go to
+   * security@fistron.io.
+   */
+  operator: {
+    name: "KEYSTAR TECHNOLOGY, spol.\u00a0s\u00a0r.o.", // the legal form kept on one line
+    address: "Chrlické náměstí 65/1, 643 00 Brno-Chrlice, Czech Republic",
+    companyId: "60727616",
+    vatId: "CZ60727616",
+    register: "Registered in the Commercial Register kept by the Regional Court in Brno, section C, file 17132",
+    email: "fistron-support@keystartechnology.cz",
+  },
+
   /** Small jokes outside the main story. */
   footerNote: "No flaky tests were harmed in the making of this website. A few were caught.",
   consoleMessage: [

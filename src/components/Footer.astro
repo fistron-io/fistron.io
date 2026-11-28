@@ -3,6 +3,7 @@ import { site } from "../config/site";
 import Wordmark from "./Wordmark.astro";
 import NavLink from "./NavLink.astro";
 import type { NavItem } from "../config/site";
+import { legalPages, legalHref } from "../lib/legal";
 
 const columns: NavItem[] = [
   { label: "Solutions", href: "/solutions/" },
@@ -17,6 +18,9 @@ const columns: NavItem[] = [
   { label: "Contact", href: "/#trial" },
 ];
 const year = new Date().getFullYear();
+// who runs the site, on every page, with the legal pages (the founder's handover of 2026-11-28)
+const { operator } = site;
+const legal = await legalPages();
 ---
 
 <footer class="footer">
@@ -34,6 +38,18 @@ const year = new Date().getFullYear();
       </div>
       <nav aria-label="Footer" class="links">
         {columns.map((link) => <NavLink item={link} />)}
+      </nav>
+    </div>
+    <div class="operator">
+      <p>
+        {
+          `Fistron is a product of ${operator.name}, ${operator.address}. ` +
+            `Company ID ${operator.companyId}, VAT ID ${operator.vatId}. ${operator.register}.`
+        }
+      </p>
+      <nav aria-label="Legal" class="legal-links">
+        {legal.map((page) => <a href={legalHref(page.id)}>{page.data.title}</a>)}
+        <a href={`mailto:${operator.email}`}>{operator.email}</a>
       </nav>
     </div>
     <p class="legal"><span>© {year} Fistron</span><span>{site.footerNote}</span></p>
@@ -91,14 +107,37 @@ const year = new Date().getFullYear();
   .links :global(a:hover) {
     text-decoration: underline;
   }
+  .operator {
+    display: grid;
+    gap: 10px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-night-line);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--color-on-dark-muted);
+  }
+  .operator p {
+    max-width: 60em;
+  }
+  .legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+  }
+  .legal-links a {
+    color: var(--color-white);
+    text-decoration: none;
+  }
+  .legal-links a:hover {
+    text-decoration: underline;
+  }
   .legal {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 8px 24px;
-    margin-top: 48px;
-    padding-top: 24px;
-    border-top: 1px solid var(--color-night-line);
+    margin-top: 20px;
     font-size: 0.875rem;
     color: var(--color-on-dark-muted);
   }

@@ -12,6 +12,7 @@ import Money from "../components/Money.astro";
 import { parse } from "yaml";
 import { section, list, listWithIds } from "../lib/content";
 import { shortPriceNote, inDevelopment, fixedPrices } from "../lib/pricing.mjs";
+import { legalPages, legalHref } from "../lib/legal";
 import plans from "../content/en/plans.json";
 import currenciesText from "../content/en/currencies.yaml?raw";
 
@@ -47,6 +48,9 @@ const modelsCopy = await section("pricingModels");
 const models = await list("models");
 const stateLabel = { available: "Available now", "in-development": "In development", planned: "Planned" } as const;
 const compare = await section("pricingCompare");
+// the terms a plan is used and bought under (the founder's handover of 2026-11-28)
+const legalCopy = await section("pricingLegal");
+const legal = await legalPages();
 const features = await listWithIds("planFeatures");
 const interfaces = await list("planInterfaces");
 const [usedLabel, doesLabel] = compare.groups ?? ["How you use it", "What it does"];
@@ -143,6 +147,17 @@ const fixedOf = (id?: string) => {
       }
     </ul>
     <p class="note">{page.note}</p>
+    <p class="legal-note">
+      {legalCopy.intro}{" "}
+      {
+        legal.map((doc, i) => (
+          <>
+            {i > 0 && " · "}
+            <a href={legalHref(doc.id)}>{doc.data.title}</a>
+          </>
+        ))
+      }
+    </p>
   </Section>
 
   <Section labelledby="compare-title">
@@ -665,6 +680,11 @@ const fixedOf = (id?: string) => {
   }
   .note {
     margin-top: 40px;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .legal-note {
+    margin-top: 8px;
     font-size: 0.875rem;
     color: var(--color-muted);
   }

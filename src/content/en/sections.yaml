@@ -258,6 +258,10 @@ pricingPage:
   note: "Prices exclude VAT and are yearly, set in your contract. Features marked planned are not yet available."
   caption: "Add-ons and services"
 
+pricingLegal:
+  title: "The terms"
+  intro: "The terms you use and buy Fistron under, and how we handle your data:"
+
 pricingWays:
   title: "Two ways in"
   intro: "Try Fistron on your own code for 30 days, or, as a startup, run your team on it for a year."
