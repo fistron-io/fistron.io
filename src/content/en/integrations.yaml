@@ -20,9 +20,18 @@
 - { id: jira, name: "Jira", status: available }
 - { id: mcp-sources, name: "Your own MCP servers, read-only", status: available }
 - { id: bugzilla, name: "Bugzilla", status: available }
-- { id: prometheus, name: "Prometheus", status: in-development }
-- { id: opentelemetry, name: "OpenTelemetry", status: in-development }
-- { id: tcms, name: "Test management systems", status: in-development }
-- { id: opa, name: "OPA policies", status: in-development }
 - { id: managed-models, name: "Fistron Managed models", status: in-development }
+# planned: what teams use most today and what is rising (the guide's Supported platforms)
 - { id: sovereign-llm, name: "Fistron Sovereign LLM, hosted in the EU", status: planned }
+- { id: azure-repos-boards, name: "Azure Repos and Azure Boards", status: planned }
+- { id: bitbucket, name: "Bitbucket", status: planned }
+- { id: forgejo-gitea, name: "Forgejo and Gitea", status: planned }
+- { id: linear, name: "Linear", status: planned }
+- { id: prometheus, name: "Prometheus", status: planned }
+- { id: opentelemetry, name: "OpenTelemetry", status: planned }
+- { id: grafana, name: "Grafana Loki and Tempo", status: planned }
+- { id: datadog, name: "Datadog", status: planned }
+- { id: sentry, name: "Sentry", status: planned }
+- { id: opensearch, name: "OpenSearch and Elasticsearch", status: planned }
+- { id: tcms, name: "Test management: TestRail, Xray, Zephyr", status: planned }
+- { id: opa, name: "OPA policies", status: planned }
