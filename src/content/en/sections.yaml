@@ -146,7 +146,7 @@ about:
 
 demo:
   title: "Start your pilot, free for 30 days"
-  intro: "30 days on one project, with every feature and without a card. Give us your work e-mail: Fistron makes your organisation and sends you an e-mail to verify it and choose your password."
+  intro: "30 days on one project, with every feature and without a card. Give us your work e-mail: Fistron sends you an e-mail to verify it and choose your password, and makes your organisation once you have."
   primaryCta: "Start my pilot"
   demoCta: "Try the demo"
   note: "Pilots open soon. This form doesn't send anything yet."
@@ -154,7 +154,7 @@ demo:
   faxJoke: "Just kidding :-)"
   successLabel: "Pilot requested"
   successTitle: "Evidence: 1. Confidence: high."
-  successText: "Check your e-mail: verify your address and choose your password, then sign in. Fištrónek is already setting up your organisation."
+  successText: "Check your e-mail: verify your address and choose your password. Fištrónek sets up your organisation as soon as you have, and you sign in."
   errorText: "That didn't go through. Please try again in a moment."
 
 contactPage:
