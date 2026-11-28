@@ -115,15 +115,30 @@ the same name in another jurisdiction is another, empty one (2026-11-13:
 read back from dl.fistron.io what they wrote. `npm run check`
 runs their tests (`node --test get/*.test.mjs registry/*.test.mjs`).
 
+## Search engines, headers and the preview image
+
+- `robots.txt` comes from `src/pages/robots.txt.ts`: crawling allowed and
+  the sitemap named while `site.indexable`, which is on unless the build
+  sets `PUBLIC_INDEXABLE=false` (a preview); then it disallows everything
+  and every page says `noindex`. While Cloudflare Access protects the site
+  no crawler reaches it, so the build is already what goes public.
+- `sitemap.xml` is written after the build (`scripts/sitemap.mjs`, part of
+  `npm run build`): every page but the 404 page, at its canonical address.
+- `public/_headers`: the security headers of every page and asset (a
+  Content-Security-Policy that allows only the site's own origin, HSTS,
+  no framing, no sniffing) and a year's cache for the hashed `/_astro/`
+  files. The forms' Worker sets its own (`no-store`).
+- `public/og.png` (1200×630): the preview image of shared links, from the
+  site's own origin; the wordmark, the category, the motto and Fištrónek.
+
 ## Going public
 
-1. Remove the Cloudflare Access application for fistron.io.
-2. Build with `PUBLIC_INDEXABLE=true` (removes the `noindex` meta tag).
-3. Replace `public/robots.txt` with one that allows crawling and points to a
-   sitemap.
-4. Set up the forms' Worker (above) and check that the legal pages
+1. Set up the forms' Worker (above) and check that the legal pages
    (`src/content/en/legal/`) are final: `draft: false` with their
    `effective` date.
-5. Have the mascot illustrations refined.
-6. Re-verify the survey figures in `src/content/en/signals.yaml` against their
+2. Remove the Cloudflare Access application for fistron.io; then the
+   checklist the founder runs right after (pages signed out, forms,
+   links, the installer and the registry).
+3. Have the mascot illustrations refined.
+4. Re-verify the survey figures in `src/content/en/signals.yaml` against their
    sources, and remove any that cannot be confirmed.

@@ -6,9 +6,11 @@ Related hosts are separate projects and servers: https://app.fistron.io (cloud
 services), https://docs.fistron.io and https://support.fistron.io;
 https://fistron.org is reserved for an open-source edition.
 
-The site stays private until launch: every page carries `noindex,
-nofollow` and `public/robots.txt` disallows crawling; what changes then is
-in [docs/hosting.md](docs/hosting.md#going-public).
+Cloudflare Access keeps the site private until launch. It is built ready
+to be public (robots.txt allows crawling and names the sitemap, no page
+says `noindex`), so removing Access is the only step; a preview build sets
+`PUBLIC_INDEXABLE=false`. The checklist is in
+[docs/hosting.md](docs/hosting.md#going-public).
 
 ## Stack
 
@@ -41,7 +43,8 @@ Run `npm run check && npm run build` before every commit. CI runs the same
   metrics, prices or quotes: use a visible placeholder and say so.
 - Use the brand tokens in `src/styles/tokens.css`; don't add colours or
   fonts elsewhere. No requests to third-party hosts (fonts, CDNs, analytics).
-- The site stays private (`noindex`, `robots.txt` disallow) until launch.
+- Cloudflare Access keeps the site private until launch; the build is
+  already what goes public.
 - Run `npm run check && npm run build` before proposing a change.
 - A change comes as one `git format-patch` file applicable with `git am`,
   or as a branch for a pull request; `main` changes only through merged

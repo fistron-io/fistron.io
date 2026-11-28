@@ -75,10 +75,13 @@ export const site = {
   ],
 
   /**
-   * Search engines may index the site only when PUBLIC_INDEXABLE=true at
-   * build time. Default: not indexable, the site is private until launch.
+   * Whether search engines may index the site: robots.txt allows crawling and
+   * names the sitemap, and no page says noindex. On by default, so removing
+   * Cloudflare Access is the only step to go public (while Access protects
+   * the site, no crawler reaches it); a preview build sets
+   * PUBLIC_INDEXABLE=false.
    */
-  indexable: import.meta.env.PUBLIC_INDEXABLE === "true",
+  indexable: import.meta.env.PUBLIC_INDEXABLE !== "false",
 
   /**
    * The Pilot form (Fistron ADR 0122): "/api/pilot", the forms' Worker
