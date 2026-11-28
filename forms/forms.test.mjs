@@ -124,7 +124,8 @@ function setUp({ cp = 202, mailFails = false } = {}) {
   const gate = new FormGate({ storage: { sql: sqlite() } });
   const sent = [];
   const forwarded = [];
-  let clock = Date.parse("2026-11-28T09:00:00Z");
+  // the platform's clock from now: the proof's library checks its expiry against the real one
+  let clock = Date.now();
   const env = {
     ALTCHA_HMAC_KEY: "a test key that signs the challenges",
     FORMS_TO: "mailbox@example.com",
