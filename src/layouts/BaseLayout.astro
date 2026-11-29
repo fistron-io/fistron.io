@@ -57,6 +57,8 @@ const canonical = new URL(Astro.url.pathname, site.url).toString();
     <meta property="og:image:alt" content={`${site.name}: ${site.category}. ${site.slogan}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <style is:inline set:html={scopeCss(mascotCss, ".fistronek") + scopeCss(statusCss, ".status-icon")} />
+    <!-- a page's own data for machines, e.g. the term AaaP's JSON-LD -->
+    <slot name="head" />
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>

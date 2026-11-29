@@ -60,7 +60,9 @@ const panel = (await getEntry("objective", "hero"))!.data;
     <dl class="aaap">
       <div>
         <dt>{vision.eyebrow ?? "Our vision"}</dt>
-        <dd class="aaap-title">{vision.title}</dd>
+        <dd class="aaap-title">
+          {vision.linkHref ? <a href={vision.linkHref}>{vision.title}</a> : vision.title}
+        </dd>
         {vision.lead && <dd class="aaap-lead">{vision.lead}</dd>}
         <dd>
           <details>
@@ -253,6 +255,11 @@ const panel = (await getEntry("objective", "hero"))!.data;
     font-size: 1.375rem;
     font-weight: 600;
     color: var(--color-white);
+  }
+  .aaap .aaap-title a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
   }
   .aaap summary {
     cursor: pointer;

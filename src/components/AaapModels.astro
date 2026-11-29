@@ -1,0 +1,76 @@
+---
+import { list } from "../lib/content";
+
+/**
+ * The cloud's "as a Service" models the name AaaP follows, and what each
+ * delivers, AaaP last and highlighted: one table for the term's page (/aaap/)
+ * and its section on /platform/, so they never differ.
+ */
+const models = await list("aaapModels");
+---
+
+<table class="models">
+  <caption>The models the name follows</caption>
+  <tbody>
+    {
+      models.map((m, i) => (
+        <tr class:list={{ ours: i === models.length - 1 }}>
+          <th scope="row">
+            <abbr title={m.name}>{m.term}</abbr>
+            <span class="name">{m.name}</span>
+          </th>
+          <td>{m.delivers}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .models {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    background: var(--surface-card);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+  .models caption {
+    text-align: left;
+    padding: 0 0 8px;
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+  .models th,
+  .models td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--color-line-soft);
+    text-align: left;
+    vertical-align: top;
+  }
+  .models tr:last-child th,
+  .models tr:last-child td {
+    border-bottom: 0;
+  }
+  .models th {
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  abbr {
+    display: block;
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+  .name {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+  .ours th,
+  .ours td {
+    background: var(--color-paper);
+  }
+  .ours abbr {
+    color: var(--color-indigo);
+  }
+</style>

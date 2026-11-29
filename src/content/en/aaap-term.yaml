@@ -1,0 +1,47 @@
+# The page of the term Assurance as a Platform (AaaP), /aaap/, after its definition and its
+# name (sections.yaml aaapDefinition, shared with /platform/) and the models the name follows
+# (aaap-models.yaml): written as a reference work would, in a neutral voice. AaaP is an open
+# term, a category, not a product's name: Fistron appears only in the parts origin and
+# fistron. A part's text marks **a term** in bold.
+- id: platform
+  heading: "A platform, not a service"
+  paragraphs:
+    - "It is a platform, not a service you hand your code to: it runs on the organisation's CI, repositories, trackers and model, hosted or in the organisation's own environment, and others build on it. Teams add their own rules; providers of other platforms can offer it inside their own services."
+- id: traits
+  heading: "What makes something an AaaP"
+  ordered: true
+  items:
+    - "**It runs over the tools already in place.** It connects to the CI, repositories, trackers and test frameworks an organisation uses and does not replace them."
+    - "**It reconciles.** For a change, a release or a service it compares the assurance that is needed with the evidence that exists, and names exactly what is missing."
+    - "**It acts, within a set level of autonomy.** It does the operational work of assurance itself (explaining failures, isolating unreliable tests, reviewing changes, proposing or repairing tests). What changes the organisation's code is proposed for approval unless the organisation allows more."
+    - "**It proves.** Every verdict keeps its evidence in a form another party can check: reports, signed attestations, packages for auditors."
+    - "**Its verdicts are reproducible.** Rules and evidence decide. A language model, where one is used, may propose and phrase; the same evidence gives the same verdict."
+    - "**It is continuous.** Assurance is produced for every change, not assembled before a release or an audit."
+- id: degrees
+  heading: "Degrees"
+  paragraphs:
+    - "An AaaP is **end-to-end** when it covers the path from a change's intent to its signed proof, and **autonomous** when it carries out the work itself at the level of autonomy the organisation chooses for each action."
+- id: not
+  heading: "What AaaP is not"
+  items:
+    - "Not **service assurance** as the term is used in telecommunications (monitoring the quality of network services)."
+    - "Not an **AI assurance platform** (governing the risk of AI models). An AaaP assures software changes, including changes written with AI."
+    - "Not a testing tool, a test management system or a CI system: it works over them."
+    - "Not testing or quality assurance as an outsourced service: the organisation's own teams and tools stay in charge."
+    - "Not a governance, risk and compliance register: it produces the technical evidence such a register refers to."
+    - "Not an accredited certificate: its attestations are evidence an accredited body may rely on, not a substitute for one."
+- id: origin
+  heading: "Origin and use of the term"
+  paragraphs:
+    - "The term was introduced in November 2026 by the makers of Fistron. It is meant as the name of a category: anyone may use it for a platform that meets the description above."
+- id: fistron
+  heading: "Fistron and AaaP"
+  paragraphs:
+    - "Fistron is end-to-end autonomous AaaP: from a change's intent to its signed proof, at the level of autonomy you choose for each action. Rules and evidence decide; a model, when you use one, proposes and phrases."
+  link:
+    label: "How Fistron works"
+    href: "/platform/"
+- id: cite
+  heading: "How to cite"
+  paragraphs:
+    - "\"Assurance as a Platform (AaaP)\", fistron.io/aaap, with the date of access."

@@ -132,6 +132,20 @@ const aaapModels = defineCollection({
   schema: z.object({ order, term: z.string(), name: z.string(), delivers: z.string() }),
 });
 
+/** The page of the term AaaP (/aaap/), after its definition: each part a heading and its
+ * paragraphs or items, **a term** in bold; Fistron only in the parts origin and fistron. */
+const aaapTerm = defineCollection({
+  loader: orderedList("aaap-term"),
+  schema: z.object({
+    order,
+    heading: z.string(),
+    paragraphs: z.array(z.string()).optional(),
+    items: z.array(z.string()).optional(),
+    ordered: z.boolean().optional(),
+    link: z.object({ label: z.string(), href: z.string() }).optional(),
+  }),
+});
+
 /** How AaaP works in Fistron (the AaaP definition on /platform/). */
 const aaapSteps = defineCollection({
   loader: orderedList("aaap-steps"),
@@ -415,6 +429,7 @@ export const collections = {
   planInterfaces,
   aaapModels,
   aaapSteps,
+  aaapTerm,
   models,
   differentiators,
   dogfood,

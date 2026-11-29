@@ -14,8 +14,8 @@ test("the platform's page is AaaP, with its definition and how it works, and kee
     sections.platformPage.intro,
     "How Fistron works, the CI platforms and integrations it uses, and where it runs. One set of artifacts for Fistron Cloud, on-premises, air-gapped and hybrid.",
   );
-  assert.match(sections.aaap.intro, /^Assurance as a Platform \(AaaP\) is /);
-  assert.ok(sections.aaap.paragraphs.some((p) => p.startsWith("The name follows the cloud's models")));
+  assert.match(sections.aaapDefinition.intro, /^Assurance as a Platform \(AaaP\) is /);
+  assert.ok(sections.aaapDefinition.paragraphs[0].startsWith("The name follows the cloud's models"));
   const models = parse(read("../content/en/aaap-models.yaml")).map((m) => m.term);
   assert.deepEqual(models, ["IaaS", "PaaS", "SaaS", "AaaP"]);
   assert.equal(parse(read("../content/en/aaap-steps.yaml")).length, 4);
@@ -35,4 +35,56 @@ test("Solutions in the header's menu is a link to /solutions/, the chevron opens
   assert.match(menu, /<a class:list=\{\["trigger", \{ current \}\]\} href=\{href\}>/);
   assert.match(menu, /class:list=\{\["toggle", \{ current \}\]\}[\s\S]*?data-dropdown-trigger/);
   assert.match(read("../config/site.ts"), /\{ label: "Solutions", href: "\/solutions\/", menu: "solutions" \}/);
+});
+
+// The term's own page (the founder's decision of 2026-11-29): an open term, defined once
+test("/aaap/ and /platform/#aaap say the same definition, name and models, from one source", () => {
+  const platform = read("../sections/Aaap.astro");
+  const page = read("../pages/aaap.astro");
+  for (const source of [platform, page]) {
+    assert.match(source, /section\("aaapDefinition"\)/);
+    assert.match(source, /<AaapModels \/>/);
+  }
+  // the section on /platform/ says no definition of its own, and links to the whole one
+  assert.equal(sections.aaap.intro, undefined);
+  assert.ok(!sections.aaap.paragraphs.some((p) => p.startsWith("The name follows")));
+  assert.equal(sections.aaap.linkHref, "/aaap/");
+  assert.equal(sections.aaap.linkLabel, "The full definition");
+  assert.match(platform, /copy\.linkHref/);
+});
+
+test("the term's page is neutral: Fistron only in its origin and in Fistron and AaaP", () => {
+  const parts = parse(read("../content/en/aaap-term.yaml"));
+  const text = (p) => [...(p.paragraphs ?? []), ...(p.items ?? [])].join(" ");
+  assert.deepEqual(
+    parts.map((p) => p.id),
+    ["platform", "traits", "degrees", "not", "origin", "fistron", "cite"],
+  );
+  for (const p of parts.filter((x) => !["origin", "fistron"].includes(x.id)))
+    assert.doesNotMatch(text(p), /Fistron/, p.id);
+  assert.doesNotMatch(sections.aaapDefinition.intro + sections.aaapDefinition.paragraphs.join(" "), /Fistron/);
+  assert.equal(parts.find((p) => p.id === "traits").items.length, 6);
+  assert.equal(parts.find((p) => p.id === "not").items.length, 6);
+  // Fistron's sentence is the same as on /platform/, and the page's one link goes there
+  const fistron = parts.find((p) => p.id === "fistron");
+  assert.equal(fistron.paragraphs[0], sections.aaap.paragraphs.at(-1));
+  assert.deepEqual(fistron.link, { label: "How Fistron works", href: "/platform/" });
+  assert.equal(sections.aaapPage.title, "Assurance as a Platform (AaaP): definition");
+});
+
+test("the term for machines: an inline DefinedTerm, nothing fetched from elsewhere", () => {
+  const page = read("../pages/aaap.astro");
+  assert.match(page, /<script slot="head" type="application\/ld\+json" is:inline set:html=\{described\} \/>/);
+  assert.match(page, /"@type": "DefinedTerm"/);
+  assert.match(page, /alternateName: "AaaP"/);
+  assert.match(page, /description: defined\.intro/);
+  assert.doesNotMatch(page, /<script[^>]* src=|<link[^>]* href="https?:/);
+  assert.match(read("../layouts/BaseLayout.astro"), /<slot name="head" \/>/);
+});
+
+test("the vision's title and the footer lead to the term; the menu's AaaP stays on /platform/", () => {
+  assert.equal(sections.vision.linkHref, "/aaap/");
+  assert.match(read("../sections/Hero.astro"), /<a href=\{vision\.linkHref\}>\{vision\.title\}<\/a>/);
+  assert.match(read("../components/Footer.astro"), /\{ label: "AaaP – Assurance as a Platform", href: "\/aaap\/" \}/);
+  assert.match(read("../config/site.ts"), /\{ label: "AaaP", href: "\/platform\/" \}/);
 });

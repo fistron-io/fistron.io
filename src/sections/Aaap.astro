@@ -1,16 +1,19 @@
 ---
 import { section, list } from "../lib/content";
 import Section from "../components/Section.astro";
+import AaapModels from "../components/AaapModels.astro";
 
 /**
  * AaaP, Assurance as a Platform, defined as a reference work would: what it
  * is, why it is called so (the cloud's "as a Service" models beside it) and
  * how it works in Fistron. The page's sections below it give the details.
+ * The definition and its name are the term's page's own (aaapDefinition,
+ * /aaap/), word for word; its whole definition is a link away.
  */
 const copy = await section("aaap");
-const models = await list("aaapModels");
+const defined = await section("aaapDefinition");
 const steps = await list("aaapSteps");
-const [term, ...definition] = copy.intro?.split(" is ") ?? [];
+const [term, ...definition] = defined.intro?.split(" is ") ?? [];
 ---
 
 <Section id="aaap" labelledby="aaap-title">
@@ -19,24 +22,17 @@ const [term, ...definition] = copy.intro?.split(" is ") ?? [];
   <div class="grid">
     <div class="text">
       <p class="lead"><dfn>{term}</dfn> is {definition.join(" is ")}</p>
+      {defined.paragraphs?.map((p) => <p>{p}</p>)}
       {copy.paragraphs?.map((p) => <p>{p}</p>)}
+      {
+        copy.linkHref && (
+          <p class="full">
+            <a href={copy.linkHref}>{copy.linkLabel}</a>
+          </p>
+        )
+      }
     </div>
-    <table class="models">
-      <caption>The models the name follows</caption>
-      <tbody>
-        {
-          models.map((m, i) => (
-            <tr class:list={{ ours: i === models.length - 1 }}>
-              <th scope="row">
-                <abbr title={m.name}>{m.term}</abbr>
-                <span class="name">{m.name}</span>
-              </th>
-              <td>{m.delivers}</td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
+    <AaapModels />
   </div>
   <h3 class="how">{copy.caption}</h3>
   <ol class="steps">
@@ -94,51 +90,8 @@ const [term, ...definition] = copy.intro?.split(" is ") ?? [];
     font-weight: 600;
     color: var(--color-heading);
   }
-  .models {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9375rem;
-    background: var(--surface-card);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-card);
-  }
-  .models caption {
-    text-align: left;
-    padding: 0 0 8px;
-    font-size: 0.8125rem;
-    color: var(--color-muted);
-  }
-  .models th,
-  .models td {
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--color-line-soft);
-    text-align: left;
-    vertical-align: top;
-  }
-  .models tr:last-child th,
-  .models tr:last-child td {
-    border-bottom: 0;
-  }
-  .models th {
-    font-weight: 400;
-    white-space: nowrap;
-  }
-  abbr {
-    display: block;
-    text-decoration: none;
+  .full a {
     font-weight: 600;
-    color: var(--color-heading);
-  }
-  .name {
-    font-size: 0.8125rem;
-    color: var(--color-muted);
-  }
-  .ours th,
-  .ours td {
-    background: var(--color-paper);
-  }
-  .ours abbr {
-    color: var(--color-indigo);
   }
   .how {
     margin: 48px 0 0;
