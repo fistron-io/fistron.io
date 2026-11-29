@@ -46,11 +46,24 @@ a form is not shown and the page gives the public address instead.
 
 Set up once, in Cloudflare's dashboard and with wrangler:
 
-1. Email Routing on the zone fistron.io (the sender `FORMS_FROM`,
-   `forms@fistron.io`, is an address of it), and the forms' mailbox as a
-   **verified destination address** (Email > Email Routing > Destination
-   addresses). The binding `FORMS_MAIL` sends only to verified addresses.
-2. The secrets, never in the repository:
+1. fistron.io in Cloudflare's Email Service, both ways (Compute > Email
+   Service; as Cloudflare's documentation has it on 2026-11-29):
+   - **Email Sending** > Onboard Domain > fistron.io: the sender
+     `FORMS_FROM`, `forms@fistron.io`, must be on a domain onboarded for
+     sending (records on `cf-bounce`, and `_dmarc` when there is none);
+   - **Email Routing** > Onboard Domain > fistron.io (MX, SPF and DKIM on
+     the root: they replace mail received elsewhere), and the forms' mailbox
+     as a **verified destination address** (Email Routing > Destination
+     Addresses). On the Workers Free plan the binding `FORMS_MAIL` sends
+     only to verified addresses. The mailbox may be on any domain; the
+     sender may not.
+   - Routing rules (Email Routing > fistron.io > Routing Rules): `forms` to
+     the forms' mailbox (a reply to the sender is not lost) and `security`
+     to the founder's (security@fistron.io is published on /legal/ and
+     /support/).
+2. The secrets, never in the repository (with wrangler, or in the
+   dashboard under the Worker fistron-io > Settings > Variables and
+   Secrets, of type Secret):
    `npx wrangler secret put ALTCHA_HMAC_KEY` (e.g. `openssl rand -hex 32`),
    `npx wrangler secret put FORMS_TO` (the forms' mailbox),
    `npx wrangler secret put PILOT_FORM_KEY` (the same value as the control
@@ -60,7 +73,13 @@ Set up once, in Cloudflare's dashboard and with wrangler:
    once the control plane's pilots are open.
 
 Without a setting, a form answers 503 and the page says to write to the
-public address. Locally: `npm run build`, then `npx wrangler dev --var
+public address. `https://fistron.io/api/challenge` shows the first part: a
+challenge (JSON) once `ALTCHA_HMAC_KEY` is set, `{"error":"unavailable"}`
+without it, the site's 404 page when the deployed Worker is older than the
+forms. A contact form that still does not go through then lacks `FORMS_TO`
+(503) or could not send (502: the mailbox not verified, or fistron.io not
+onboarded for sending); the browser's network tab shows the status.
+Locally: `npm run build`, then `npx wrangler dev --var
 ALTCHA_HMAC_KEY:test --var FORMS_TO:mailbox@example.com` serves the site and
 the Worker, and writes each e-mail to `.wrangler/tmp/email/` instead of
 sending it. `npm run check` runs the forms' tests (`forms/*.test.mjs`), with
