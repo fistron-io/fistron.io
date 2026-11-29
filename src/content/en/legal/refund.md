@@ -7,21 +7,21 @@ effective:
 draft: true
 ---
 
-You can get a full refund within 14 days of your first purchase of Individual or Team, without giving a reason.
+You can get a full refund within 14 days of your purchase of Individual or Team, without giving a reason.
 
-This money-back guarantee applies once per account (your GitHub or GitLab account). If you buy again after a refund, the later purchase has no money-back guarantee, and we may decline further purchases from an account that was refunded more than once. This does not limit any right the law gives you as a consumer.
+## 1. A purchase
 
-## 1. First purchase
+Ask Paddle for the refund at [paddle.net](https://paddle.net) within 14 days of the day you bought the plan. Paddle, which took the payment, refunds the full amount to the payment method you used.
 
-Write to fistron-support@keystartechnology.cz or use the customer portal within 14 days of the day you bought the plan. We will ask Paddle, which took the payment, to refund the full amount to the payment method you used. Your licence ends when the refund is made.
+The first licence of a purchase is valid for 16 days: the 14 days in which you can ask for a refund, and two more. After that it is renewed to the end of the period you paid for. After a refund it is not renewed and ends with its 16 days.
 
-This applies to everyone, businesses and consumers alike, and once per customer and plan.
+This applies to everyone, businesses and consumers alike.
 
 ## 2. Renewals
 
 A renewal payment is not refunded. You can cancel at any time, and your licence then runs until the end of the period you paid for.
 
-If a yearly plan renewed and you did not mean it to, write to us within 14 days of the renewal and we will refund it if the plan was not used after the renewal.
+If a yearly plan renewed and you did not mean it to, ask Paddle at [paddle.net](https://paddle.net) within 14 days of the renewal; it is refunded if the plan was not used after the renewal.
 
 ## 3. Model credit and top-ups
 

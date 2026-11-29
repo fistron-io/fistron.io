@@ -71,11 +71,17 @@ What a model writes is a proposal. Fistron's verdicts come from rules and eviden
 
 Prices are shown on the pricing page and at checkout, with taxes added by Paddle where they apply.
 
-Subscriptions renew automatically for the same period, monthly or yearly, until you cancel. For Team, the number of active committers is counted at each renewal and the price follows it.
+Subscriptions renew automatically for the same period, monthly or yearly, until you cancel.
+
+The licence of a new purchase is first issued for 16 days (the 14 days in which you can ask for a refund, and two more) and is then renewed to the end of the period you paid for. With Individual you receive each renewal by e-mail, and Fistron fetches it itself where you signed in with `fistron licence login`; a Team's control plane fetches its own. After a refund it is not renewed.
+
+**Team** is bought by card from a Pilot, by its administrator. You give the number of active committers when you buy it, at least 3. Each month Fistron counts your organisation's active committers, and your next payment is for the number counted, at least 3; a change in the count is never charged for a period already paid.
+
+If a customer of Individual invited your organisation to Fistron with their invite code, the months of Individual they paid and were not refunded, at most 3 and at the price they were paid, come off your organisation's first Team invoice, once.
 
 You can cancel at any time in the customer portal. Your licence then runs until the end of the period you paid for and is not renewed.
 
-If a payment fails, we will tell you. If it is not settled within [7] days, your licence ends.
+If a payment fails, we will tell you. If it is not settled within 7 days, your licence ends.
 
 We may change prices for future periods. We will tell you at least 30 days before your next renewal, and you may cancel before it applies.
 
