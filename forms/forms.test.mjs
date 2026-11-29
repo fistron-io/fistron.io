@@ -40,6 +40,13 @@ test("the Pilot form needs a name, a work e-mail and a company, without links", 
   assert.deepEqual(pilotFields(null).problems, ["body"]);
 });
 
+test("the Pilot form passes an Individual's invite code on, and only a code", () => {
+  const asked = { name: "Ada Example", email: "ada@example.com", company: "Acme" };
+  assert.deepEqual(pilotFields({ ...asked, invite: " INV-BCDF-GHJK " }).fields, { ...asked, invite: "INV-BCDF-GHJK" });
+  assert.deepEqual(pilotFields({ ...asked, invite: "" }).fields, asked);
+  assert.deepEqual(pilotFields({ ...asked, invite: "<script>" }).problems, ["invite"]);
+});
+
 test("the contact form's purpose, committers and message", () => {
   const sent = {
     purpose: "team-invoice",

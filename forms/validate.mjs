@@ -22,6 +22,7 @@ export const LIMITS = { name: 100, company: 120, email: 254, message: 4000, comm
 
 const CONTROL = /[\u0000-\u0008\u000b-\u001f\u007f]/;
 const LINK = /https?:|www\.|:\/\/|<|>|\[url/i;
+const INVITE = /^INV-[B-Z]{4}-[B-Z]{4}$/;
 const EMAIL = /^[^\s@<>()[\]",;:\\]+@[^\s@<>()[\]",;:\\]+\.[^\s@<>()[\]",;:\\]{2,}$/;
 
 const text = (value) => (typeof value === "string" ? value.trim() : "");
@@ -51,6 +52,10 @@ export function pilotFields(body) {
   line(fields, problems, body, "name", { required: true });
   email(fields, problems, body);
   line(fields, problems, body, "company", { required: true });
+  // an Individual's invite code (Fistron ADR 0152 point 5): its paid months off Team's first invoice
+  const invite = text(body.invite);
+  if (invite && !INVITE.test(invite)) problems.push("invite");
+  else if (invite) fields.invite = invite;
   return { fields, problems };
 }
 

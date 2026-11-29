@@ -67,6 +67,11 @@ const demo = site.services.demo;
         <label class="hp" aria-hidden="true"
           >Website<input type="text" name="website" tabindex="-1" autocomplete="off" value="" /></label
         >
+        <input type="hidden" name="invite" value="" />
+        <p class="hint invite-note" hidden>
+          With your invite code <strong class="invite-code"></strong>: when your team buys Team, the months of
+          Individual you paid come off the first invoice.
+        </p>
         {
           copy.faxLabel && (
             <label>
@@ -100,6 +105,16 @@ const demo = site.services.demo;
   import { wireForm } from "../lib/forms-client";
 
   const form = document.querySelector<HTMLFormElement>("#pilot-form");
+  // an Individual's invite code from the account's page (?invite=INV-BCDF-GHJK, Fistron ADR 0152 point 5)
+  const invite = new URLSearchParams(window.location.search).get("invite") ?? "";
+  if (form && /^INV-[B-Z]{4}-[B-Z]{4}$/.test(invite)) {
+    const field = form.querySelector<HTMLInputElement>('input[name="invite"]');
+    const note = form.querySelector<HTMLElement>(".invite-note");
+    const code = form.querySelector<HTMLElement>(".invite-code");
+    if (field) field.value = invite;
+    if (code) code.textContent = invite;
+    if (note) note.hidden = false;
+  }
   if (form && form.dataset.path) {
     wireForm(form, (f) => Object.fromEntries(new FormData(f)));
   } else if (form) {
