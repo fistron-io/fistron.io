@@ -5,9 +5,13 @@ import Section from "../components/Section.astro";
 import StatusIcon from "../components/StatusIcon.astro";
 
 const copy = await section("hero");
+// Under the headline the purpose (the founder's handover of 2026-11-29); then, framed
+// under the hero, the vision and the mission, a title and one line each with their whole
+// texts folded (his choices of that day); the purpose's three points follow in their band.
+const purpose = await section("purpose");
+const vision = await section("vision");
+const [mission] = vision.paragraphs ?? [];
 const panel = (await getEntry("objective", "hero"))!.data;
-// **text** in the intro is shown emphasised; everything else is plain text.
-const introParts = (copy.intro ?? "").split("**").map((text, i) => ({ text, strong: i % 2 === 1 }));
 ---
 
 <Section id="top" tone="mist" contours={{ cx: 410, cy: 250 }} labelledby="hero-title">
@@ -15,20 +19,8 @@ const introParts = (copy.intro ?? "").split("**").map((text, i) => ({ text, stro
     <div class="text">
       {copy.eyebrow && <p class="eyebrow">{copy.eyebrow}</p>}
       <h1 id="hero-title">{copy.title}</h1>
-      <p class="intro">{introParts.map((part) => (part.strong ? <strong>{part.text}</strong> : part.text))}</p>
-      {
-        copy.promise && (
-          <p class="promise">
-            {copy.promise}
-            {copy.promiseLink && (
-              <>
-                {" "}
-                <a href={copy.promiseLink}>How</a>
-              </>
-            )}
-          </p>
-        )
-      }
+      <p class="purpose-title">{purpose.title}</p>
+      {purpose.intro && <p class="purpose">{purpose.intro}</p>}
       <div class="ctas">
         <a href="#trial" class="btn btn-primary">{copy.primaryCta}</a>
         <a href="#solutions" class="btn btn-secondary">{copy.secondaryCta}</a>
@@ -65,6 +57,34 @@ const introParts = (copy.intro ?? "").split("**").map((text, i) => ({ text, stro
         {copy.caption}
       </figcaption>
     </figure>
+    <dl class="aaap">
+      <div>
+        <dt>{vision.eyebrow ?? "Our vision"}</dt>
+        <dd class="aaap-title">{vision.title}</dd>
+        {vision.lead && <dd class="aaap-lead">{vision.lead}</dd>}
+        <dd>
+          <details>
+            <summary>Our whole vision</summary>
+            <p>{vision.intro}</p>
+          </details>
+        </dd>
+      </div>
+      {
+        mission && (
+          <div>
+            <dt>{vision.linkLabel ?? "Our mission"}</dt>
+            {vision.missionTitle && <dd class="aaap-title">{vision.missionTitle}</dd>}
+            {vision.missionLead && <dd class="aaap-lead">{vision.missionLead}</dd>}
+            <dd>
+              <details>
+                <summary>Our whole mission</summary>
+                <p>{mission}</p>
+              </details>
+            </dd>
+          </div>
+        )
+      }
+    </dl>
   </div>
 
   {copy.note && <p class="hero-note">{copy.note} <a href="/roadmap/">See the roadmap.</a></p>}
@@ -96,25 +116,20 @@ const introParts = (copy.intro ?? "").split("**").map((text, i) => ({ text, stro
     letter-spacing: -0.025em;
     color: var(--color-heading);
   }
-  .intro {
+  .purpose-title {
     margin-top: 28px;
-    font-size: 1.3125rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--color-leaf-text);
+  }
+  .purpose {
+    margin-top: 12px;
+    font-size: 1.25rem;
     line-height: 1.55;
     color: var(--color-ink-2);
     max-width: 34em;
-  }
-  .promise {
-    margin-top: 20px;
-    padding-left: 14px;
-    border-left: 3px solid var(--color-leaf-text);
-    font-size: 1.0625rem;
-    line-height: 1.5;
-    color: var(--color-ink-2);
-    max-width: 38em;
-  }
-  .intro strong {
-    font-weight: 600;
-    color: var(--color-heading);
   }
   .ctas {
     display: flex;
@@ -126,6 +141,10 @@ const introParts = (copy.intro ?? "").split("**").map((text, i) => ({ text, stro
     flex: 1 1 460px;
     min-width: 0;
     margin: 0;
+    order: 2;
+  }
+  .text {
+    order: 1;
   }
   .panel {
     background: var(--surface-card);
@@ -204,6 +223,53 @@ const introParts = (copy.intro ?? "").split("**").map((text, i) => ({ text, stro
     background: var(--color-indigo-tint);
     border-radius: var(--radius-sm);
     padding: 3px 10px;
+  }
+  /* a line of its own under the text and the example; on a phone right under the text,
+     before the example, so that the vision and the mission stay at the top */
+  .aaap {
+    flex: 1 1 100%;
+    order: 3;
+    margin: 0;
+    padding: 32px 36px;
+    border-radius: 16px;
+    background: var(--color-brand-fill);
+    color: var(--color-on-dark);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 32px 48px;
+  }
+  .aaap dt {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-leaf-light);
+  }
+  .aaap dd {
+    margin: 8px 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  .aaap .aaap-title {
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: var(--color-white);
+  }
+  .aaap summary {
+    cursor: pointer;
+    font-size: 0.9375rem;
+    color: var(--color-leaf-light);
+  }
+  .aaap details p {
+    margin-top: 8px;
+    font-size: 1rem;
+  }
+  @media (max-width: 1000px) {
+    .aaap {
+      order: 2;
+    }
+    .example {
+      order: 3;
+    }
   }
   .hero-note {
     margin-top: 40px;

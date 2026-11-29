@@ -4,21 +4,57 @@
 hero:
   eyebrow: "Assured, not assumed."
   title: "End-to-end autonomous Assurance as a Platform"
-  intro: "Fistron defines **Assurance as a Platform (AaaP)**: autonomous quality and compliance assurance, end to end, with engineers who grow along the way. By orchestrating the tools you already run, it delivers an **end-to-end solution** for the quality your customers, auditors and regulators expect, including **ISO certification that supports NIS2 and EU DORA**, under your control and with the proof they accept. **Deterministic where it counts, AI where it helps.**"
   note: "CI failure analysis, change assessment, test plans, coverage gaps and the checks for code written with AI work today. Compliance in the tool, Fištrónek with measurable outcomes, the risk of each change, the repair of tests that work badly, new tests, the Fast Feedback Loop and Distributed Continuous Verification are implemented and being validated. People and guarantees are set per contract."
-  promise: "AI that serves your people and never replaces them: faster work, engineers who grow, and every model's word labelled and held to the evidence, never trusted blindly."
-  promiseLink: "/solutions/become-a-developer/"
   primaryCta: "Start your pilot, free for 30 days"
   secondaryCta: "Explore the solutions"
   caption: "Target workflow with example data. In development."
 
+# Our purpose (the founder's handover of 2026-11-29): in the hero directly under the
+# headline, its three points in the band under the hero; the approved wording, not to
+# be rewritten.
+purpose:
+  title: "Elevate engineering potential."
+  intro: "Engineers did not choose this work to find out why a build failed. Fistron takes over the operational side of quality, so your people do what they enjoy and are strong in, deliver faster, and grow."
+  points:
+    - title: "Less firefighting"
+      text: "The cause of a failure in minutes, flaky tests quarantined."
+      status: available
+      note: "Flaky quarantine runs in shadow mode."
+      links:
+        - label: "Quality improvement"
+          href: "/solutions/quality-improvement/"
+    - title: "More building"
+      text: "A fast feedback loop, less manual work."
+      status: available
+      links:
+        - label: "Fast Feedback Loop"
+          href: "/solutions/fast-feedback-loop/"
+        - label: "Manual Quality Verification"
+          href: "/solutions/manual-verification/"
+    - title: "Growing people"
+      text: "Become a developer, review by the team's rules."
+      status: available
+      links:
+        - label: "Become a developer"
+          href: "/solutions/become-a-developer/"
+        - label: "Review by your team's rules"
+          href: "/solutions/code-review-rules/"
+  note: "For the organisation, the same idea: people who grow are how a company grows."
+  linkLabel: "Expand and grow your business"
+  linkHref: "/solutions/expand-and-grow/"
+
+# Our vision and mission, in the framed band under the hero (the founder's choices of
+# 2026-11-29): a title and one line each, the whole approved texts folded under them.
 vision:
   eyebrow: "Our vision"
   title: "Assurance as a Platform (AaaP)"
-  intro: "Infrastructure became a platform, software became a service. Assurance is next: software that is assured, not assumed, where every change, release and service ships with proof anyone can check."
+  lead: "Assurance is next: software that is assured, not assumed."
+  missionTitle: "One autonomous assurance platform"
+  missionLead: "From the tools you already run, with the operational work taken off your people."
+  intro: "Infrastructure became a platform, software became a service. Assurance is next: software that is assured, not assumed, where every change, release and service ships with proof anyone can check, and where engineers spend their time building instead of chasing failures."
   linkLabel: "Our mission"
   paragraphs:
-    - "Fistron, the end-to-end autonomous AaaP, turns the tools teams already run into one autonomous assurance platform. It finds what is missing, proves quality and compliance with evidence, and does the repetitive work, so people decide and grow, under their own control."
+    - "Fistron, the end-to-end autonomous AaaP, turns the tools teams already run into one autonomous assurance platform. It finds what is missing, proves quality and compliance with evidence, and takes over the operational work: why a build failed, flaky tests, manual checks. People get their time back to build, decide and grow in what they do best, under their own control."
 
 problem:
   title: "Why assurance needs a platform"

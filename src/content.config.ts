@@ -41,6 +41,24 @@ const sections = defineCollection({
     secondaryCta: z.string().optional(),
     demoCta: z.string().optional(),
     linkLabel: z.string().optional(),
+    linkHref: z.string().optional(),
+    // the vision and mission's short lines on the homepage, their whole texts folded under
+    // them (the founder's choice of 2026-11-29)
+    lead: z.string().optional(),
+    missionTitle: z.string().optional(),
+    missionLead: z.string().optional(),
+    // a section's points, each with its state by the site's rule and the pages that do it today
+    points: z
+      .array(
+        z.object({
+          title: z.string(),
+          text: z.string(),
+          status,
+          note: z.string().optional(),
+          links: z.array(z.object({ label: z.string(), href: z.string() })).min(1),
+        }),
+      )
+      .optional(),
     quip: z.string().optional(),
     promise: z.string().optional(),
     promiseLink: z.string().optional(),
