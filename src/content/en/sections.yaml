@@ -336,6 +336,14 @@ startupsPage:
   primaryCta: "Apply for the Startup Pilot"
   note: "Apply with the contact form until the application form is ready: your company with its founding date and country, or \"not founded yet\" with your name and a few sentences about your product; your website, how many engineers, your GitHub or GitLab organisation, and who referred you. After a few months we may ask for your logo and a short story; saying no changes nothing."
 
+supportPage:
+  title: "Support"
+  intro: "Where to turn when Fistron does not do what you expect, and what your plan includes."
+  groups: ["Where to turn", "What your plan includes"]
+  note: "Everything each plan includes, new versions and fixes too:"
+  linkLabel: "Pricing"
+  linkHref: "/pricing/"
+
 pricingCompare:
   title: "What each plan includes"
   intro: "The licence names your plan, and Fistron does what it includes: the table is the product's own. In the product, your organisation's page shows the same and lets an admin ask for more."

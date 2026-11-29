@@ -214,6 +214,14 @@ const startups = defineCollection({
   loader: orderedList("startups"),
   schema: simpleItem.extend({ part: z.enum(["included", "excluded", "who"]) }),
 });
+/** The page /support/: where to turn, and what each plan includes (2026-11-29). */
+const support = defineCollection({
+  loader: orderedList("support"),
+  schema: simpleItem.extend({
+    part: z.enum(["channel", "plan"]),
+    links: z.array(z.object({ label: z.string(), href: z.string() })).optional(),
+  }),
+});
 const steps = defineCollection({ loader: orderedList("steps"), schema: simpleItem });
 const trust = defineCollection({ loader: orderedList("trust"), schema: simpleItem });
 const governance = defineCollection({ loader: orderedList("governance"), schema: simpleItem });
@@ -400,6 +408,7 @@ export const collections = {
   pricing,
   pricingProgrammes,
   startups,
+  support,
   pricingExtras,
   pricingExamples,
   planFeatures,

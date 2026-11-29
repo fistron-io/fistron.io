@@ -39,7 +39,7 @@ export const site = {
     "Hi, developer. Fištrónek checked this console.",
     "0 errors, 0 warnings, 0 flaky tests.",
     "Your own pipeline? We'd need evidence for that.",
-    "Docs are coming soon at docs.fistron.io.",
+    "The docs are at docs.fistron.io.",
   ],
 
   /**
@@ -50,6 +50,7 @@ export const site = {
   services: {
     app: { url: "https://app.fistron.io", live: true },
     docs: { url: "https://docs.fistron.io", live: true },
+    /** Until it runs, the footer's Support opens the page /support/ (2026-11-29). */
     support: { url: "https://support.fistron.io", live: false },
     openSource: { url: "https://fistron.org", live: false },
     /** The demo (Fistron ADR 0122): every page with invented data, without an account. */

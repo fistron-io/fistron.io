@@ -1,0 +1,144 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import { section, list } from "../lib/content";
+import { site } from "../config/site";
+
+// Support (the founder's choice of 2026-11-29): where to turn and what each
+// plan includes, until support.fistron.io runs. The plans' lines are those of
+// /pricing/; no response time is promised beyond what a contract sets.
+const page = await section("supportPage");
+const items = await list("support");
+const [channelsLabel, plansLabel] = page.groups ?? ["Where to turn", "What your plan includes"];
+const channels = items.filter((i) => i.part === "channel");
+const plans = items.filter((i) => i.part === "plan");
+
+/** "docs:/x/" is the guide's page x, "mailto:support" the site's one public address. */
+function resolved(link: { label: string; href: string }) {
+  if (link.href === "mailto:support") {
+    return { label: site.operator.email, href: `mailto:${site.operator.email}` };
+  }
+  if (link.href.startsWith("docs:")) {
+    return { label: link.label, href: `${site.services.docs.url}${link.href.slice("docs:".length)}` };
+  }
+  return link;
+}
+---
+
+<BaseLayout title={page.title} description={page.intro}>
+  <PageHeader title={page.title} intro={page.intro} art={{ pose: "desk", label: "Fištrónek at his desk" }} />
+
+  <Section labelledby="channels-title">
+    <h2 id="channels-title">{channelsLabel}</h2>
+    <ul class="cards">
+      {
+        channels.map((item) => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            {item.links && (
+              <ul class="links">
+                {item.links.map(resolved).map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section tone="white" labelledby="plans-title">
+    <h2 id="plans-title">{plansLabel}</h2>
+    <dl class="plans">
+      {
+        plans.map((plan) => (
+          <div>
+            <dt>{plan.title}</dt>
+            <dd>{plan.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="note">
+      {page.note} <a href={page.linkHref}>{page.linkLabel} →</a>
+    </p>
+  </Section>
+</BaseLayout>
+
+<style>
+  h2 {
+    font-size: var(--text-h3, 1.5rem);
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+  }
+  .cards > li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--surface-card);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    padding: 24px;
+  }
+  .cards h3 {
+    font-size: 1.1875rem;
+    font-weight: 500;
+    color: var(--color-heading);
+  }
+  .cards p {
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-wrap: anywhere;
+  }
+  .plans {
+    margin-top: 20px;
+    display: grid;
+    gap: 0;
+    max-width: 80ch;
+  }
+  .plans > div {
+    display: grid;
+    grid-template-columns: minmax(8rem, 12rem) 1fr;
+    gap: 8px 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .plans dt {
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+  .plans dd {
+    margin: 0;
+    color: var(--color-ink-2);
+  }
+  .note {
+    margin-top: 28px;
+    color: var(--color-ink-2);
+  }
+  @media (max-width: 640px) {
+    .plans > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
