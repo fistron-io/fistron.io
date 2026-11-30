@@ -71,3 +71,26 @@ test("the currency shown first is the visitor's country's, by the browser alone"
   assert.equal(defaultCurrency({ languages: ["en"] }, countries), "EUR");
   assert.equal(defaultCurrency({}, countries), "EUR");
 });
+
+test("what a team pays by card: the price per committer × its active committers, in each currency", async () => {
+  const { committersPay } = await import("./pricing.mjs");
+  const plans = JSON.parse(content("plans.json"));
+  const team = plans.plans.find((p) => p.plan === "team").price;
+  const fixed = parse(content("currencies.yaml")).fixed.team;
+  assert.deepEqual(committersPay(team, fixed, "monthly_per_committer", 3), {
+    EUR: "EUR 75",
+    USD: "USD 84",
+    CZK: "CZK 1,830",
+  });
+  assert.deepEqual(committersPay(team, fixed, "yearly_per_committer", 10), {
+    EUR: "EUR 2,400",
+    USD: "USD 2,690",
+    CZK: "CZK 59,000",
+  });
+  // fewer than 3 are priced as 3; a price the core does not have, none
+  assert.equal(committersPay(team, fixed, "yearly_per_committer", 1)?.EUR, "EUR 720");
+  assert.equal(committersPay({ monthly_per_committer: 45 }, undefined, "yearly_per_committer", 3), undefined);
+  // the Terms say the same examples as the page (scripts/check-plans.mjs too)
+  const terms = readFileSync(new URL("../content/en/legal/terms.md", import.meta.url), "utf8");
+  assert.match(terms, /3 active committers cost EUR 75 a month or EUR 720 a year, and 10 cost EUR 250 a month or EUR 2,400 a year/);
+});

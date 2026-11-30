@@ -79,6 +79,7 @@
         "monthly_per_committer": 25,
         "yearly_minimum": 0,
         "minimum_committers": 3,
+        "yearly_per_committer": 240,
         "model_pool_monthly_per_committer": 5
       },
       "fistroneer_days": 0

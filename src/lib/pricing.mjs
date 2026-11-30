@@ -47,6 +47,29 @@ export function money(currency, amount) {
 }
 
 /**
+ * What a number of active committers pays at a plan's price per committer, in EUR and in
+ * each currency of the plan's fixed prices (currencies.yaml), at least the plan's fewest
+ * priced: Team's 3 active committers a month are { EUR: "EUR 75", USD: "USD 84", CZK:
+ * "CZK 1,830" }. None when the core has no such price.
+ * @param {Record<string, any> | null | undefined} price the core's price of the plan (plans.json)
+ * @param {Record<string, Record<string, number>> | undefined} fixed the plan's fixed prices
+ * @param {"monthly_per_committer" | "yearly_per_committer"} key
+ * @param {number} committers
+ * @returns {Record<string, string> | undefined}
+ */
+export function committersPay(price, fixed, key, committers) {
+  const eur = price?.[key];
+  if (typeof eur !== "number") return undefined;
+  const priced = Math.max(committers, price?.minimum_committers ?? 0);
+  /** @type {Record<string, string>} */
+  const shown = { EUR: money("EUR", priced * eur) };
+  for (const [currency, amount] of Object.entries(fixed?.[key] ?? {})) {
+    shown[currency] = money(currency, priced * amount);
+  }
+  return shown;
+}
+
+/**
  * What stays in EUR (the model credit, the model pool), with about how much it is in
  * another currency: CZK to the tens, USD to the dollar, or the half dollar under ten.
  * @param {number} eur

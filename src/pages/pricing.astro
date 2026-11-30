@@ -11,7 +11,7 @@ import Working from "../components/Working.astro";
 import Money from "../components/Money.astro";
 import { parse } from "yaml";
 import { section, list, listWithIds } from "../lib/content";
-import { shortPriceNote, inDevelopment, fixedPrices } from "../lib/pricing.mjs";
+import { shortPriceNote, inDevelopment, fixedPrices, committersPay } from "../lib/pricing.mjs";
 import { legalPages, legalHref } from "../lib/legal";
 import { LABELS } from "../lib/capabilities.mjs";
 import plans from "../content/en/plans.json";
@@ -66,6 +66,19 @@ const fixedOf = (id?: string) => {
   const plan = plans.plans.find((p) => p.plan === id);
   return plan && currencies.fixed[plan.plan] ? fixedPrices(plan, currencies.fixed[plan.plan]) : undefined;
 };
+// Team bought by card (the founder, 2026-11-30): the price per active committer × the
+// active committers, a month and a year, in each currency (currencies.yaml), for the
+// fewest priced and for 10; Terms section 6 says the same (scripts/check-plans.mjs)
+const teamCopy = await section("pricingTeam");
+const teamPrice = plans.plans.find((p) => p.plan === "team")?.price;
+const teamExamples = [teamPrice?.minimum_committers ?? 3, 10];
+const [monthLabel, yearLabel] = teamCopy.groups ?? ["A month", "A year"];
+const teamPeriods = [
+  ["monthly_per_committer", monthLabel],
+  ["yearly_per_committer", yearLabel],
+] as const;
+const moneyData = (shown: Record<string, string>) =>
+  Object.fromEntries(Object.entries(shown).map(([c, v]) => [`data-${c.toLowerCase()}`, v]));
 ---
 
 <BaseLayout title="Pricing" description={page.intro}>
@@ -285,6 +298,44 @@ const fixedOf = (id?: string) => {
       }
     </ul>
     <p class="note">{how.note}</p>
+  </Section>
+
+  <Section labelledby="team-title">
+    <h2 id="team-title" class="block-title">{teamCopy.title}</h2>
+    {teamCopy.intro && <p class="how-intro">{teamCopy.intro}</p>}
+    <table class="team-pays">
+      <thead>
+        <tr>
+          <th scope="col">{teamCopy.caption}</th>
+          {teamPeriods.map(([, label]) => <th scope="col">{label}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          teamExamples.map((n) => (
+            <tr>
+              <th scope="row">{n}</th>
+              {teamPeriods.map(([key]) => {
+                const paid = committersPay(teamPrice, currencies.fixed.team, key, n);
+                return (
+                  <td>
+                    {paid && (
+                      <span class="money" {...moneyData(paid)}>
+                        {paid.EUR}
+                      </span>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <div class="how">
+      {teamCopy.paragraphs?.map((p) => <p>{p}</p>)}
+    </div>
+    {teamCopy.note && <p class="note">{teamCopy.note}</p>}
   </Section>
 
   <Section labelledby="days-title">
@@ -612,6 +663,27 @@ const fixedOf = (id?: string) => {
     margin-top: 12px;
     max-width: 72ch;
     color: var(--color-ink-2);
+  }
+  .team-pays {
+    margin-top: 20px;
+    border-collapse: collapse;
+    width: min(100%, 480px);
+  }
+  .team-pays th,
+  .team-pays td {
+    padding: 10px 16px 10px 0;
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+    color: var(--color-ink-2);
+  }
+  .team-pays thead th {
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+  .team-pays td {
+    font-weight: 500;
+    color: var(--color-heading);
+    white-space: nowrap;
   }
   .examples-title {
     margin-top: 40px;

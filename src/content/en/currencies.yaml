@@ -23,4 +23,8 @@ fixed:
     with_model.yearly: { USD: 309, CZK: 6800 }
   team:
     monthly_per_committer: { USD: 28, CZK: 610 }
-note: "Individual and Team: at checkout you pay your country's price, in USD in the United States, in CZK in Czechia, elsewhere in EUR or your own currency. Business and Enterprise are priced in EUR. The model credit and the model pool are in EUR. Prices exclude VAT."
+    # a year paid ahead, EUR 240 (20 % off, the founder 2026-11-30): USD 269 and CZK 5,900
+    yearly_per_committer: { USD: 269, CZK: 5900 }
+# Paddle sells in these three only: its automatic conversion to other local currencies is
+# off, so every other country pays EUR (the founder, 2026-11-30)
+note: "Individual and Team: you pay in USD in the United States, in CZK in Czechia and in EUR everywhere else. The currency follows your country, which Paddle's checkout finds and lets you change; this choice only shows the prices. Business and Enterprise are priced in EUR. The model credit and the model pool are in EUR. Prices exclude VAT."

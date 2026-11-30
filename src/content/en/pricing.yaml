@@ -49,7 +49,7 @@
 - id: team
   name: "Team"
   price: "EUR 25"
-  priceNote: "per active committer a month"
+  priceNote: "per active committer a month, or EUR 240 a year"
   minimum: "From 3 active committers, no minimum"
   for: "For a team that wants its failures explained and its tests in order"
   features:

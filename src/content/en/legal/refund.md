@@ -23,6 +23,8 @@ A renewal payment is not refunded. You can cancel at any time, and your licence 
 
 If a yearly plan renewed and you did not mean it to, ask Paddle at [paddle.net](https://paddle.net) within 14 days of the renewal; it is refunded if the plan was not used after the renewal.
 
+For Team paid yearly, a pro rata charge for active committers added during the year is not refunded. When fewer active committers are counted, nothing is refunded for the year already paid: the lower number applies from the renewal.
+
 ## 3. Model credit and top-ups
 
 Model credit included in a plan and credit you bought on top is not refunded once any of it has been used.

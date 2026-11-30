@@ -96,6 +96,20 @@ for (const example of parse(read("pricing-examples.yaml"))) {
   } else if (!example.text.includes(eur(yearly))) {
     problems.push(`${example.id}: its text does not say ${eur(yearly)}`);
   }
+  // a team's year paid ahead (Team, the founder 2026-11-30): its price too
+  if (price.minimum_committers && price.yearly_per_committer && !example.text.includes(eur(priced * price.yearly_per_committer))) {
+    problems.push(`${example.id}: its text does not say ${eur(priced * price.yearly_per_committer)} paid yearly`);
+  }
+}
+// Team bought by card (the founder, 2026-11-30): the Terms say its price with the examples
+// of /pricing/ (the fewest priced and 10 active committers, monthly and yearly)
+const team = byId.team?.price;
+if (team?.yearly_per_committer) {
+  const terms = readFileSync(new URL("../src/content/en/legal/terms.md", import.meta.url), "utf8");
+  const [few, ten] = [team.minimum_committers ?? 3, 10];
+  const pay = (n) => `${eur(n * team.monthly_per_committer)} a month or ${eur(n * team.yearly_per_committer)} a year`;
+  const said = `${few} active committers cost ${pay(few)}, and ${ten} cost ${pay(ten)}`;
+  if (!terms.includes(said)) problems.push(`terms.md does not say Team's examples: ${said}`);
 }
 // Individual and Team in USD and CZK (currencies.yaml, the founder 2026-11-26): each fixed
 // price stands for one of the core's, in every currency the page shows, within 10 % of the

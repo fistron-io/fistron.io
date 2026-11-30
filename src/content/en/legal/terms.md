@@ -28,7 +28,7 @@ You accept these terms when you start a pilot, complete a purchase, or install o
 
 The features of each plan are those described on our pricing page at the time of your purchase or renewal.
 
-An **active committer** is a person who authored at least one commit in the last 90 days in the repositories in scope. Automated accounts are not counted.
+An **active committer** is a person who authored at least one commit, other than a merge, in the last 90 days in the repositories in scope. Automated accounts are not counted.
 
 ## 3. Licence
 
@@ -69,13 +69,18 @@ What a model writes is a proposal. Fistron's verdicts come from rules and eviden
 
 ## 6. Fees, renewal and cancellation
 
-Prices are shown on the pricing page and at checkout, with taxes added by Paddle where they apply.
+Prices are shown on the pricing page and at checkout. They exclude VAT; Paddle adds the taxes that apply to you.
+
+You pay in Czech crowns (CZK) in Czechia, in US dollars (USD) in the United States and in euros (EUR) everywhere else, at the fixed prices on the pricing page. Paddle determines your country from your location, and you can change the country at checkout; you cannot choose another currency.
 
 Subscriptions renew automatically for the same period, monthly or yearly, until you cancel.
 
 The licence of a new purchase is first issued for 16 days (the 14 days in which you can ask for a refund, and two more) and is then renewed to the end of the period you paid for. With Individual you receive each renewal by e-mail, and Fistron fetches it itself where you signed in with `fistron licence login`; a Team's control plane fetches its own. After a refund it is not renewed.
 
-**Team** is bought by card from a Pilot, by its administrator. You give the number of active committers when you buy it, at least 3. Each month Fistron counts your organisation's active committers, and your next payment is for the number counted, at least 3; a change in the count is never charged for a period already paid.
+**Team** is bought by card from a Pilot, by its administrator. Its price is the price per active committer multiplied by your active committers, at least 3, monthly or yearly: for example, 3 active committers cost EUR 75 a month or EUR 720 a year, and 10 cost EUR 250 a month or EUR 2,400 a year, excluding VAT. You give the number of active committers when you buy it, at least 3; Fistron then counts your organisation's active committers once a month.
+
+- Paid monthly: your next payment is for the number counted, at least 3.
+- Paid yearly: when the number counted is higher than the number you paid for, the additional active committers are charged at once, pro rata for the rest of your yearly period. When it is lower, nothing is refunded, and your renewal is for the number counted, at least 3.
 
 If a customer of Individual invited your organisation to Fistron with their invite code, the months of Individual they paid and were not refunded, at most 3 and at the price they were paid, come off your organisation's first Team invoice, once.
 

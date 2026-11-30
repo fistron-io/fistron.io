@@ -365,11 +365,28 @@ pricingCompare:
 pricingHow:
   title: "How the price is calculated"
   paragraphs:
-    - "An active committer is a person with at least one commit, not a merge, in the last 90 days to the repositories in scope. One person with several identities counts once; bots and CI, build and translation accounts do not count. Counted when the contract is signed and once a year after; on-premises and air-gapped, counted on your side from git, offline. Fistron keeps the count, never the names."
+    - "An active committer is a person with at least one commit, not a merge, in the last 90 days to the repositories in scope. One person with several identities counts once; bots and CI, build and translation accounts do not count. Team bought by card is counted once a month (below); a contract's, when it is signed and once a year after; on-premises and air-gapped, counted on your side from git, offline. Fistron keeps the count, never the names."
     - "50,000 lines of code are included per active committer: tracked files without blank lines and comments; generated and vendored code, translations and data files excluded; forks of the same code counted once. Above them, EUR 1,000 a year per started 100,000 lines."
-    - "The yearly price is the tier's monthly rate × active committers × 12, plus the lines above those included, and at least the tier's minimum. Individual is one person's price instead: EUR 15 a month, or EUR 144 a year; with a model EUR 29 a month, or EUR 279 a year."
+    - "The yearly price is the tier's monthly rate × active committers × 12, plus the lines above those included, and at least the tier's minimum. Team paid yearly by card is EUR 240 per active committer instead. Individual is one person's price instead: EUR 15 a month, or EUR 144 a year; with a model EUR 29 a month, or EUR 279 a year."
   caption: "Worked examples"
   note: "Extra QE capacity for less than the cost of one hire."
+
+# Team bought by card (the founder, 2026-11-30): the formula, its examples (pricing.astro
+# computes them from plans.json and currencies.yaml, in each currency), the monthly count
+# and what a change of it does, monthly and yearly; Terms section 6 says the same
+pricingTeam:
+  title: "What a team pays by card"
+  intro: "The price per active committer × your active committers, at least 3: monthly, or yearly at 20 % less."
+  caption: "Active committers"
+  groups:
+    - "A month"
+    - "A year"
+  paragraphs:
+    - "You give the number of active committers when you buy Team. From then on Fistron counts them once a month, in your projects' repositories: people with at least one commit, not a merge, in the last 90 days."
+    - "When the count goes up: paid monthly, your next payment is for the number counted; paid yearly, the active committers above those you paid for are charged at once, pro rata for the rest of your year."
+    - "When the count goes down: paid monthly, your next payment is for the number counted, at least 3; paid yearly, nothing is refunded, and your renewal is for the number counted, at least 3."
+    - "Prices exclude VAT; Paddle, our reseller, adds your country's tax at checkout. You pay in CZK in Czechia, in USD in the United States and in EUR everywhere else; Paddle's checkout finds your country and lets you change it."
+  note: "Your organisation's Licence page shows the total before you pay, and after each count your next payment."
 
 pricingModels:
   title: "Models: your choice"
