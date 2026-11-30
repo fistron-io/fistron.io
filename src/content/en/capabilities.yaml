@@ -122,7 +122,8 @@ bugzilla: available
 managed-models: in-development
 sovereign-llm-hosted: in-development
 azure-repos-boards: planned
-bitbucket: planned
+bitbucket: available
+bitbucket-writing: planned
 forgejo-gitea: planned
 linear: planned
 prometheus: planned
@@ -139,7 +140,7 @@ gitlab-ci: available
 github-actions: available
 jenkins: available
 azure-pipelines: planned
-bitbucket-pipelines: planned
+bitbucket-pipelines: available
 circleci: planned
 aws: planned
 google-cloud-build: planned

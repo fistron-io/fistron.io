@@ -1,4 +1,4 @@
-# status: available | in-development | planned
+# capability: its status is capabilities.yaml's (available, in-development or planned)
 - {id: github, name: "GitHub pull requests, issues and Projects", capability: github}
 - {id: gitlab, name: "GitLab merge requests and issues", capability: gitlab}
 - {id: kubernetes, name: "Kubernetes via MCP", capability: kubernetes}
@@ -20,11 +20,13 @@
 - {id: jira, name: "Jira", capability: jira}
 - {id: mcp-sources, name: "Your own MCP servers, read-only", capability: mcp-sources}
 - {id: bugzilla, name: "Bugzilla", capability: bugzilla}
+- {id: bitbucket, name: "Bitbucket pull requests and files, read", capability: bitbucket}
+# in development
 - {id: managed-models, name: "Fistron Managed models", capability: managed-models}
-# planned: what teams use most today and what is rising (the guide's Supported platforms)
 - {id: sovereign-llm, name: "Fistron Sovereign LLM, hosted in the EU", capability: sovereign-llm-hosted}
+# planned: what teams use most today and what is rising (the guide's Supported platforms)
 - {id: azure-repos-boards, name: "Azure Repos and Azure Boards", capability: azure-repos-boards}
-- {id: bitbucket, name: "Bitbucket", capability: bitbucket}
+- {id: bitbucket-writing, name: "Bitbucket: a review, a fix or a test as a pull request", capability: bitbucket-writing}
 - {id: forgejo-gitea, name: "Forgejo and Gitea", capability: forgejo-gitea}
 - {id: linear, name: "Linear", capability: linear}
 - {id: prometheus, name: "Prometheus", capability: prometheus}

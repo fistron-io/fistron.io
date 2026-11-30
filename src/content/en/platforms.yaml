@@ -24,15 +24,15 @@
   capability: jenkins
   featured: true
   detail: "Through the REST API or the Jenkins MCP Server plugin: the Daily CI review, the CI history with test reports, a failed build's analysis and investigation, Fistron as a stage of your Jenkinsfile and a test or staging job started for each pull request. The test tiers' change of a Jenkinsfile is proposed as a pull or merge request. Re-running a failed build is not implemented."
+- id: bitbucket
+  name: "Bitbucket Pipelines"
+  capability: bitbucket-pipelines
+  detail: "A failed build investigated, the CI's history by its steps, test reports, and Fistron as your pipeline's final step. Starting a run and proposing a change of the pipeline are not implemented."
 - id: azure-pipelines
   name: "Azure DevOps Pipelines"
   capability: azure-pipelines
   featured: true
   detail: "Builds, the repository and test results, to be scoped with pilot teams."
-- id: bitbucket
-  name: "Bitbucket Pipelines"
-  capability: bitbucket-pipelines
-  detail: "Pipeline logs and test artifacts."
 - id: circleci
   name: "CircleCI"
   logo: "circleci"

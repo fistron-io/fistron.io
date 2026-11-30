@@ -126,8 +126,8 @@ dogfood:
 
 platforms:
   title: "Your CI. One quality control plane."
-  intro: "Fistron is built around evidence, so teams can keep their CI platforms. GitHub Actions, GitLab CI and Jenkins are available now; twelve more are planned. Here is exactly what works today and what comes next."
-  note: "GitHub Actions, GitLab CI and Jenkins have native adapters today, and Fistron runs in each of their pipelines; the Daily CI review reads Jenkins, and re-running a failed job works on GitLab only. The planned platforms follow in the order pilot teams need them."
+  intro: "Fistron is built around evidence, so teams can keep their CI platforms. GitHub Actions, GitLab CI, Jenkins and Bitbucket Pipelines are available now; eleven more are planned. Here is exactly what works today and what comes next."
+  note: "GitHub Actions, GitLab CI, Jenkins and Bitbucket Pipelines have native adapters today, and Fistron runs in each of their pipelines (in Bitbucket's as its final step); the Daily CI review reads Jenkins, and re-running a failed job works on GitLab only. The planned platforms follow in the order pilot teams need them."
   secondaryCta: "Every platform, code host, tracker and model, and what works on each: Supported platforms in the guide"
   linkLabel: "Explore the planned platforms"
   caption: "Planned: on the roadmap, without a native adapter yet and without a date. Descriptions show the evidence each is to read."
