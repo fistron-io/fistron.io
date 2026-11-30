@@ -87,8 +87,9 @@ export const site = {
   /**
    * The Pilot form (Fistron ADR 0122): "/api/pilot", the forms' Worker
    * (forms/worker.mjs), which passes it on to the control plane's pilots. While
-   * undefined, the form says pilots open soon instead of sending anything: set it
-   * once the control plane's pilots are open and the Worker has PILOT_FORM_KEY.
+   * undefined, the form says pilots open soon instead of sending anything. Open
+   * since the control plane's pilots are and the Worker has PILOT_FORM_KEY (the
+   * founder's decision of 2026-11-30).
    */
-  trialFormAction: undefined as string | undefined,
+  trialFormAction: "/api/pilot" as string | undefined,
 };
