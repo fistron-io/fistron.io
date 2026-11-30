@@ -355,8 +355,11 @@ JavaScript they are not shown; the page gives the public address instead.
   Worker's answer.
 - **The contact form** (`/contact/`, the founder's decision of
   2026-11-28): one form with a purpose from `contact-purposes.yaml` (a demo,
-  a question, Fistron for Startups, Team by invoice, Individual), which a
-  button preselects with `/contact/?purpose=<id>`; a purpose's `note` is
+  a question, Fistron for Startups, Team by invoice, Individual, a feature
+  for a licence), which a button preselects with `/contact/?purpose=<id>`;
+  `&message=<text>` fills the message too (Fistron's GUI does, with the
+  request Ask for it prepares on a control plane without an operator:
+  `?purpose=licence&message=...`); a purpose's `note` is
   shown when it is chosen, and `committers: true` asks for the active
   committers. The ids are the Worker's (`forms/validate.mjs`), and a test
   compares them. Get Individual and Buy Team on /pricing/ (`href` in

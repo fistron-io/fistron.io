@@ -125,9 +125,13 @@ const purposes = await listWithIds("contactPurposes");
       message.required = purpose.value === "contact";
       optional.hidden = message.required;
     };
-    // the button that led here chose the purpose (/contact/?purpose=team-invoice)
-    const asked = new URLSearchParams(location.search).get("purpose");
+    // the button that led here chose the purpose (/contact/?purpose=team-invoice); a
+    // link from Fistron's GUI also brings the message (Ask for it without an operator)
+    const query = new URLSearchParams(location.search);
+    const asked = query.get("purpose");
     if (asked && [...purpose.options].some((o) => o.value === asked)) purpose.value = asked;
+    const said = query.get("message");
+    if (said && !message.value) message.value = said.slice(0, message.maxLength > 0 ? message.maxLength : 4000);
     purpose.addEventListener("change", show);
     show();
     wireForm(form, (f) => {

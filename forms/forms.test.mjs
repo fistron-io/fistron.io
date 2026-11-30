@@ -67,6 +67,12 @@ test("the contact form's purpose, committers and message", () => {
   // a question needs its text; the company is optional
   assert.deepEqual(contactFields({ ...sent, purpose: "contact", message: " ", company: "" }).problems, ["message"]);
   assert.deepEqual(contactFields({ ...sent, message: "x".repeat(4001) }).problems, ["message"]);
+  // the request Fistron's GUI prepares for a feature (Ask for it without an operator)
+  const request = "Feature: Compliance (compliance)\nLicence: acme-2026\nPlan: Team (team)\nInstallation: Fistron 0.4.0";
+  const who = { name: sent.name, email: sent.email, company: sent.company };
+  const asked = contactFields({ ...who, purpose: "licence", message: request });
+  assert.deepEqual(asked, { fields: { purpose: "licence", ...who, message: request }, problems: [] });
+  assert.equal(contactFields({ ...sent, purpose: "licence" }).fields.committers, undefined);
 });
 
 test("the website's purposes are the Worker's", () => {

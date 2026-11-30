@@ -13,6 +13,7 @@ export const PURPOSES = {
   startups: "Fistron for Startups",
   "team-invoice": "Team by invoice",
   individual: "Individual",
+  licence: "A feature for a licence",
 };
 
 /** The purposes that ask how many people commit to the code. */

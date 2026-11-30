@@ -1,8 +1,10 @@
 # The contact form's purposes on /contact/, in file order (the founder's
 # decision of 2026-11-28: the Pilot has its own form, everything else is one
 # contact form with a purpose). A button preselects one with
-# /contact/?purpose=<id>. The ids and which ask for the active committers are
-# the Worker's (forms/validate.mjs); forms/forms.test.mjs compares them.
+# /contact/?purpose=<id>, and a link from Fistron's GUI also fills the message
+# (&message=..., the request Ask for it prepares on a control plane without an
+# operator). The ids and which ask for the active committers are the
+# Worker's (forms/validate.mjs); forms/forms.test.mjs compares them.
 - id: demo
   label: "A demo with us"
 - id: contact
@@ -18,3 +20,6 @@
 - id: individual
   label: "Individual"
   note: "Paying by card is coming: until then, leave your details and we set you up."
+- id: licence
+  label: "Our licence: a feature our plan does not include"
+  note: "Ask for it on your control plane's Organisation page and it fills in the message: the feature, your licence, its plan and your installation's version. Add what you need it for."
