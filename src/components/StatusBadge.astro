@@ -2,6 +2,8 @@
 import StatusIcon from "./StatusIcon.astro";
 import Coffee from "./Coffee.astro";
 import Working from "./Working.astro";
+import { LABELS } from "../lib/capabilities.mjs";
+import { statusOfCapability, type Status } from "../lib/status";
 
 /** "Available now" (the status icon passed, and Fištrónek having his coffee
  * beside it), "In development" (running, and Fištrónek at work beside it) or
@@ -9,15 +11,21 @@ import Working from "./Working.astro";
  * The status icon stays and does not move; only the crow does.
  * With ``href``, a link: to where the feature is described (its page of the guide). */
 interface Props {
-  status: "available" | "in-development" | "planned";
+  // a capability's status (capabilities.yaml), by the item that names it or by its id;
+  // a status written here only in a legend (scripts/check-status.mjs)
+  status?: Status;
+  capability?: string;
+  legend?: boolean;
   tone?: "light" | "dark";
   href?: string;
   title?: string; // what the link opens
 }
-const { status, tone = "light", href, title } = Astro.props;
+const { capability, tone = "light", href, title } = Astro.props;
+const status = capability ? statusOfCapability(capability) : Astro.props.status;
+if (!status) throw new Error("StatusBadge: a status or a capability");
 const available = status === "available";
 const planned = status === "planned";
-const label = available ? "Available now" : planned ? "Planned" : "In development";
+const label = LABELS[status];
 const Tag = href ? "a" : "span";
 ---
 

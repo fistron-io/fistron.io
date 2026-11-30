@@ -31,8 +31,9 @@ const groups = heading
     heading && (
       <SectionHeading id="solutions-title" title={copy.title} intro={copy.intro}>
         <div class="legend">
-          <StatusBadge status="available" />
-          <StatusBadge status="in-development" />
+          <StatusBadge status="available" legend />
+          <StatusBadge status="in-development" legend />
+          <StatusBadge status="planned" legend />
         </div>
       </SectionHeading>
     )

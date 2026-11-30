@@ -17,7 +17,7 @@
 - id: credit
   part: included
   title: "A starter model credit"
-  text: "EUR 100 once for Fistron Managed models (in development), so you see Fistron's analyses with a model from the first day. After it, your own model, Fistron Sovereign Rules, or Team's model pool."
+  text: "EUR 100 once for Fistron Managed models {status:managed-models}, so you see Fistron's analyses with a model from the first day. After it, your own model, Fistron Sovereign Rules, or Team's model pool."
 - id: fistroneer
   part: excluded
   title: "Fistroneer days"

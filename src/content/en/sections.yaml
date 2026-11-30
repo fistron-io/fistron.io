@@ -18,14 +18,14 @@ purpose:
   points:
     - title: "Less firefighting"
       text: "The cause of a failure in minutes, flaky tests quarantined."
-      status: available
+      capability: quality-improvement
       note: "Flaky quarantine runs in shadow mode."
       links:
         - label: "Quality improvement"
           href: "/solutions/quality-improvement/"
     - title: "More building"
       text: "A fast feedback loop, less manual work."
-      status: available
+      capability: fast-feedback-loop
       links:
         - label: "Fast Feedback Loop"
           href: "/solutions/fast-feedback-loop/"
@@ -33,7 +33,7 @@ purpose:
           href: "/solutions/manual-verification/"
     - title: "Growing people"
       text: "Become a developer, review by the team's rules."
-      status: available
+      capability: become-a-developer
       links:
         - label: "Become a developer"
           href: "/solutions/become-a-developer/"
@@ -108,7 +108,7 @@ ci:
     - "The first Fistron workflow explains failed pipelines from evidence, not guesses. When the cause isn't in the log, Fistron names the missing evidence and acquires it read-only from GitLab, GitHub, Kubernetes or the failing endpoint."
     - "Run it locally, in GitLab CI or in GitHub Actions after a failure, collecting evidence before environment cleanup. Keep the assessment as JSON, Markdown or HTML, with recordings you can replay offline."
     - "Delegate deeper investigation to HolmesGPT, or enable a policy-controlled re-run of a failed GitLab job. Re-runs are disabled by default. If the evidence isn't enough, Fistron says so."
-    - "V1 is implemented and broader validation on real failures is ongoing. Change assessment and test plans are available too: derive required checks, inspect test assertions, results and coverage, report failures or evidence gaps and plan the tests to run. Evidence selection runs in shadow mode."
+    - "The analysis of a failed build works today and is being validated on more real failures. Change assessment and test plans are available too: derive required checks, inspect test assertions, results and coverage, report failures or evidence gaps and plan the tests to run. Evidence selection runs in shadow mode."
   caption: "Shortened output from a synthetic example case."
 
 trust:
@@ -150,7 +150,7 @@ deployment:
   title: "Runs where your evidence lives"
   intro: "Run the CLI or CI job inside your environment. AI is optional: Fistron works on deterministic rules without any model, or with a local model or an approved endpoint. The endpoint you configure determines where evidence is sent."
   note: "Today: local CLI and web interface, CI job mode in GitLab CI and GitHub Actions from a signed image, record/replay and a local Linux Compose profile for HolmesGPT. Offline analysis uses existing evidence with rules or a local model."
-  caption: "The local interface (V4a) and the control plane for teams (V4b) are implemented; the control plane runs in production on Fistron Cloud for its first pilot."
+  caption: "The local interface and the control plane for teams work today; the control plane runs in production on Fistron Cloud for its first pilot."
   quip: "127.0.0.1:8740. Fištrónek's favourite address."
 
 partners:
@@ -160,11 +160,11 @@ partners:
     - "Each customer gets its own tenant, in the region you promise, with nothing shared across customers. Your customers sign in from your console; usage records feed your billing."
     - "Fistron's services (solution packages, certification through a partner, the Fistroneer) are available to your customers too, directly or through you."
   primaryCta: "Become a platform partner"
-  note: "Planned with the control plane for teams (V4b). We build the first integration together with the first partner; commercial terms are agreed per partner."
+  note: "Planned, on the control plane for teams. We build the first integration together with the first partner; commercial terms are agreed per partner."
 
 roadmap:
   title: "Where Fistron is heading"
-  intro: "V1 to V4.6 are implemented and being validated: flaky quarantine, evidence selection and the Suite Health audit in shadow mode on Fistron's own repositories, the local interface and setup released, and the control plane for teams in production for its first pilot. Fistron in your coding assistant (V3.6), the value of your end-to-end tests (V3.2c), the Fast Feedback Loop (V3.7), new tests written for your plan, also in your own tools (V5), the risk of each change with its measured accuracy (V6), the closed loop on your tests (V7), certification by your customers across releases with the release gate (V7.5), Migration Assurance (V7.7), Manual verification (V7.8), Agile Transformation (V8), the review of pull and merge requests (V3.4) with code review by your team's rules, Become a developer, evidence from your own MCP servers and fewer tokens by design are implemented and being validated. In development: Fistron Sovereign LLM (V7.6). General availability follows V7, V5, V7.7 and V8. Green marks what is implemented; human review and broader validation continue."
+  intro: "Stage by stage: what is available now, what is in development and what is planned. Flaky quarantine, evidence selection and the Suite Health audit run in shadow mode on Fistron's own repositories, and the control plane for teams is in production for its first pilot; what is available is still being validated on real cases, as each stage says. General availability follows the closed loop on your tests, new tests, Migration Assurance and Agile Transformation. Green marks what is available now; human review continues."
   caption: "GA in sight. Fištrónek brought binoculars."
 
 openCore:
@@ -252,12 +252,8 @@ differentiators:
 
 status:
   title: "Where Fistron is today"
-  intro: "Plainly, as of October 2026: what works, what is being validated on Fistron's own repositories and with its first pilot, and what is still in development."
+  intro: "Plainly: what works today, what is in development and what is planned. What works is still being validated on Fistron's own repositories and with its first pilot, as each stage says."
   linkLabel: "The whole roadmap"
-  paragraphs:
-    - "Works today, being validated"
-    - "In development"
-    - "Planned"
 
 solutionsPage:
   title: "Solutions for quality and compliance you can prove"
@@ -322,7 +318,7 @@ fistroneer:
 sovereign:
   title: "Fistron Sovereign: choose how Fistron decides"
   intro: "Deterministic rules with no AI at all, or Fistron's own model, running in your network and trained on your data if you want. All variants keep Fistron's deterministic evidence and gates; the LLM variants add model reasoning on top."
-  note: "Fistron's own models are planned (stage V7.6); a benchmark of rules, commercial and open-weight models on cases from your own runs works today and decides which base serves you best."
+  note: "Fistron Sovereign LLM {status:sovereign-llm} and your own adaptation {status:sovereign-adaptation}; a benchmark of rules, commercial and open-weight models on cases from your own runs works today and decides which base serves you best."
   linkLabel: "Sovereignty in detail"
 
 pricingPage:

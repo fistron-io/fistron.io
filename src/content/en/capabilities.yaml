@@ -1,0 +1,164 @@
+# Every capability the site gives a status, and its one status (the founder's
+# decisions of 2026-11-30): available ("Available now": it works today for a
+# customer, also while it is still being validated, which its own text says),
+# in-development or planned. The site's files name a capability
+# (`capability: <id>`) and never a status of their own; a text marks a status
+# with {status:<id>}, shown as "(in development)" or "(planned)" and as
+# nothing once available (src/lib/capabilities.mjs). npm run check
+# (scripts/check-status.mjs) fails on a status written anywhere else, an id
+# not here, an id here that nothing names, and a stage number (V7.6) in a
+# text. A change of status is one line here.
+
+# The solutions (solutions.yaml), and the questions, purpose and roadmap that name them
+end-to-end: available
+pipeline: available
+quality-improvement: available
+failed-build: in-development
+pr-installation: in-development
+platform-partners: planned
+manual-verification: available
+happy-path-story: in-development
+continuous-verification: available
+migration-assurance: available
+ai-written-code: available
+compliance: available
+resilience: planned
+supplier-acceptance: planned
+sovereignty: available
+developer-assistant: available
+code-review-rules: available
+code-audit: in-development
+become-a-developer: available
+measurable-quality: available
+fewer-tokens: available
+fast-feedback-loop: available
+cyber-resilience-act: planned
+agile-transformation: available
+release-validation-report: available
+expand-and-grow: available
+startups: available
+
+# The questions Fistron answers (questions.yaml)
+pipeline-failure: available
+feature-evidence: available
+test-coverage: available
+test-plan: available
+coverage-gap: available
+necessary-work: available
+suite-health: available
+change-risk: available
+test-repair: available
+headcount: available
+deadline: available
+pre-ga: available
+service-objective: in-development
+release-decision: in-development
+status-reports: available
+model-cost: available
+
+# The roadmap stages and their milestones (roadmap.yaml)
+flaky-quarantine: available
+change-evidence: available
+suite-gaps: available
+end-to-end-value: available
+request-review: available
+suite-against-product: available
+local-interface: available
+control-plane: available
+problem-reports: available
+settings: available
+review-options: available
+compliance-readiness: available
+compliance-audit: available
+fistronek: available
+guidance: available
+conversation: available
+engineering-work: available
+page-guide: available
+new-tests: available
+tests-from-suite: available
+infrastructure-tests: available
+predictive-quality: available
+prediction-accuracy: available
+closed-loop: available
+uncovered-plan: available
+customer-validation: available
+programmes: available
+release-gate: available
+sovereign-benchmark: available
+migration-inventory: available
+migration-rehearsal: available
+migration-paths: available
+general-availability: planned
+
+# Fistron Sovereign and the models (sovereign.yaml, models.yaml)
+sovereign-rules: available
+sovereign-llm: in-development
+sovereign-llm-traceable: in-development
+sovereign-adaptation: planned
+own-model: available
+
+# Integrations (integrations.yaml)
+github: available
+gitlab: available
+kubernetes: available
+http-tls: available
+junit: available
+ci-logs: available
+llm: available
+anthropic: available
+bedrock: available
+holmesgpt: available
+diff-cover: available
+coverage-py: available
+cobertura-lcov: available
+mutation: available
+sarif: available
+testkube: available
+openqa: available
+jira: available
+mcp-sources: available
+bugzilla: available
+managed-models: in-development
+sovereign-llm-hosted: in-development
+azure-repos-boards: planned
+bitbucket: planned
+forgejo-gitea: planned
+linear: planned
+prometheus: planned
+opentelemetry: planned
+grafana: planned
+datadog: planned
+sentry: planned
+opensearch: planned
+tcms: planned
+opa: planned
+
+# CI platforms (platforms.yaml)
+gitlab-ci: available
+github-actions: available
+jenkins: available
+azure-pipelines: planned
+bitbucket-pipelines: planned
+circleci: planned
+aws: planned
+google-cloud-build: planned
+teamcity: planned
+buildkite: planned
+tekton: planned
+argo: planned
+travis: planned
+drone: planned
+woodpecker: planned
+
+# Marked in texts with {status:<id>} (pricing, programmes, solutions, questions)
+quality-health-audit: in-development
+personal-history: in-development
+shared-analyses: in-development
+team-pilot-history: in-development
+team-growth: in-development
+build-images: in-development
+build-all-images: in-development
+regulated-edition: in-development
+trends-across-cycles: planned
+product-quality-index: planned

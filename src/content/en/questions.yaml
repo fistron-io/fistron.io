@@ -2,132 +2,132 @@
 - id: pipeline-failure
   question: "Why did this pipeline fail?"
   answer: "Explain the failure from evidence across CI, source, cluster and endpoints, and acquire what the log doesn't show."
-  status: available
+  capability: pipeline-failure
 - id: feature-evidence
   question: "What must this feature or fix demonstrate before we ship it?"
   answer: "Derive required checks from a change's intent and diff, with evidence references and explicit gaps."
-  status: available
+  capability: feature-evidence
 - id: test-coverage
   question: "Do our existing tests actually check what changed?"
   answer: "Inspect test assertions and results for the assessed revision. Report supported, failed or unverified checks, for human review."
-  status: available
+  capability: test-coverage
 - id: test-plan
   question: "What is the test plan for this change?"
   answer: "Derive a reviewable plan from required evidence, existing tests and the checks still missing."
-  status: available
+  capability: test-plan
 - id: coverage-gap
   question: "Which changed lines does no test even execute?"
   answer: "Read diff and per-test coverage from your own tools (diff-cover, coverage.py, Cobertura, LCOV) and cite the uncovered lines as gaps. Covered is not tested: coverage never supports a check on its own."
-  status: available
+  capability: coverage-gap
 - id: necessary-work
   question: "Which work is necessary, and where should it run?"
   answer: "Select tests from required evidence and policy. Record a reason for every omitted test, preserve always-run checks and measure misses with periodic full runs."
-  status: available
+  capability: necessary-work
 - id: suite-health
   question: "Which tests are flaky, and which ones add nothing?"
   answer: "Find flaky tests in your CI history and tests whose coverage another test already has, and propose them as a pull request you merge or reject. A test is recommended to merge or retire only when mutation results show nothing is lost. Both run in shadow mode today."
-  status: available
+  capability: suite-health
 - id: feedback-loop
   question: "Our full suite runs for hours. Can we know sooner?"
   answer: "Measure how long your team waits, run the fast checks and the tests the change needs first and the full suite at night, and move slow end-to-end tests that only check the API to API tests. Fistron proposes the tiers from your CI history with a reason for every test and, once you approve them, the change of your CI configuration as a pull or merge request; your CI runs them and your team decides who owns each."
-  status: available
+  capability: fast-feedback-loop
 - id: change-risk
   question: "How risky is this change before we merge it?"
   answer: "A risk level with its factors, from the change's gaps, the history of the changed code and the tests that guard it, each citing its evidence and naming what is missing. Never blocking; from your own data only."
-  status: available
+  capability: change-risk
 - id: test-repair
   question: "Which of our tests work badly, and can they be fixed?"
   answer: "Find weak, flaky and slow tests with proof, propose the repair as a pull or merge request, run it on your CI and check that it really is better. A person merges."
-  status: available
+  capability: test-repair
 - id: headcount
   question: "Quality work grows faster than our team. How do we keep up and still grow?"
   answer: "A Fistroneer, a named quality engineer from Fistron, adds QE capacity now, with the platform: Fistron set up in your toolchain and, from Business, 10 or 40 person-days a year of quality engineering and one hour every week, while the platform does the repetitive work. Your engineers spend their time on growing the business; hire to deliver more and expand, not to catch up."
-  status: available
+  capability: headcount
 - id: pr-installation
   question: "Our CI never installs the product. Can each pull request be installed before the merge?"
   answer: "Put a label on the pull request: its build is installed the way your users install it, upgraded from the last release and tested, by your own pipeline or Fistron's agent, and the pull request gets one comment with each path's verdict and the cause when one fails. Never on a production target."
-  status: in-development
+  capability: pr-installation
 - id: deadline
   question: "The deadline is close. Can we still ship in the quality we need?"
   answer: "Know what each change needs instead of running everything: a test plan from the change, failures explained from evidence in minutes, the tests no change needs and the flaky ones recorded instead of blocking, and the release decision with its evidence. Measured against your quality, schedule and cost baselines."
-  status: available
+  capability: deadline
 - id: migration
   question: "Will our customers' move to containers or the cloud work?"
   answer: "Record what must survive, rehearse the migration on a staging copy with your own tooling, verify the cutover against the same checks and sign the result. For vendors: find the supported migration paths nobody has tested."
-  status: available
+  capability: migration-assurance
 - id: dev-assistant
   question: "Can my coding assistant use Fistron while I work?"
   answer: "Yes, through Fistron's MCP server or a plugin: the root cause of your pull request, a review of your branch against the suite and your repository's rules, the tests your change is missing and a test proposed for your plan, with answers checked against what they cite."
-  status: available
+  capability: developer-assistant
 - id: pre-ga
   question: "Will our next release work in our customers' environments?"
   answer: "Let your key customers validate pre-release builds in their own staging environments: your suite and their checks run by Fistron's agent, results shared as you agree, and a signed attestation per release and environment that backs your certification."
-  status: available
+  capability: pre-ga
 - id: service-objective
   question: "Can we demonstrate this service's operating objective?"
   answer: "Coordinate the observations or recovery checks an agreed objective requires, for the agreed period."
-  status: in-development
+  capability: service-objective
 - id: release-decision
   question: "Can we explain the quality decision for this release?"
   answer: "Connect each requirement to its evidence, unresolved gaps and risk rationale, across tools."
-  status: in-development
+  capability: release-decision
 - id: measurable-quality
   question: "How do we improve quality across the company and measure it?"
-  answer: "Propose goals, signals and metrics for review, as the KPIs you report or key results under your OKRs, then (planned) a Product Quality Index with traceable inputs, approved weights and visible gaps."
-  status: available
+  answer: "Propose goals, signals and metrics for review, as the KPIs you report or key results under your OKRs, then {status:product-quality-index} a Product Quality Index with traceable inputs, approved weights and visible gaps."
+  capability: measurable-quality
 - id: ai-code
   question: "How do we verify code written with AI before it ships?"
   answer: "Check every change against its intent and the evidence its risk requires: do the tests really check it, would they fail without it, are new dependencies real and approved. Stricter rules for AI-authored changes, a different model or plain rules as the verifier, and a signed report on the pull request."
-  status: available
+  capability: ai-written-code
 - id: review-rules
   question: "Can Fistron review code by our own rules?"
   answer: "Yes. Start from Google's code review practices, add your own rules, or use only yours. Fistron checks each rule with tools and evidence where it can and with a model only where it must, on every pull or merge request and in your coding assistant before it writes."
-  status: available
+  capability: code-review-rules
 - id: become-a-developer
   question: "AI wrote most of my change. How do I make sure I understand it?"
   answer: "Ask Fistron to explain it before you submit: what it does and why, what it affects, what really tests it, and line by line if you want. It is private to you, it shows you what to learn next, and you can confirm that you understand your change before the review."
-  status: available
+  capability: become-a-developer
 - id: manual-verification
   question: "We verify tickets by hand. Can the record be trusted and the work become automated?"
   answer: "A person still does the test. Fistron collects the evidence from your product's API and read-only commands, checks each step by rules, writes the ticket's comment in your team's format and compares it with the automated run of the same test. The manual steps no test covers become the gaps of your test plan."
-  status: available
+  capability: manual-verification
 - id: happy-path
   question: "How does QE know what a new feature should do?"
   answer: "Fistron writes it down from what the developer built: a short happy path story the developer only checks and confirms. Fistron then proposes the automated test from it in your framework and lists what the happy path leaves uncovered."
-  status: in-development
+  capability: happy-path-story
 - id: release-report
   question: "Can Fistron write our release validation report?"
   answer: "Yes. Point it at the release epic: it reads the issues, pull requests and CI runs, fills a standard or your own template, links every claim to its evidence and asks you only what the data cannot tell. Run it on demand, or let it make the completion report by itself once the epic closes."
-  status: available
+  capability: release-validation-report
 - id: compliance
   question: "Can we pass NIS2, EU DORA or ISO 27001 without months of manual evidence?"
   answer: "Monitor the controls from the tools you already run, close the gaps through them and prepare the audit; the certificate through an accredited partner."
-  status: available
+  capability: compliance
 - id: cra
   question: "Are our releases ready for the Cyber Resilience Act?"
   answer: "Release evidence with the SBOM, recorded vulnerability handling, and root-cause analysis for the reports the act requires."
-  status: in-development
+  capability: cyber-resilience-act
 - id: supplier
   question: "Did our supplier deliver what the contract requires?"
   answer: "Check each delivery against the evidence it must carry before acceptance, with an acceptance record."
-  status: in-development
+  capability: supplier-acceptance
 - id: status
   question: "Where do we stand, and what is still missing?"
   answer: "Fištrónek, Fistron's assistant, reports on request or every week: what is met, what is missing and why, what changed, the next steps. Every statement links to its evidence; missing data is named, never filled in."
-  status: available
+  capability: status-reports
 - id: model-cost
   question: "Why not paste the log into a model with our own key?"
   answer: "Because Fistron sends a model only the evidence that matters, decides many cases with no model at all, and says what each run cost against pasting the whole case. The answer cites its evidence, in CI and on the request, without anyone copying logs."
-  status: available
+  capability: model-cost
 - id: platform
   question: "Can we offer quality and compliance to our platform's customers?"
   answer: "Yes, with Fistron inside your services: each customer in its own tenant and region, signing in from your console, usage records for your billing. Built with the first partner."
-  status: in-development
+  capability: platform-partners
 - id: sovereignty
   question: "Can we use Fistron without sending our code and logs to an AI?"
   answer: "Yes: with Fistron Sovereign Rules — Deterministic no model is used, and gates, risk levels and attestations are computed by rules either way. Or keep a model you trust inside your network; it receives evidence only up to the data class you allow."
-  status: available
+  capability: sovereignty
 - id: agile-transformation
   question: "We want to become more agile. Where do we start?"
   answer: "With where you are and how agile you really need to be. Today Fistron assesses the current state per area from its checklist, your leadership chooses and approves the target, and you get what lies between as Markdown and CSV for your project manager or a Fistroneer. Your issue tracker and CI add the measured signals beside the answers, for a team of five or more and never per person. Fistron's core then plans the way there, per statement the action and its success criterion with a metric, a baseline and a target, and every quarter shows how far the team got."
-  status: available
+  capability: agile-transformation

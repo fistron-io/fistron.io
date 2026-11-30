@@ -31,17 +31,47 @@ touching layout:
 | `problems.yaml`, `steps.yaml`, `trust.yaml`, `governance.yaml`, `deployment.yaml`, `audiences.yaml`, `roadmap.yaml` | Section lists, shown in file order |
 | `signals.yaml` | Market signals in the "Why now" section: third-party survey figures exactly as published, with source, link and date. Re-verify before going public |
 | `partner-models.yaml` | The two platform partner models (marketplace add-on, own brand) in the partners section; Fistron ADR 0064 |
-| `solutions.yaml` | The solutions: a card on the homepage and on `/solutions/`, and a page of each at `/solutions/<id>/` (the problem, what you get, where it stands, the questions it answers by id from `questions.yaml`, the homepage sections shown with it). Source: Fistron's `value-proposition.md`; mark `available` only what works today |
+| `solutions.yaml` | The solutions: a card on the homepage and on `/solutions/`, and a page of each at `/solutions/<id>/` (the problem, what you get, where it stands, the questions it answers by id from `questions.yaml`, the homepage sections shown with it). Source: Fistron's `value-proposition.md`; each names its `capability` |
 | `differentiators.yaml` | How Fistron differs from categories of alternatives (never named products), on the homepage and on `/why-fistron/` |
 | `engagement.yaml`, `included.yaml`, `guarantees.yaml` | How an engagement runs, what every subscription includes besides the software, and what the offer commits to (offer section, "What we deliver"); no prices |
 | `outcomes.yaml`, `messages.yaml` | The quality, schedule and cost baselines and what each audience gets (outcomes section, in development as a whole) |
-| `questions.yaml`, `integrations.yaml` | Lists with a `status` per item |
+| `questions.yaml`, `integrations.yaml` | Lists, each item naming its `capability` |
+| `capabilities.yaml` | **Each capability's one status**: `available`, `in-development` or `planned` (below, "Statuses") |
 | `platforms.yaml` | CI platforms, local logo names, exact support scope and featured candidates |
 | `dogfood.yaml`, `dogfood-stats.yaml` | What runs on Fistron's own repositories, and figures measured on its own suite. Figures stay exactly as measured (source and date in the file); change value and text together |
 | `ci-output.txt`, `evidence-item.txt` | Example CLI output and evidence item (shortened from a synthetic example case) |
 
 The schemas in `src/content.config.ts` validate every file at build time: a
 missing field or a typo in a status fails the build with a message.
+
+### Statuses
+
+The founder's decisions of 2026-11-30: one status for each capability, the
+same three words on every page. `src/content/en/capabilities.yaml` holds it,
+`id: status`:
+
+| Status | Shown as | When |
+|---|---|---|
+| `available` | Available now (green, Fištrónek with his coffee) | It works today for a customer, also while it is still being validated: the text says that ("being validated", "in shadow mode"), never the badge |
+| `in-development` | In development (Fištrónek at work) | Being built |
+| `planned` | Planned (no crow) | Decided, not being built yet |
+
+Every other file names the capability, never a status: an item has
+`capability: <id>` and gets its `status` when the file is read
+(`src/lib/capabilities.mjs`); a section's badge is `<StatusBadge
+capability="<id>" />`; a text marks one with `{status:<id>}`, written out as
+"(in development)" or "(planned)" and as nothing once it is available. A
+change of status is one line in `capabilities.yaml`, and every page that
+names the capability follows: the homepage's badges and status summary, the
+solutions, the questions, the roadmap's stages and milestones, the
+integrations and platforms, the models on /pricing/ and the plans' lines.
+
+`scripts/check-status.mjs` (part of `npm run check`) fails on a status
+written anywhere else (a `status`, `state` or `support` in a content file, a
+"(in development)" typed in a text, a badge's status outside a legend), on an
+id `capabilities.yaml` does not have, on one there that nothing names, and on
+a stage number (V7.6) in a text: the roadmap's stages are named by what they
+do, as the reader knows them.
 
 ### Product documentation baseline
 

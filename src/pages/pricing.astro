@@ -13,6 +13,7 @@ import { parse } from "yaml";
 import { section, list, listWithIds } from "../lib/content";
 import { shortPriceNote, inDevelopment, fixedPrices } from "../lib/pricing.mjs";
 import { legalPages, legalHref } from "../lib/legal";
+import { LABELS } from "../lib/capabilities.mjs";
 import plans from "../content/en/plans.json";
 import currenciesText from "../content/en/currencies.yaml?raw";
 
@@ -47,7 +48,7 @@ const examples = await list("pricingExamples");
 const days = await section("pricingDays");
 const modelsCopy = await section("pricingModels");
 const models = await list("models");
-const stateLabel = { available: "Available now", "in-development": "In development", planned: "Planned" } as const;
+const stateLabel = LABELS;
 const compare = await section("pricingCompare");
 // the terms a plan is used and bought under (the founder's handover of 2026-11-28)
 const legalCopy = await section("pricingLegal");
@@ -248,10 +249,10 @@ const fixedOf = (id?: string) => {
                 <td>{m.sovereign}</td>
                 <td>{m.where}</td>
                 <td>{m.paid}</td>
-                <td class:list={["state", m.state]}>
-                  {stateLabel[m.state]}
-                  {m.state === "in-development" && <Working size={26} />}
-                  {m.state === "available" && <Coffee size={26} />}
+                <td class:list={["state", m.status]}>
+                  {stateLabel[m.status]}
+                  {m.status === "in-development" && <Working size={26} />}
+                  {m.status === "available" && <Coffee size={26} />}
                 </td>
               </tr>
             ))

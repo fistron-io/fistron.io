@@ -27,220 +27,200 @@
 # V7.6b is planned. V7.7 a, b and c are implemented, the dogfood next. V7.8
 # (Manual verification, ADR 0117 and 0154) is implemented, its synthetic exit
 # recorded; not a condition of GA. Base models are not named on the site.
-# status: implemented (filled checkbox, green), in-development (empty
-# checkbox), planned (default, no checkbox). parts: the stage's milestones,
-# each with its own status; an implemented one is green. The list is shown
-# in this order.
+# capability: its status is capabilities.yaml's (the founder's decisions of
+# 2026-11-30: available, filled checkbox, green; in-development, empty
+# checkbox; planned, no checkbox), the same as on every other page that names
+# it. note: what the status does not say (how far it is validated, what is
+# next); no stage numbers (V7.6) on the site. parts: the stage's milestones,
+# each with its own capability. The list is shown in this order.
 - id: v1
-  status: implemented
-  stage: "V1 · Implemented; validating"
+  capability: pipeline-failure
+  note: "Being validated on real failures"
   title: "CI failed. Tell me why."
   detail: "Evidence-backed RCA, live reads, replay, CI reports and policy-controlled job re-runs. Broader real-case validation continues."
   parts:
     - label: "Every cause of a failed build"
       text: "A build with many failed tests: its failures in groups, the cascades, a cause for each with the layer it is fixed in, and the questions it asks you; the fixes by repository follow"
-      status: in-development
+      capability: failed-build
       href: "/solutions/failed-build/"
     - label: "MCP sources"
       text: "Evidence read from your own MCP servers (a product, monitoring, ticketing, a database): only the tools you allow that only read"
-      status: implemented
+      capability: mcp-sources
     - label: "Fewer tokens"
       text: "A model gets only the evidence that matters, not your whole log; each run says what its model calls used against the whole case. Numbers once Fistron's benchmark has them"
-      status: implemented
+      capability: fewer-tokens
 - id: v1-5
-  status: implemented
-  stage: "V1.5 · Implemented; shadow mode"
+  capability: flaky-quarantine
+  note: "In shadow mode on Fistron's own CI"
   title: "Flaky quarantine"
   detail: "Keep flaky tests outside the blocking path, still running and reported, with an owner until fixed or retired. Running weekly in shadow mode on Fistron's own CI history: candidates are proposed and quarantined tests are tracked; the pipeline is not changed yet."
 - id: v2
-  status: implemented
-  stage: "V2 · Implemented; shadow mode"
+  capability: change-evidence
+  note: "In shadow mode on Fistron's own pull requests"
   title: "From a change to the evidence it needs"
   detail: "Change assessment, test plans, extension points and the delivery baseline, reviewed by a person. Evidence selection runs in shadow mode on every pull request of Fistron's own repositories: it records what it would skip, and why, before anything is skipped."
 - id: v3
-  status: implemented
-  stage: "V3 · Implemented; validating"
+  capability: suite-gaps
+  note: "Being validated"
   title: "Coverage gaps, Suite Health and AI-written changes"
   detail: "Changed lines no test executes, from your coverage tools. Pull and merge requests reviewed with Fistron's findings on the lines they are about and an AI review beside them, never approved by Fistron. The Suite Health audit, which recommends retiring a test only when mutation results show nothing is lost, and for end-to-end suites without coverage the scenarios that repeat another's steps, check nothing, are slow without a function of their own or never detected a product failure. An evidence gate for AI-written changes, with velocity in the delivery baseline. In shadow mode and pilots on Fistron's own repositories."
   parts:
-    - label: "V3.1"
-      text: "Coverage gaps from your coverage tools"
-      status: implemented
-    - label: "V3.2"
-      text: "The Suite Health audit, in shadow mode"
-      status: implemented
-    - label: "V3.2c"
-      text: "The value of end-to-end tests; next: a public end-to-end suite in shadow mode"
-      status: implemented
-    - label: "V3.3"
-      text: "The evidence gate for AI-written changes"
-      status: implemented
-    - label: "V3.4"
-      text: "The review of pull and merge requests: Fistron's findings on the diff's lines and an AI review, by your project's agent or in your CI"
-      status: implemented
+    - text: "Coverage gaps from your coverage tools"
+      capability: coverage-gap
+    - text: "The Suite Health audit, in shadow mode"
+      capability: suite-health
+    - text: "The value of end-to-end tests; next: a public end-to-end suite in shadow mode"
+      capability: end-to-end-value
+    - text: "The evidence gate for AI-written changes"
+      capability: ai-written-code
+    - text: "The review of pull and merge requests: Fistron's findings on the diff's lines and an AI review, by your project's agent or in your CI"
+      capability: request-review
     - label: "Review rules"
       text: "Code review by Google's practices, your own rules, or both; the same rules in your coding assistant, and the audit of a repository"
-      status: implemented
+      capability: code-review-rules
     - label: "Become a developer"
       text: "Own your code: your change explained to you before you submit it, line by line if you want, a private learning path, and the codebase explained to newcomers"
-      status: implemented
+      capability: become-a-developer
 - id: v3-5
-  status: implemented
-  stage: "V3.5 · Implemented; validating"
+  capability: suite-against-product
+  note: "Being validated"
   title: "Your suite against your product"
   detail: "Which of your product's functions the test suite reaches: the pages of its documentation, the methods of its API, the platforms it supports, linked to the scenarios that test them, with what CI ran. What is missing becomes a plan of the missing tests by priority. Being validated on an open-source project's acceptance suite."
 - id: v3-6
-  status: implemented
-  stage: "V3.6 · Implemented; validating"
+  capability: developer-assistant
+  note: "Being validated"
   title: "Fistron in your coding assistant"
   detail: "Your coding assistant asks Fistron while you work, through MCP or a plugin: a review of your branch against the suite (a step without its definition, a feature in no run set, a check that asserts nothing, a fixed sleep), with your repository's own rules as the review's rubric; which tests your change is missing; a test proposed for an item of the plan; a pull request reviewed on your project's agent. Around it: your issue tracker in the daily CI review, and a benchmark that gates every change of a prompt or a model."
 - id: v3-7
-  status: implemented
-  stage: "V3.7 · Implemented; validating"
+  capability: fast-feedback-loop
+  note: "Being validated; next, a public end-to-end suite"
   title: "Know within minutes, not tomorrow"
   detail: "The Fast Feedback Loop: how long your team waits for a test result, measured from your CI history; test tiers proposed with the reason for every test, owned by your team in a policy reviewed like code; slow end-to-end scenarios that only call the API proposed to run earlier (never those that set up or clean up for others); within a tier, the tests a change needs and those most likely to fail first; the change of your GitHub Actions, GitLab or Jenkins configuration proposed as a pull or merge request, validated before it is opened; your history replayed under the tiers as an estimate, never a claimed speed-up. Next: a public end-to-end suite measured, its tiers reviewed by people who know it."
 - id: v4a
-  status: implemented
-  stage: "V4a · Implemented; validating"
+  capability: local-interface
+  note: "Being validated"
   title: "Your quality desk, on your machine"
   detail: "A local web interface over the same operations as the CLI, started with fistron ui: reports and records, runs, approvals as pull or merge requests and a guided setup from install to the first assessment. Now: first installs by people new to Fistron."
 - id: v4b
-  status: implemented
-  stage: "V4b · Implemented; validating"
+  capability: control-plane
+  note: "In production for its first pilot"
   title: "One control plane for your teams"
   detail: "The same interface for organisations: history across teams and projects, sign-in through your identity provider, roles and audit, with agents inside your network that connect outbound only. A GUI led by your solutions, with the first audit guided step by step; a dashboard for each project and for the organisation; one summary of chosen audits and daily CI reviews across projects, with a model's interpretation checked against its facts when you allow it. On-premises, air-gapped, hybrid or as Fistron Cloud. In production on Fistron Cloud for its first pilot; the remaining exit checks continue."
   parts:
     - label: "Report a problem"
       text: "A problem in Fistron reported from any page or the command line, with what Fistron needs to find it and nothing of your evidence unless you attach it"
-      status: implemented
+      capability: problem-reports
     - label: "Settings in Fistron"
       text: "The code review rules, the change policy, the quarantine and the rest set in the GUI once for all your repositories and changed for one, never in a repository; what Fistron proposes of them waits in Fistron for a person to confirm; a setup wizard for the organisation (its repositories found and grouped into projects, each one's CI found and kept) and for one person"
-      status: implemented
+      capability: settings
     - label: "Review options"
       text: "A pull or merge request reviewed with the team's rules or without them, with the AI review or without it, and the code explained; you choose which comments go on the request"
-      status: implemented
+      capability: review-options
 - id: v4-5
-  status: implemented
-  stage: "V4.5 · Implemented; validating"
+  capability: compliance
+  note: "Being validated"
   title: "Compliance, done for you"
-  detail: "Readiness (V4.5a): framework profiles, first ISO 27001 mapped to NIS2, each control's state with its evidence or the reason, monitored continuously; recorded on Fistron's own repositories. The audit (V4.5b): remediation through your tools, management approvals, findings, the signed audit package, auditor access and Fistron's attestation. The certificate comes from an accredited partner."
+  detail: "Readiness: framework profiles, first ISO 27001 mapped to NIS2, each control's state with its evidence or the reason, monitored continuously; recorded on Fistron's own repositories. The audit: remediation through your tools, management approvals, findings, the signed audit package, auditor access and Fistron's attestation. The certificate comes from an accredited partner."
   parts:
-    - label: "V4.5a"
-      text: "Readiness: framework profiles and each control's state with its evidence"
-      status: implemented
-    - label: "V4.5b"
-      text: "The audit: remediation, approvals, findings, the signed audit package, auditor access"
-      status: implemented
+    - text: "Readiness: framework profiles and each control's state with its evidence"
+      capability: compliance-readiness
+    - text: "The audit: remediation, approvals, findings, the signed audit package, auditor access"
+      capability: compliance-audit
 - id: v4-6
-  status: implemented
-  stage: "V4.6 · Implemented; validating"
+  capability: fistronek
+  note: "Being validated"
   title: "Fištrónek, your assistant"
-  detail: "Recommendations, guided scope and status reports on request or every week, each statement linked to its evidence; measurable outcomes as KPIs and key results with baselines, targets and the quarterly review. Works without AI; with a model, a conversation that cites what it read, and the same tools as an MCP server for your own assistant. A guide on every page of the interface (V4.6c) shows what the page needs next, does it as you after you confirm, and answers how-to questions from the guide; implemented, its onboarding measurement continues."
+  detail: "Recommendations, guided scope and status reports on request or every week, each statement linked to its evidence; measurable outcomes as KPIs and key results with baselines, targets and the quarterly review. Works without AI; with a model, a conversation that cites what it read, and the same tools as an MCP server for your own assistant. A guide on every page of the interface shows what the page needs next, does it as you after you confirm, and answers how-to questions from the guide; implemented, its onboarding measurement continues."
   parts:
-    - label: "V4.6a"
-      text: "Guidance, status reports and measurable outcomes, without AI"
-      status: implemented
-    - label: "V4.6b"
-      text: "The conversation, and the same tools as an MCP server"
-      status: implemented
+    - text: "Guidance, status reports and measurable outcomes, without AI"
+      capability: guidance
+    - text: "The conversation, and the same tools as an MCP server"
+      capability: conversation
     - label: "Your engineering work"
       text: "Ask Fištrónek about your logs, tests and code: Fistron sends the model only what matters"
-      status: implemented
-    - label: "V4.6c"
-      text: "The guide on every page that acts as you after you confirm"
-      status: implemented
+      capability: engineering-work
+    - text: "The guide on every page that acts as you after you confirm"
+      capability: page-guide
 - id: v5
-  status: implemented
-  stage: "V5 · Implemented; validating"
+  capability: new-tests
+  note: "Being validated"
   title: "Author new tests"
   detail: "Fistron writes the tests your plan says are missing, from your suite's own steps first, generating only what no step provides and labelling it, and proposes each as a pull or merge request a person merges. A test is accepted only when it runs, is stable and measurably meets its plan item; reviewers' comments on the request are answered with a checked revision. For an infrastructure change (an image, a package, an Ansible role), the system checks written as tests in your own tools: openQA, Testkube, Ansible or testinfra."
   parts:
-    - label: "V5a"
-      text: "Tests from your suite's own building blocks: Gherkin scenarios and unit tests"
-      status: implemented
-    - label: "V5b"
-      text: "Tests in your own tools for infrastructure changes"
-      status: implemented
+    - text: "Tests from your suite's own building blocks: Gherkin scenarios and unit tests"
+      capability: tests-from-suite
+    - text: "Tests in your own tools for infrastructure changes"
+      capability: infrastructure-tests
 - id: v6
-  status: implemented
-  stage: "V6 · Implemented; validating"
+  capability: predictive-quality
+  note: "Being validated"
   title: "Predictive quality"
   detail: "The risk of each change before it is merged, with its factors and the missing data named, in shadow mode and never blocking. Each prediction checked against what really happened in the weeks after the merge (reverts, fixes of the same code, escaped defects from your issue trackers), and its accuracy measured against a plain size-of-change baseline, claimed only when there are enough outcomes and it does better. From your own data only; nothing learned or compared across customers."
   parts:
-    - label: "V6a"
-      text: "The risk of each change, in shadow mode"
-      status: implemented
-    - label: "V6b"
-      text: "Predictions checked against outcomes, their accuracy measured"
-      status: implemented
+    - text: "The risk of each change, in shadow mode"
+      capability: change-risk
+    - text: "Predictions checked against outcomes, their accuracy measured"
+      capability: prediction-accuracy
 - id: v7
-  status: implemented
-  stage: "V7 · Implemented; validating"
+  capability: closed-loop
+  note: "Being validated"
   title: "A closed loop on your tests"
   detail: "Fistron finds the tests that work badly (weak, flaky, slow without contribution), proves it, proposes the repair as a pull or merge request, runs it on your CI and checks the result. For what no test covers: new kinds of gaps in the same Test plan, from the checks a change could not support, the changed lines no test executes and the risk factors no test guards, each closed when a later run shows it met."
   parts:
-    - label: "V7a"
-      text: "The repair of bad tests, validated on Fistron's own repositories"
-      status: implemented
-    - label: "V7b"
-      text: "The plan for what no test covers"
-      status: implemented
+    - text: "The repair of bad tests, validated on Fistron's own repositories"
+      capability: test-repair
+    - text: "The plan for what no test covers"
+      capability: uncovered-plan
 - id: v7-5
-  status: implemented
-  stage: "V7.5 · Implemented; validating"
+  capability: continuous-verification
+  note: "Being validated"
   title: "Distributed Continuous Verification"
   detail: "For vendors of on-premises software: your key customers receive pre-release builds, Fistron's agent installs and tests them in their staging environments with your suite and their checks, and each run ends with a signed attestation. What is shared with you is agreed per programme; you see each release by environment, with the regressions test by test, and verify the release for their environment. Your release pipeline waits for the release gate: the environments and upgrade paths a build must pass before it ships."
   parts:
-    - label: "V7.5a"
-      text: "Validation in a customer's environment: the kit with five runners, verified builds, staging-only targets, attestations, export for air-gapped sites"
-      status: implemented
-    - label: "V7.5b"
-      text: "Programmes across customers and releases in the control plane"
-      status: implemented
-    - label: "V7.5c"
-      text: "The release gate, with upgrades from earlier releases"
-      status: implemented
-    - label: "V7.5d"
-      text: "An installation per pull request: the change's build installed the way a user installs it, on machines made for the run, and validated; next: the first project's own pipeline"
-      status: implemented
+    - text: "Validation in a customer's environment: the kit with five runners, verified builds, staging-only targets, attestations, export for air-gapped sites"
+      capability: customer-validation
+    - text: "Programmes across customers and releases in the control plane"
+      capability: programmes
+    - text: "The release gate, with upgrades from earlier releases"
+      capability: release-gate
+    - text: "An installation per pull request: the change's build installed the way a user installs it, on machines made for the run, and validated; next: the first project's own pipeline"
+      capability: pr-installation
 - id: v7-6
-  status: in-development
-  stage: "V7.6 · Benchmark implemented; in development"
+  capability: sovereign-llm
+  note: "The benchmark works today"
   title: "Fistron Sovereign"
   detail: "Choose how Fistron decides. Fistron Sovereign Rules — Deterministic: no LLM, every decision comes from rules and evidence. Fistron Sovereign LLM — Performance and Fistron Sovereign LLM — Traceable: Fistron's own model, the second on a base whose training data is documented, for audit. One general model, and your own adaptation trained on your data in your environment, also air-gapped, used only when it does better on your own benchmark. A benchmark across rules, commercial models and open-weight models decides the model: each candidate runs the same tasks three times through the same pipeline, on cases from your own runs, and the report shows what it solves beyond rules, what changes between runs and what it costs. All variants keep Fistron's deterministic evidence and gates; the LLM variants add model reasoning on top."
   parts:
-    - label: "V7.6a"
-      text: "The benchmark, implemented; the prompts and the candidates' runs in development"
-      status: in-development
-    - label: "V7.6b"
-      text: "The training pipeline and your own adaptation"
-      status: planned
+    - text: "The benchmark of rules, commercial and open-weight models on cases from your own runs"
+      capability: sovereign-benchmark
+    - text: "Fistron's own model, chosen by the benchmark: its prompts and the candidates' runs"
+      capability: sovereign-llm
+    - text: "The training pipeline and your own adaptation"
+      capability: sovereign-adaptation
 - id: v7-7
-  status: implemented
-  stage: "V7.7 · Implemented; validating"
+  capability: migration-assurance
+  note: "Being validated"
   title: "Migration Assurance"
   detail: "Before a server moves from virtual machines or bare metal to containers, Kubernetes or a cloud: what must survive recorded read-only (services, ports, certificates, scheduled jobs, packages, configuration, the counts of what the product manages) and the required behaviour derived from it; the migration rehearsed in staging and compared before and after; the restore of the backup proven before the cutover; the cutover verified, also on production by reading only, with a signed attestation. For vendors, the matrix of supported migration paths: covered, failing or without evidence, those without evidence scheduled through your tools. Next: a real RPM-to-container migration of an open-source product, rehearsed and attested."
   parts:
-    - label: "V7.7a"
-      text: "The inventory and the required behaviour"
-      status: implemented
-    - label: "V7.7b"
-      text: "The rehearsal, the verified restore and the cutover"
-      status: implemented
-    - label: "V7.7c"
-      text: "The vendor's matrix of migration paths"
-      status: implemented
+    - text: "The inventory and the required behaviour"
+      capability: migration-inventory
+    - text: "The rehearsal, the verified restore and the cutover"
+      capability: migration-rehearsal
+    - text: "The vendor's matrix of migration paths"
+      capability: migration-paths
 - id: v7-8
-  status: implemented
-  stage: "V7.8 · Implemented; validating"
+  capability: manual-verification
+  note: "Being validated"
   title: "Manual verification"
   detail: "Fistron turns a manual test into a verified, repeatable record with the ticket's comment ready to post, and step by step into an automated test. When a release is verified by hand, for example on a new client operating system, Fistron's agent logs what was done from the product's API and read-only commands, verbatim and with secrets redacted, checks it by rules and renders it in your team's own format as a draft a person confirms. The same verification automated from your suite's templates, and the manual marks checked against it. The guided setup, in which you say what you verify and where and Fistron writes the configuration itself, in the GUI and from the command line. Not a condition of general availability."
 - id: v8
-  status: implemented
-  stage: "V8 · Implemented; validating"
+  capability: agile-transformation
+  note: "Being validated"
   title: "Agile Transformation"
   detail: "Where your engineering organisation is and how agile it needs to be: the current state per area from Fistron's checklist and your own delivery data (teams of five or more, never people), the target your leadership approves, and the plan in stages with actions and measurable success criteria for your project manager or a Fistroneer, as Markdown and CSV; progress measured again every quarter. Next: its exit on a synthetic organisation."
 - id: ga
-  stage: "GA · After V7, V5, V7.7 and V8"
+  capability: general-availability
+  note: "After the closed loop on your tests, new tests, Migration Assurance and Agile Transformation"
   title: "General availability"
-  detail: "The first release offered for sale, once V3 to V4.6 (with the guide and the Fast Feedback Loop), V5, V6, V7, V7.7 and V8 meet their exit criteria. No date is committed."
+  detail: "The first release offered for sale, once the stages from coverage gaps to Fištrónek (with the guide and the Fast Feedback Loop), new tests, predictive quality, the closed loop, Migration Assurance and Agile Transformation meet their exit criteria. No date is committed."

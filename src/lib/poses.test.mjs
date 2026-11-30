@@ -17,7 +17,7 @@ test("everything in development has Fištrónek at work beside it", () => {
   assert.match(roadmap, /s\.status === "in-development" && <Working/);
   assert.match(roadmap, /p\.status === "in-development" && <Working/);
   const pricing = read("../pages/pricing.astro");
-  assert.match(pricing, /m\.state === "in-development" && <Working/);
+  assert.match(pricing, /m\.status === "in-development" && <Working/);
   assert.match(pricing, /inDevelopment\(f\) && <Working/);
 });
 
@@ -51,7 +51,7 @@ test("everything available now has Fištrónek with his coffee beside it", () =>
   const badge = read("../components/StatusBadge.astro");
   assert.match(badge, /\{available \? <Coffee size=\{28\} \/> : planned \? null : <Working size=\{28\} \/>\}/);
   assert.match(badge, /<StatusIcon state=\{available \? "passed" : planned \? "pending" : "running"\}/);
-  assert.match(read("../pages/pricing.astro"), /m\.state === "available" && <Coffee size=\{26\} \/>/);
+  assert.match(read("../pages/pricing.astro"), /m\.status === "available" && <Coffee size=\{26\} \/>/);
 });
 
 test("the poses are the brand's thirty-four, each with its drawing copied unchanged", () => {

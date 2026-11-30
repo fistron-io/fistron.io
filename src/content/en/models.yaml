@@ -7,28 +7,28 @@
   sovereign: "Yes"
   where: "No model: rules and evidence decide"
   paid: "In every plan"
-  state: available
+  capability: sovereign-rules
 - id: in-your-environment
   title: "Fistron Sovereign LLM in your environment"
   sovereign: "Yes"
   where: "Your GPU, also air-gapped"
   paid: "Included in Enterprise; an add-on in Business"
-  state: planned
+  capability: sovereign-llm
 - id: hosted
   title: "Fistron Sovereign LLM hosted by Fistron in the EU"
   sovereign: "Yes: Fistron's model, no third-party AI provider"
   where: "Fistron's GPUs in the EU"
   paid: "Your model pool or Individual's credit"
-  state: planned
+  capability: sovereign-llm-hosted
 - id: managed
   title: "Fistron Managed: Claude, GPT and Gemini through Fistron"
   sovereign: "No"
   where: "The providers' APIs"
   paid: "Your model pool or Individual's credit"
-  state: in-development
+  capability: managed-models
 - id: yours
   title: "Your own model: your key or endpoint"
   sovereign: "As you decide"
   where: "Wherever you run it"
   paid: "Your provider"
-  state: available
+  capability: own-model

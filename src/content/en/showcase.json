@@ -131,7 +131,7 @@
       "you_get": "One comment on the pull request with each path's verdict and the cause when one fails, before the merge.",
       "guide": "use-pr-installation",
       "pictures": [],
-      "pending": "Shown with the synthetic product of two repositories, once its pipeline runs (V7.5e)."
+      "pending": "Shown with the synthetic product of two repositories, once its pipeline runs."
     },
     {
       "id": "platform-partners",

@@ -2,6 +2,8 @@ import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { parse } from "yaml";
+import { withStatus } from "./lib/capabilities.mjs";
+import { CAPABILITIES } from "./lib/status";
 
 /**
  * Homepage copy lives in YAML under src/content/<locale>/ so it can be edited
@@ -10,25 +12,30 @@ import { parse } from "yaml";
 const dir = "src/content/en";
 
 /**
+ * Each capability's one status (capabilities.yaml, the founder's decisions of
+ * 2026-11-30): an item that names a `capability` gets its `status` from there, and
+ * a text's {status:<id>} is written out as "(in development)" or "(planned)".
+ */
+const read = (text: string) => withStatus(parse(text), CAPABILITIES);
+
+/**
  * Loads a YAML list and keeps the order of the file: the content store sorts
  * entries by id, so each item gets its position as `order`.
  */
 function orderedList(name: string) {
   return file(`${dir}/${name}.yaml`, {
-    parser: (text) =>
-      (parse(text) as Record<string, unknown>[]).map((item, order) => ({ ...item, order })),
+    parser: (text) => (read(text) as Record<string, unknown>[]).map((item, order) => ({ ...item, order })),
   });
 }
 
-/** Every feature shown on the site is either available now (also while it is
- * being validated) or in development. */
+/** A status, from capabilities.yaml: available now (also while it is being
+ * validated, which the text says), in development or planned. The item names
+ * its capability; the status is filled in when the file is read. */
 const status = z.enum(["available", "in-development", "planned"]);
-
-/** A roadmap stage's own state, and each of its milestones'. */
-const stageStatus = z.enum(["implemented", "in-development", "planned"]);
+const capability = z.string().regex(/^[a-z0-9-]+$/);
 
 const sections = defineCollection({
-  loader: file(`${dir}/sections.yaml`),
+  loader: file(`${dir}/sections.yaml`, { parser: read }),
   schema: z.object({
     eyebrow: z.string().optional(),
     title: z.string(),
@@ -53,6 +60,7 @@ const sections = defineCollection({
         z.object({
           title: z.string(),
           text: z.string(),
+          capability,
           status,
           note: z.string().optional(),
           links: z.array(z.object({ label: z.string(), href: z.string() })).min(1),
@@ -74,7 +82,7 @@ const sections = defineCollection({
 });
 
 const objective = defineCollection({
-  loader: file(`${dir}/objective.yaml`),
+  loader: file(`${dir}/objective.yaml`, { parser: read }),
   schema: z.object({
     context: z.string(),
     objective: z.string(),
@@ -160,7 +168,8 @@ const sovereign = defineCollection({
     title: z.string(),
     tagline: z.string(),
     text: z.string(),
-    status: z.enum(["available", "in-development"]),
+    capability,
+    status,
   }),
 });
 
@@ -173,7 +182,8 @@ const models = defineCollection({
     sovereign: z.string(),
     where: z.string(),
     paid: z.string(),
-    state: z.enum(["available", "in-development", "planned"]),
+    capability,
+    status,
   }),
 });
 
@@ -284,12 +294,12 @@ const included = defineCollection({ loader: orderedList("included"), schema: sim
 
 const questions = defineCollection({
   loader: orderedList("questions"),
-  schema: z.object({ order, question: z.string(), answer: z.string(), status }),
+  schema: z.object({ order, question: z.string(), answer: z.string(), capability, status }),
 });
 
 const integrations = defineCollection({
   loader: orderedList("integrations"),
-  schema: z.object({ order, name: z.string(), status }),
+  schema: z.object({ order, name: z.string(), capability, status }),
 });
 
 const platforms = defineCollection({
@@ -299,8 +309,8 @@ const platforms = defineCollection({
     name: z.string(),
     // none where the owner allows its logo only by licence or to partners: the name alone
     logo: z.string().regex(/^[a-z0-9-]+$/).optional(),
-    support: z.enum(["available", "limited", "planned"]),
-    label: z.string(),
+    capability,
+    status,
     detail: z.string(),
     featured: z.boolean().default(false),
   }),
@@ -310,19 +320,23 @@ const roadmap = defineCollection({
   loader: orderedList("roadmap"),
   schema: z.object({
     order,
-    stage: z.string(),
-    // implemented: filled checkbox, green; in-development: empty checkbox; planned: no checkbox
-    status: stageStatus.default("planned"),
+    // what the stage's status does not say: how far it is validated, what comes next
+    note: z.string().optional(),
+    // available: filled checkbox, green; in-development: empty checkbox; planned: no checkbox
+    capability,
+    status,
     title: z.string(),
     detail: z.string(),
     current: z.boolean().default(false),
-    // the stage's milestones (V5a, V5b, ...), each with its own state
+    // the stage's milestones, each with its own capability
     parts: z
       .array(
         z.object({
-          label: z.string(),
+          // a milestone's name, where its text does not start with it
+          label: z.string().optional(),
           text: z.string(),
-          status: stageStatus,
+          capability,
+          status,
           href: z.string().startsWith("/").optional(), // a solution's page, when it is one
         }),
       )
@@ -340,6 +354,7 @@ const solutions = defineCollection({
     // the column of the Solutions menu, labelled in src/config/site.ts
     group: z.enum(["quality", "compliance", "control", "growth"]),
     short: z.string(),
+    capability,
     status,
     stage: z.string(),
     problem: z.string(),
@@ -370,6 +385,7 @@ const solutions = defineCollection({
       .object({
         id: z.string().regex(/^[a-z][a-z0-9-]*$/),
         title: z.string(),
+        capability,
         status,
         intro: z.string(),
         gets: z.array(z.string()).min(1),

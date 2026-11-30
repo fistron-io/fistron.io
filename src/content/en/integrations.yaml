@@ -1,37 +1,37 @@
 # status: available | in-development | planned
-- { id: github, name: "GitHub pull requests, issues and Projects", status: available }
-- { id: gitlab, name: "GitLab merge requests and issues", status: available }
-- { id: kubernetes, name: "Kubernetes via MCP", status: available }
-- { id: http-tls, name: "HTTP and TLS probe", status: available }
-- { id: junit, name: "JUnit XML", status: available }
-- { id: ci-logs, name: "CI logs and diffs", status: available }
-- { id: llm, name: "OpenAI-compatible LLMs (a cloud API, a gateway, vLLM, Ollama)", status: available }
-- { id: anthropic, name: "Anthropic's Messages API", status: available }
-- { id: bedrock, name: "Amazon Bedrock", status: available }
-- { id: holmesgpt, name: "HolmesGPT investigation", status: available }
-- { id: diff-cover, name: "diff-cover", status: available }
-- { id: coverage-py, name: "coverage.py with test contexts", status: available }
-- { id: cobertura-lcov, name: "Cobertura and LCOV", status: available }
-- { id: mutation, name: "Mutation testing (mutmut, Stryker)", status: available }
-- { id: sarif, name: "SARIF from your linters and scanners", status: available }
-- { id: review-rules, name: "Code review by Google's practices, your own rules, or both", status: available }
-- { id: testkube, name: "Testkube", status: available }
-- { id: openqa, name: "openQA", status: available }
-- { id: jira, name: "Jira", status: available }
-- { id: mcp-sources, name: "Your own MCP servers, read-only", status: available }
-- { id: bugzilla, name: "Bugzilla", status: available }
-- { id: managed-models, name: "Fistron Managed models", status: in-development }
+- {id: github, name: "GitHub pull requests, issues and Projects", capability: github}
+- {id: gitlab, name: "GitLab merge requests and issues", capability: gitlab}
+- {id: kubernetes, name: "Kubernetes via MCP", capability: kubernetes}
+- {id: http-tls, name: "HTTP and TLS probe", capability: http-tls}
+- {id: junit, name: "JUnit XML", capability: junit}
+- {id: ci-logs, name: "CI logs and diffs", capability: ci-logs}
+- {id: llm, name: "OpenAI-compatible LLMs (a cloud API, a gateway, vLLM, Ollama)", capability: llm}
+- {id: anthropic, name: "Anthropic's Messages API", capability: anthropic}
+- {id: bedrock, name: "Amazon Bedrock", capability: bedrock}
+- {id: holmesgpt, name: "HolmesGPT investigation", capability: holmesgpt}
+- {id: diff-cover, name: "diff-cover", capability: diff-cover}
+- {id: coverage-py, name: "coverage.py with test contexts", capability: coverage-py}
+- {id: cobertura-lcov, name: "Cobertura and LCOV", capability: cobertura-lcov}
+- {id: mutation, name: "Mutation testing (mutmut, Stryker)", capability: mutation}
+- {id: sarif, name: "SARIF from your linters and scanners", capability: sarif}
+- {id: review-rules, name: "Code review by Google's practices, your own rules, or both", capability: code-review-rules}
+- {id: testkube, name: "Testkube", capability: testkube}
+- {id: openqa, name: "openQA", capability: openqa}
+- {id: jira, name: "Jira", capability: jira}
+- {id: mcp-sources, name: "Your own MCP servers, read-only", capability: mcp-sources}
+- {id: bugzilla, name: "Bugzilla", capability: bugzilla}
+- {id: managed-models, name: "Fistron Managed models", capability: managed-models}
 # planned: what teams use most today and what is rising (the guide's Supported platforms)
-- { id: sovereign-llm, name: "Fistron Sovereign LLM, hosted in the EU", status: planned }
-- { id: azure-repos-boards, name: "Azure Repos and Azure Boards", status: planned }
-- { id: bitbucket, name: "Bitbucket", status: planned }
-- { id: forgejo-gitea, name: "Forgejo and Gitea", status: planned }
-- { id: linear, name: "Linear", status: planned }
-- { id: prometheus, name: "Prometheus", status: planned }
-- { id: opentelemetry, name: "OpenTelemetry", status: planned }
-- { id: grafana, name: "Grafana Loki and Tempo", status: planned }
-- { id: datadog, name: "Datadog", status: planned }
-- { id: sentry, name: "Sentry", status: planned }
-- { id: opensearch, name: "OpenSearch and Elasticsearch", status: planned }
-- { id: tcms, name: "Test management: TestRail, Xray, Zephyr", status: planned }
-- { id: opa, name: "OPA policies", status: planned }
+- {id: sovereign-llm, name: "Fistron Sovereign LLM, hosted in the EU", capability: sovereign-llm-hosted}
+- {id: azure-repos-boards, name: "Azure Repos and Azure Boards", capability: azure-repos-boards}
+- {id: bitbucket, name: "Bitbucket", capability: bitbucket}
+- {id: forgejo-gitea, name: "Forgejo and Gitea", capability: forgejo-gitea}
+- {id: linear, name: "Linear", capability: linear}
+- {id: prometheus, name: "Prometheus", capability: prometheus}
+- {id: opentelemetry, name: "OpenTelemetry", capability: opentelemetry}
+- {id: grafana, name: "Grafana Loki and Tempo", capability: grafana}
+- {id: datadog, name: "Datadog", capability: datadog}
+- {id: sentry, name: "Sentry", capability: sentry}
+- {id: opensearch, name: "OpenSearch and Elasticsearch", capability: opensearch}
+- {id: tcms, name: "Test management: TestRail, Xray, Zephyr", capability: tcms}
+- {id: opa, name: "OPA policies", capability: opa}

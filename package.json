@@ -6,7 +6,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "check": "astro check && node scripts/check-theme-tokens.mjs && node scripts/check-plans.mjs && node scripts/check-showcase.mjs && node scripts/check-readme.mjs && node scripts/check-legal.mjs && node --test get/*.test.mjs registry/*.test.mjs forms/*.test.mjs src/lib/*.test.mjs",
+    "check": "astro check && node scripts/check-theme-tokens.mjs && node scripts/check-plans.mjs && node scripts/check-showcase.mjs && node scripts/check-readme.mjs && node scripts/check-legal.mjs && node scripts/check-status.mjs && node --test get/*.test.mjs registry/*.test.mjs forms/*.test.mjs src/lib/*.test.mjs",
     "build": "astro build && node scripts/sitemap.mjs",
     "preview": "astro preview",
     "astro": "astro",

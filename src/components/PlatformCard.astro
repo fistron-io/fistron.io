@@ -1,16 +1,17 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import StatusIcon from "./StatusIcon.astro";
+import { LABELS } from "../lib/capabilities.mjs";
 
 interface Props {
   platform: CollectionEntry<"platforms">["data"];
 }
 const { platform } = Astro.props;
-/** Supported, supported with limits, or planned without an adapter yet. */
-const STATE = { available: "passed", limited: "warning", planned: "pending" } as const;
+/** Its status (capabilities.yaml): supported, in development, or planned without an adapter yet. */
+const STATE = { available: "passed", "in-development": "running", planned: "pending" } as const;
 ---
 
-<li class:list={["platform", platform.support]}>
+<li class:list={["platform", platform.status]}>
   <div class="identity">
     {
       platform.logo ? (
@@ -32,8 +33,8 @@ const STATE = { available: "passed", limited: "warning", planned: "pending" } as
     <h3>{platform.name}</h3>
   </div>
   <p class="support">
-    <StatusIcon state={STATE[platform.support]} size={14} />
-    {platform.label}
+    <StatusIcon state={STATE[platform.status]} size={14} />
+    {LABELS[platform.status]}
   </p>
   <p class="detail">{platform.detail}</p>
 </li>
@@ -95,7 +96,7 @@ const STATE = { available: "passed", limited: "warning", planned: "pending" } as
   .available .support {
     color: var(--color-leaf-text);
   }
-  .limited .support {
+  .in-development .support {
     color: var(--color-indigo);
   }
   .detail {
