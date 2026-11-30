@@ -293,8 +293,11 @@ one Markdown file per document and language,
 no code. Its frontmatter: `title`, `summary`, `order`, `draft` and
 `effective` (the day it takes effect). A draft is shown with a notice that
 it is not in force; a final text (`draft: false`) names its `effective`
-date, and the build fails without it. The Czech texts come with the Czech
-localisation, as `src/content/cs/legal/`.
+date, and the build fails without it; /legal/ shows each page's date. The
+texts are final from 2026-12-01 (the founder's decisions of 2026-11-30): the
+English version prevails, which each text says in its last section, and the
+Czech and Italian translations come with the localisation, as
+`src/content/cs/legal/` and `src/content/it/legal/`, each saying so too.
 
 `site.operator` in `src/config/site.ts` is the company's identification in
 the footer and on /legal/, with the one public address for contact,

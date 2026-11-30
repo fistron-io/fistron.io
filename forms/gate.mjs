@@ -4,7 +4,9 @@
 // - at most 5 submissions in 10 minutes from one address;
 // - at most 100 e-mails a day from all forms, so a flood cannot fill the mailbox;
 // - at most 20 pilots an hour (the control plane keeps its own limit too).
-// An address is kept as its SHA-256 (never in clear) for the 10 minutes it counts.
+// An address is kept as its SHA-256 (never in clear) for the 10 minutes it counts,
+// and no longer: an alarm forgets it even when no other form comes (the privacy
+// policy's 10 minutes).
 
 export const RULES = { perAddress: 5, addressSeconds: 600, mailsPerDay: 100, pilotsPerHour: 20 };
 
@@ -77,19 +79,40 @@ export class SqlStore {
   pilot(at) {
     this.sql.exec("INSERT INTO pilots (at) VALUES (?)", at);
   }
+  /** When the oldest address still kept was counted (seconds), or null. */
+  oldestHit() {
+    const at = this.sql.exec("SELECT MIN(at) AS n FROM hits").toArray()[0]?.n;
+    return at === null || at === undefined ? null : Number(at);
+  }
 }
 
 /**
  * The Durable Object: one instance ("forms") answers POST / with the JSON of
  * admit()'s question. A Durable Object runs one request at a time, so counting
- * and using up are one step.
+ * and using up are one step. Its alarm rings when the oldest address kept is 10
+ * minutes old, forgets what is older and rings again for the next one.
  */
 export class FormGate {
-  constructor(ctx) {
+  constructor(ctx, _env, rules = RULES) {
+    this.storage = ctx.storage;
     this.store = new SqlStore(ctx.storage.sql);
+    this.rules = rules;
+    this.clock = () => Date.now();
   }
   async fetch(request) {
     const question = await request.json();
-    return Response.json(admit(this.store, question));
+    const answer = admit(this.store, question, this.rules);
+    await this.ring();
+    return Response.json(answer);
+  }
+  async alarm() {
+    const now = Math.floor(this.clock() / 1000);
+    this.store.forget(now, now - this.rules.addressSeconds, now - 3600, day(now));
+    await this.ring();
+  }
+  /** The alarm at the moment the oldest address kept is to be forgotten. */
+  async ring() {
+    const oldest = this.store.oldestHit();
+    if (oldest !== null) await this.storage.setAlarm((oldest + this.rules.addressSeconds + 1) * 1000);
   }
 }

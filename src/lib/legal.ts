@@ -6,3 +6,7 @@ export async function legalPages(): Promise<CollectionEntry<"legal">[]> {
 }
 
 export const legalHref = (id: string) => `/legal/${id}/`;
+
+/** The day a final text takes effect, as the pages say it: "1 December 2026". */
+export const effectiveDay = (day: Date | null | undefined, locale = "en-GB") =>
+  day?.toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

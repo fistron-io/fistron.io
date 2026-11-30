@@ -3,8 +3,8 @@ title: Terms of Service and Licence
 summary: The plans, the licence, your data, models, fees and cancellation, liability, and the law that applies.
 order: 2
 # The day the text takes effect, as YYYY-MM-DD; none while it is a draft.
-effective:
-draft: true
+effective: 2026-12-01
+draft: false
 ---
 
 These terms apply when you use Fistron under a Pilot, Startup Pilot, Individual or Team plan. Business and Enterprise customers have their own agreement.
@@ -130,6 +130,8 @@ We may change these terms. We will publish the new version with its date and tel
 ## 13. Law and disputes
 
 These terms are governed by Czech law. Disputes go to the courts having jurisdiction for Brno, Czech Republic. If you are a consumer, this does not take away the protection and the courts that the law of your country of residence gives you.
+
+These terms are written in English; we also publish them in Czech and Italian. The English version prevails, and the translations are provided for your convenience. This does not limit the rights that mandatory consumer law gives you as a consumer.
 
 ## 14. Contact
 

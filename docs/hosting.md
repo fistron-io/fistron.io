@@ -40,8 +40,12 @@ the proof solved, at least three seconds after it was issued, used once;
 the fields checked on the server (`forms/validate.mjs`); then the limits of
 one Durable Object, `FormGate` with SQLite (`forms/gate.mjs`): 5
 submissions in 10 minutes per address (kept as its SHA-256 for those 10
-minutes), 100 e-mails a day from all forms, 20 pilots an hour. Nothing else
-is stored: what a form sends lives in the mailbox only. Without JavaScript
+minutes and no longer: the object's alarm forgets each address 10 minutes
+after it was counted, also when no other form comes), 100 e-mails a day from
+all forms, 20 pilots an hour. Nothing else is stored: what the contact form
+sends lives in the mailbox only, a pilot in the control plane's record of
+it. The privacy policy (`src/content/en/legal/privacy.md`, sections 3 and 7)
+says exactly this; a change here changes it there. Without JavaScript
 a form is not shown and the page gives the public address instead.
 
 Set up once, in Cloudflare's dashboard and with wrangler:
@@ -154,9 +158,9 @@ runs their tests (`node --test get/*.test.mjs registry/*.test.mjs`).
 
 ## Going public
 
-1. Set up the forms' Worker (above) and check that the legal pages
-   (`src/content/en/legal/`) are final: `draft: false` with their
-   `effective` date.
+1. Set up the forms' Worker (above). The legal pages
+   (`src/content/en/legal/`) are final since 2026-12-01: `draft: false`
+   with their `effective` date (the founder's decisions of 2026-11-30).
 2. Remove the Cloudflare Access application for fistron.io; then the
    checklist the founder runs right after (pages signed out, forms,
    links, the installer and the registry).

@@ -126,9 +126,44 @@ test("the limits: a proof once, 5 in 10 minutes per address, e-mails a day, pilo
   assert.deepEqual(ask("p-last", { address: "p-last", kind: "pilot" }), { refused: "pilots" });
 });
 
+/** A Durable Object's storage in memory: its SQLite and its one alarm. */
+function storage() {
+  const kept = { sql: sqlite(), alarm: null };
+  return Object.assign(kept, {
+    setAlarm: async (at) => {
+      kept.alarm = at;
+    },
+  });
+}
+
+test("an address is forgotten 10 minutes after it was counted, also when no other form comes", async () => {
+  const kept = storage();
+  const gate = new FormGate({ storage: kept });
+  const now = Date.parse("2026-11-30T09:00:00Z") / 1000;
+  const ask = (address, at) =>
+    gate.fetch(
+      new Request("https://gate.example.test/", {
+        method: "POST",
+        body: JSON.stringify({ token: `t-${address}-${at}`, until: at + 600, address, kind: "contact", now: at }),
+      }),
+    );
+  await ask("a", now);
+  await ask("b", now + 300);
+  // the alarm rings for the oldest address, not the newest
+  assert.equal(kept.alarm, (now + RULES.addressSeconds + 1) * 1000);
+  gate.clock = () => kept.alarm;
+  await gate.alarm();
+  assert.equal(gate.store.hits("a", 0), 0);
+  assert.equal(gate.store.hits("b", 0), 1);
+  assert.equal(kept.alarm, (now + 300 + RULES.addressSeconds + 1) * 1000);
+  gate.clock = () => kept.alarm;
+  await gate.alarm();
+  assert.equal(gate.store.oldestHit(), null);
+});
+
 /** The Worker's environment and platform, with the Durable Object in memory. */
 function setUp({ cp = 202, mailFails = false } = {}) {
-  const gate = new FormGate({ storage: { sql: sqlite() } });
+  const gate = new FormGate({ storage: storage() });
   const sent = [];
   const forwarded = [];
   // the platform's clock from now: the proof's library checks its expiry against the real one

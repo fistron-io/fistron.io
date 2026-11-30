@@ -3,8 +3,8 @@ title: Refund Policy
 summary: When you can get your money back for Individual and Team, and how refunds are paid.
 order: 3
 # The day the text takes effect, as YYYY-MM-DD; none while it is a draft.
-effective:
-draft: true
+effective: 2026-12-01
+draft: false
 ---
 
 You can get a full refund within 14 days of your purchase of Individual or Team, without giving a reason.
@@ -42,3 +42,7 @@ Nothing in this policy limits the rights you have by law if what you bought is d
 ## 6. How refunds are paid
 
 Refunds are made by Paddle to the original payment method, usually within 14 days of our confirmation. Paddle's own buyer terms also apply to the payment.
+
+## 7. Language
+
+This policy is written in English; we also publish it in Czech and Italian. The English version prevails, and the translations are provided for your convenience. This does not limit the rights that mandatory consumer law gives you as a consumer.

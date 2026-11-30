@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import Section from "../../components/Section.astro";
 import { site } from "../../config/site";
-import { legalPages, legalHref } from "../../lib/legal";
+import { effectiveDay, legalPages, legalHref } from "../../lib/legal";
 
 /** Who runs the site and sells Fistron, and its legal pages. */
 const pages = await legalPages();
@@ -22,7 +22,11 @@ const intro = "Who provides Fistron, the terms you use it under, and how we hand
             pages.map((page) => (
               <li>
                 <a href={legalHref(page.id)}>{page.data.title}</a>
-                {page.data.draft && <span class="draft">Draft for legal review</span>}
+                {page.data.draft ? (
+                  <span class="draft">Draft for legal review</span>
+                ) : (
+                  <span class="effective">Effective from {effectiveDay(page.data.effective)}</span>
+                )}
                 <p>{page.data.summary}</p>
               </li>
             ))
@@ -72,13 +76,17 @@ const intro = "Who provides Fistron, the terms you use it under, and how we hand
     margin-top: 4px;
     color: var(--color-muted);
   }
-  .draft {
+  .draft,
+  .effective {
     margin-left: 10px;
     padding: 2px 8px;
     border: 1px dashed var(--color-dashed);
     border-radius: var(--radius-sm);
     font-size: 0.8125rem;
     color: var(--color-muted);
+  }
+  .effective {
+    border-style: solid;
   }
   .operator {
     margin-top: 16px;
