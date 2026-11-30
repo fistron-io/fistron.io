@@ -5,8 +5,10 @@
   title: "Root cause analysis, flaky tests, test plans and Suite Health; pull and merge requests reviewed by your team's rules; Become a developer; Manual Quality Verification; the Happy Path Story drafted and confirmed"
 - id: predictive
   title: "A change's risk before it is merged"
+- id: fistronek
+  title: "Fištrónek's conversation: it sets Fistron up with you and does the work"
 - id: organisation
-  title: "The control plane for teams"
+  title: "Fistron Memory: what your organisation learns from its work; agreements with other organisations"
 - id: feedback-loop
   title: "The Fast Feedback Loop's proposals: tiers, shift-left and the CI change"
 - id: repair
@@ -26,7 +28,7 @@
 - id: outcomes
   title: "Outcomes as KPIs with a quarterly review; the audit of a repository by your team's rules"
 - id: assistant
-  title: "Fištrónek's conversation"
+  title: "Fištrónek's answers from your projects' documents and Fistron Memory"
 - id: self-hosted
   title: "Your own control plane, on-premises or air-gapped (an add-on to Team and Business)"
 - id: brand-logo

@@ -55,6 +55,7 @@
   features:
     - "Hosted in the EU, or in your region on request; monthly or yearly"
     - "Fistron's GUI with your team's overviews and its shared history"
+    - "Fištrónek's conversation: it sets Fistron up with you and does the work"
     - "Root cause analysis, flaky tests, test plans, coverage gaps, Suite Health, PR/MR review, change risk"
     - "Code review by Google's practices, your own rules, or both, on every pull or merge request"
     - "Become a developer: each engineer's changes explained privately to them, and the codebase to newcomers"
@@ -79,7 +80,7 @@
   features:
     - "Everything in Team"
     - "Hosted in the EU or in your region, or hybrid; on-premises or air-gapped as an add-on"
-    - "The control plane for your teams, and Fištrónek"
+    - "Fistron Memory: what your organisation learns from its work, and Fištrónek's answers from your projects' documents and that memory"
     - "Fast Feedback Loop: tiers, shift-left and the CI change proposed"
     - "One compliance framework in the tool"
     - "A model pool of EUR 8 per active committer a month; Fistron Sovereign LLM in your environment as an add-on {status:sovereign-llm}"

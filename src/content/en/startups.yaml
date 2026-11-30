@@ -25,7 +25,7 @@
 - id: on-premises
   part: excluded
   title: "On-premises, Business and Enterprise"
-  text: "Fistron hosts your organisation in the EU; the control plane for many teams, compliance in the tool, attestations and an installation of your own come with Business and Enterprise."
+  text: "Fistron hosts your organisation in the EU, with the GUI and Fištrónek's conversation; Fistron Memory, compliance in the tool, attestations and an installation of your own come with Business and Enterprise."
 - id: company
   part: who
   title: "A young company"

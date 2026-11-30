@@ -6,6 +6,7 @@
       "tier": "free",
       "features": [
         "core",
+        "fistronek",
         "predictive",
         "organisation",
         "compliance",
@@ -35,6 +36,7 @@
       "tier": "paid",
       "features": [
         "core",
+        "fistronek",
         "predictive",
         "repair",
         "authoring"
@@ -63,6 +65,7 @@
       "tier": "paid",
       "features": [
         "core",
+        "fistronek",
         "predictive",
         "repair",
         "authoring",
@@ -89,6 +92,7 @@
       "tier": "paid",
       "features": [
         "core",
+        "fistronek",
         "predictive",
         "organisation",
         "compliance",
@@ -122,6 +126,7 @@
       "tier": "paid",
       "features": [
         "core",
+        "fistronek",
         "predictive",
         "organisation",
         "compliance",
