@@ -180,10 +180,12 @@ const fixedOf = (id?: string) => {
             {
               tiers.map((t) => (
                 <th scope="col">
-                  {t.name}
+                  {/* name, price and period each its own line, read apart too ("Pilot Free 30 days") */}
+                  <span class="th-name">{t.name}</span>{" "}
                   <span class="th-price">
                     <Money text={t.price} fixed={fixedOf(t.id)} rates={rates} />
                   </span>
+                  {t.priceNote && " "}
                   {t.priceNote && (
                     <span class="th-per">
                       <Money text={shortPriceNote(t.priceNote)} fixed={fixedOf(t.id)} rates={rates} />
@@ -458,6 +460,9 @@ const fixedOf = (id?: string) => {
   }
   .compare thead th:not(:first-child) {
     min-width: 128px;
+  }
+  .compare .th-name {
+    display: block;
   }
   .compare .th-price {
     display: block;
