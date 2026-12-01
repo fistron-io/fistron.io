@@ -200,8 +200,17 @@ const pricing = defineCollection({
     features: z.array(z.string()).min(1),
     note: z.string().optional(), // what it does not include or what is coming
     cta: z.string(),
-    href: z.string().startsWith("/").default("/#trial"), // where the button leads: the Pilot form, or /contact/
+    // where the button leads: the Pilot form, /contact/, or the purchase by card on
+    // account.fistron.io (Paddle's go-live, fistron-ops docs/account.md step 11)
+    href: z
+      .string()
+      .refine((h) => h.startsWith("/") || h.startsWith("https://account.fistron.io/"), {
+        message: "a page of this website, or of account.fistron.io",
+      })
+      .default("/#trial"),
     featured: z.boolean().default(false),
+    // a second way, as paying by invoice
+    more: z.object({ label: z.string(), href: z.string().startsWith("/") }).optional(),
   }),
 });
 /** A programme on a plan, a way in beside the Pilot on /pricing/ (Fistron ADR 0192). */

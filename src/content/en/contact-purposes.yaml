@@ -15,11 +15,11 @@
   committers: true
 - id: team-invoice
   label: "Team, paid by invoice"
-  note: "Paying by card is coming: until then, leave your details and we set your team up."
+  note: "By card, your pilot's administrator buys Team in Fistron's GUI. To pay by invoice, leave your details and we set your team up."
   committers: true
 - id: individual
   label: "Individual"
-  note: "Paying by card is coming: until then, leave your details and we set you up."
+  note: "By card, buy it at account.fistron.io/buy. To pay by invoice, leave your details and we set you up."
 - id: licence
   label: "Our licence: a feature our plan does not include"
   note: "Ask for it on your control plane's Organisation page and it fills in the message: the feature, your licence, its plan and your installation's version. Add what you need it for."
