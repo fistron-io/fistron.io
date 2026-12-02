@@ -45,6 +45,8 @@ const rows: { id: string; title: string; intro?: string; cards: Card[] }[] = [
 const extras = await list("pricingExtras");
 const how = await section("pricingHow");
 const examples = await list("pricingExamples");
+// a price in money, said + VAT; "Free" and the like are not
+const priced = (price: string) => /\d/.test(price);
 const days = await section("pricingDays");
 const modelsCopy = await section("pricingModels");
 const models = await list("models");
@@ -119,6 +121,8 @@ const moneyData = (shown: Record<string, string>) =>
                   <span class="amount">
                     <Money text={t.price} fixed={fixedOf(t.id)} rates={rates} />
                   </span>
+                  {/* the founder, 2026-12-02: prices are + VAT, by card and by invoice */}
+                  {priced(t.price) && <span class="vat">+ VAT</span>}
                   {t.priceNote && (
                     <span class="per">
                       <Money text={t.priceNote} fixed={fixedOf(t.id)} rates={rates} />
@@ -197,6 +201,7 @@ const moneyData = (shown: Record<string, string>) =>
                   <span class="th-name">{t.name}</span>{" "}
                   <span class="th-price">
                     <Money text={t.price} fixed={fixedOf(t.id)} rates={rates} />
+                    {priced(t.price) && " + VAT"}
                   </span>
                   {t.priceNote && " "}
                   {t.priceNote && (
@@ -601,6 +606,10 @@ const moneyData = (shown: Record<string, string>) =>
     color: var(--color-heading);
   }
   .per {
+    color: var(--color-muted);
+  }
+  .vat {
+    font-weight: 600;
     color: var(--color-muted);
   }
   .features {
