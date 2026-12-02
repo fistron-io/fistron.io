@@ -11,8 +11,8 @@ hero:
 # Our purpose (the founder's handover of 2026-11-29): in the hero directly under the
 # headline, its three points beside it as pictures with their words (the founder's
 # request of 2026-12-02, in place of the example objective and of the band under the
-# hero); the approved wording, not to be rewritten (Growing people's words his of
-# 2026-12-02 evening).
+# hero); the approved wording, not to be rewritten (the third point's words his of
+# 2026-12-02 evening, its title Enjoying work, beside Less firefighting and More building).
 purpose:
   title: "Elevate engineering potential."
   intro: "Engineers did not choose this work to find out why a build failed. Fistron takes over the operational side of quality, so your people do what they enjoy and are strong in, deliver faster, and grow."
@@ -36,11 +36,11 @@ purpose:
           href: "/solutions/fast-feedback-loop/"
         - label: "Manual Quality Verification"
           href: "/solutions/manual-verification/"
-    - title: "Growing people"
+    - title: "Enjoying work"
       text: "Focus on what you enjoy, what you do best and what brings value, and grow in it."
       capability: become-a-developer
-      pose: grow
-      picture: "Fištrónek waters a seedling that grows a passed check."
+      pose: enjoy
+      picture: "Fištrónek, headphones on, smiles at his laptop's passed check; notes and a heart float above him."
       links:
         - label: "Become a developer"
           href: "/solutions/become-a-developer/"

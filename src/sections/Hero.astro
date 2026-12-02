@@ -184,8 +184,8 @@ const [mission] = vision.paragraphs ?? [];
      founder's requests of 2026-12-02 evening): his pose's own motion, and each crow a
      motion of his own, on his body alone (the brand's drawing unchanged: the individual
      translate and rotate add to its own transform). By the quarantine tape he scolds
-     Flaky, swaying; juggling he bounces with the checks; by the seedling he leans over
-     it to water it. Where nothing points (a phone) the poses move as everywhere on the
+     Flaky, swaying; juggling he bounces with the checks; enjoying his work he bobs to
+     the music in his headphones. Where nothing points (a phone) the poses move as everywhere on the
      site; never with reduced motion (fistronek.css stops every animation then). */
   @media (hover: hover) {
     .art :global(*) {
@@ -210,6 +210,10 @@ const [mission] = vision.paragraphs ?? [];
       transform-origin: 80px 160px;
       animation: hero-water 1.1s ease-in-out infinite alternate;
     }
+    .point:is(:hover, :focus-within) .art[data-pose="enjoy"] :global(svg > g:has(> .blink)) {
+      transform-origin: 82px 165px;
+      animation: hero-groove 0.8s ease-in-out infinite;
+    }
   }
   @keyframes hero-scold {
     from {
@@ -227,6 +231,23 @@ const [mission] = vision.paragraphs ?? [];
     }
     to {
       translate: 0 -9px;
+    }
+  }
+  @keyframes hero-groove {
+    0%,
+    100% {
+      rotate: -4deg;
+      translate: 0 0;
+    }
+    25% {
+      translate: 0 -5px;
+    }
+    50% {
+      rotate: 4deg;
+      translate: 0 0;
+    }
+    75% {
+      translate: 0 -5px;
     }
   }
   @keyframes hero-water {
