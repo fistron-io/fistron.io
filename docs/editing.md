@@ -27,7 +27,6 @@ touching layout:
 | File | Content |
 |---|---|
 | `sections.yaml` | Headings and short copy for every section, keyed by section |
-| `objective.yaml` | The example quality objective in the hero |
 | `problems.yaml`, `steps.yaml`, `trust.yaml`, `governance.yaml`, `deployment.yaml`, `audiences.yaml`, `roadmap.yaml` | Section lists, shown in file order |
 | `signals.yaml` | Market signals in the "Why now" section: third-party survey figures exactly as published, with source, link and date. Re-verify before going public |
 | `partner-models.yaml` | The two platform partner models (marketplace add-on, own brand) in the partners section; Fistron ADR 0064 |

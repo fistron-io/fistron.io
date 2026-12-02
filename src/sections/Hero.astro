@@ -1,17 +1,21 @@
 ---
-import { getEntry } from "astro:content";
 import { section } from "../lib/content";
 import Section from "../components/Section.astro";
-import StatusIcon from "../components/StatusIcon.astro";
+import Fistronek from "../components/Fistronek.astro";
+import StatusBadge from "../components/StatusBadge.astro";
 
 const copy = await section("hero");
-// Under the headline the purpose (the founder's handover of 2026-11-29); then, framed
-// under the hero, the vision and the mission, a title and one line each with their whole
-// texts folded (his choices of that day); the purpose's three points follow in their band.
+// Under the headline the purpose (the founder's handover of 2026-11-29), its three points
+// beside it as pictures, each with the words that say it, and the organisation's side of
+// the same idea under them (his request of 2026-12-02: they tell what Fistron solves at
+// once, where an example objective said little; people look at pictures before they
+// read). Then, framed under the hero, the vision and the mission, a title and one line
+// each with their whole texts folded (his choices of 2026-11-29).
 const purpose = await section("purpose");
+const points = purpose.points ?? [];
+if (points.length === 0) throw new Error("sections.yaml: the purpose has no points");
 const vision = await section("vision");
 const [mission] = vision.paragraphs ?? [];
-const panel = (await getEntry("objective", "hero"))!.data;
 ---
 
 <Section id="top" tone="mist" contours={{ cx: 410, cy: 250 }} labelledby="hero-title">
@@ -27,36 +31,35 @@ const panel = (await getEntry("objective", "hero"))!.data;
       </div>
     </div>
 
-    <figure class="example">
-      <div class="panel">
-        <div class="objective">
-          <p class="context">{panel.context}</p>
-          <p class="goal">{panel.objective}</p>
-        </div>
-        <ul class="requirements">
-          {
-            panel.requirements.map((req) => (
-              <li>
-                <StatusIcon state={req.supported ? "passed" : "pending"} size={20} class="state" />
-                <div class="req">
-                  <p class="req-title">{req.title}</p>
-                  <p class="req-detail">{req.detail}</p>
-                </div>
-                <span class="tool">{req.tool}</span>
-              </li>
-            ))
-          }
-        </ul>
-        <div class="summary">
-          <span>{panel.summary}</span>
-          <span class="state-pill">{panel.state}</span>
-        </div>
-      </div>
-      <figcaption>
-        <StatusIcon state="running" size={14} />
-        {copy.caption}
-      </figcaption>
-    </figure>
+    <div class="points">
+      <h2 id="purpose-points" class="sr-only">{purpose.title} In three points</h2>
+      <ul aria-labelledby="purpose-points">
+        {
+          points.map((point) => (
+            <li class="point">
+              <span class="art">
+                <Fistronek pose={point.pose ?? "main"} label={point.picture ?? ""} />
+              </span>
+              <h3 class="point-title">
+                <a href={point.links[0].href}>{point.title}</a>
+              </h3>
+              <p class="point-text">{point.text}</p>
+              <p class="point-state">
+                <StatusBadge status={point.status} />
+                {point.note && <span class="point-note">{point.note}</span>}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        purpose.linkHref && (
+          <p class="organisation">
+            {purpose.note} <a href={purpose.linkHref}>{purpose.linkLabel} →</a>
+          </p>
+        )
+      }
+    </div>
     <dl class="aaap">
       <div>
         <dt>{vision.eyebrow ?? "Our vision"}</dt>
@@ -139,95 +142,105 @@ const panel = (await getEntry("objective", "hero"))!.data;
     flex-wrap: wrap;
     margin-top: 40px;
   }
-  .example {
-    flex: 1 1 460px;
-    min-width: 0;
-    margin: 0;
-    order: 2;
-  }
   .text {
     order: 1;
   }
-  .panel {
+  /* the purpose's three points: a picture, its words, the state by the site's rule */
+  .points {
+    flex: 1 1 460px;
+    min-width: 0;
+    order: 2;
+  }
+  .points ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 14px;
+  }
+  .point {
+    position: relative;
+    display: grid;
+    grid-template-columns: 136px 1fr;
+    column-gap: 20px;
+    row-gap: 4px;
+    align-items: center;
+    padding: 14px 22px 14px 14px;
     background: var(--surface-card);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-panel);
-    overflow: hidden;
+    transition: border-color 0.15s;
   }
-  .objective {
-    padding: 22px 26px 18px;
-    border-bottom: 1px solid var(--color-line-soft);
+  .point:hover,
+  .point:focus-within {
+    border-color: var(--color-leaf);
   }
-  .context {
-    font-size: 0.8125rem;
-    color: var(--color-muted);
+  .art {
+    grid-row: 1 / span 3;
+    display: block;
+    width: 136px;
   }
-  .goal {
-    margin-top: 6px;
-    font-size: 1.1875rem;
-    font-weight: 500;
-    line-height: 1.4;
+  .point-title {
+    font-size: 1.375rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-heading);
   }
-  .requirements {
-    list-style: none;
-    padding: 8px 26px;
+  .point-title a {
+    color: inherit;
+    text-decoration: none;
   }
-  .requirements li {
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--color-line-faint);
+  /* the whole card opens the point's page */
+  .point-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
   }
-  .requirements li:last-child {
-    border-bottom: 0;
+  .point-title a:focus-visible {
+    outline: none;
   }
-  .requirements :global(.state) {
-    flex: none;
-    margin-top: 2px;
+  .point:has(a:focus-visible) {
+    outline: 2px solid var(--color-leaf);
+    outline-offset: 2px;
   }
-  .req {
-    flex: 1;
-    min-width: 0;
-  }
-  .req-title {
-    font-size: 0.9375rem;
-    font-weight: 500;
-  }
-  .req-detail {
-    font-size: 0.875rem;
-    color: var(--color-muted);
-  }
-  .tool {
-    flex: none;
-    font-size: 0.75rem;
+  .point-text {
+    font-size: 1rem;
+    line-height: 1.45;
     color: var(--color-ink-2);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-sm);
-    padding: 2px 8px;
   }
-  .summary {
+  .point-state {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
     flex-wrap: wrap;
-    padding: 16px 26px;
-    background: var(--color-paper);
-    border-top: 1px solid var(--color-line-soft);
-    font-size: 0.875rem;
+    align-items: center;
+    gap: 4px 10px;
+    margin-top: 4px;
+  }
+  .point-note {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+  .organisation {
+    margin-top: 18px;
+    font-size: 1rem;
     color: var(--color-ink-2);
   }
-  .state-pill {
-    font-size: 0.8125rem;
+  .organisation a {
     font-weight: 500;
-    color: var(--color-indigo);
-    background: var(--color-indigo-tint);
-    border-radius: var(--radius-sm);
-    padding: 3px 10px;
+    white-space: nowrap;
   }
-  /* a line of its own under the text and the example; on a phone right under the text,
-     before the example, so that the vision and the mission stay at the top */
+  @media (max-width: 520px) {
+    .point {
+      grid-template-columns: 84px 1fr;
+      column-gap: 14px;
+    }
+    .art {
+      width: 84px;
+    }
+  }
+  /* a line of its own under the text and the points, on a phone too: the points say at
+     once what Fistron solves, so they come first */
   .aaap {
     flex: 1 1 100%;
     order: 3;
@@ -270,25 +283,9 @@ const panel = (await getEntry("objective", "hero"))!.data;
     margin-top: 8px;
     font-size: 1rem;
   }
-  @media (max-width: 1000px) {
-    .aaap {
-      order: 2;
-    }
-    .example {
-      order: 3;
-    }
-  }
   .hero-note {
     margin-top: 40px;
     font-size: 0.875rem;
-    color: var(--color-muted);
-  }
-  figcaption {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 12px;
-    font-size: 0.8125rem;
     color: var(--color-muted);
   }
 </style>

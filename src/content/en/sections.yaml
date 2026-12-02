@@ -7,11 +7,11 @@ hero:
   note: "CI failure analysis, change assessment, test plans, coverage gaps and the checks for code written with AI work today. Compliance in the tool, Fištrónek with measurable outcomes, the risk of each change, the repair of tests that work badly, new tests, the Fast Feedback Loop and Distributed Continuous Verification are implemented and being validated. People and guarantees are set per contract."
   primaryCta: "Start your pilot, free for 30 days"
   secondaryCta: "Explore the solutions"
-  caption: "Target workflow with example data. In development."
 
 # Our purpose (the founder's handover of 2026-11-29): in the hero directly under the
-# headline, its three points in the band under the hero; the approved wording, not to
-# be rewritten.
+# headline, its three points beside it as pictures with their words (the founder's
+# request of 2026-12-02, in place of the example objective and of the band under the
+# hero); the approved wording, not to be rewritten.
 purpose:
   title: "Elevate engineering potential."
   intro: "Engineers did not choose this work to find out why a build failed. Fistron takes over the operational side of quality, so your people do what they enjoy and are strong in, deliver faster, and grow."
@@ -20,12 +20,16 @@ purpose:
       text: "The cause of a failure in minutes, flaky tests quarantined."
       capability: quality-improvement
       note: "Flaky quarantine runs in shadow mode."
+      pose: quarantine
+      picture: "Fištrónek keeps Flaky, the flaky-test gremlin, behind quarantine tape."
       links:
         - label: "Quality improvement"
           href: "/solutions/quality-improvement/"
     - title: "More building"
       text: "A fast feedback loop, less manual work."
       capability: fast-feedback-loop
+      pose: juggle
+      picture: "Fištrónek juggles three passed checks."
       links:
         - label: "Fast Feedback Loop"
           href: "/solutions/fast-feedback-loop/"
@@ -34,6 +38,8 @@ purpose:
     - title: "Growing people"
       text: "Become a developer, review by the team's rules."
       capability: become-a-developer
+      pose: grow
+      picture: "Fištrónek waters a seedling that grows a passed check."
       links:
         - label: "Become a developer"
           href: "/solutions/become-a-developer/"

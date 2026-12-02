@@ -7,7 +7,7 @@ export async function section(id: string) {
   return entry.data;
 }
 
-type ListKey = Exclude<CollectionKey, "sections" | "objective">;
+type ListKey = Exclude<CollectionKey, "sections">;
 
 /** All items of a list collection, in the order they appear in the YAML file. */
 export async function list<C extends ListKey>(name: C): Promise<CollectionEntry<C>["data"][]> {

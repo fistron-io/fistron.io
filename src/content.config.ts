@@ -4,6 +4,7 @@ import { z } from "astro/zod";
 import { parse } from "yaml";
 import { withStatus } from "./lib/capabilities.mjs";
 import { CAPABILITIES } from "./lib/status";
+import { POSES } from "./lib/poses.mjs";
 
 /**
  * Homepage copy lives in YAML under src/content/<locale>/ so it can be edited
@@ -54,7 +55,9 @@ const sections = defineCollection({
     lead: z.string().optional(),
     missionTitle: z.string().optional(),
     missionLead: z.string().optional(),
-    // a section's points, each with its state by the site's rule and the pages that do it today
+    // a section's points, each with its state by the site's rule and the pages that do it today;
+    // in the hero each with Fištrónek's pose and what the picture shows (the founder's request
+    // of 2026-12-02: pictures with the words that say them)
     points: z
       .array(
         z.object({
@@ -63,6 +66,8 @@ const sections = defineCollection({
           capability,
           status,
           note: z.string().optional(),
+          pose: z.enum(POSES).optional(),
+          picture: z.string().optional(),
           links: z.array(z.object({ label: z.string(), href: z.string() })).min(1),
         }),
       )
@@ -81,23 +86,6 @@ const sections = defineCollection({
   }),
 });
 
-const objective = defineCollection({
-  loader: file(`${dir}/objective.yaml`, { parser: read }),
-  schema: z.object({
-    context: z.string(),
-    objective: z.string(),
-    requirements: z.array(
-      z.object({
-        title: z.string(),
-        detail: z.string(),
-        tool: z.string(),
-        supported: z.boolean(),
-      }),
-    ),
-    summary: z.string(),
-    state: z.string(),
-  }),
-});
 
 /** Position in the YAML file, added by orderedList. */
 const order = z.number();
@@ -460,7 +448,6 @@ export const collections = {
   dogfood,
   dogfoodStats,
   sections,
-  objective,
   problems,
   steps,
   trust,
