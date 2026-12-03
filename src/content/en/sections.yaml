@@ -51,15 +51,16 @@ purpose:
   linkHref: "/solutions/expand-and-grow/"
 
 # Our vision and mission, in the framed band under the hero (the founder's choices of
-# 2026-11-29): a title and one line each, the whole approved texts folded under them.
+# 2026-11-29): a title and one line each, the whole approved texts folded under them. The
+# vision as revised 2026-12-03: tied to the purpose, the platform the means, people the aim.
 vision:
   eyebrow: "Our vision"
-  title: "Assurance as a Platform (AaaP)"
+  title: "Assurance as a Platform that elevates engineering potential"
   linkHref: "/aaap/" # the vision's title leads to the term's definition
-  lead: "Assurance is next: software that is assured, not assumed."
+  lead: "Assurance that elevates engineers' potential: software assured, not assumed, and people free to do the work they enjoy."
   missionTitle: "One autonomous assurance platform"
   missionLead: "From the tools you already run, with the operational work taken off your people."
-  intro: "Infrastructure became a platform, software became a service. Assurance is next: software that is assured, not assumed, where every change, release and service ships with proof anyone can check, and where engineers spend their time building instead of chasing failures."
+  intro: "Infrastructure became a platform, software became a service. Assurance is next. We see engineering where assurance runs as a platform (AaaP): every change, release and service ships with proof anyone can check, and engineers, no longer chasing failures, raise their potential and grow by focusing on the work they enjoy and do best."
   linkLabel: "Our mission"
   paragraphs:
     - "Fistron, the end-to-end autonomous AaaP, turns the tools teams already run into one autonomous assurance platform. It finds what is missing, proves quality and compliance with evidence, and takes over the operational work: why a build failed, flaky tests, manual checks. People get their time back to build, decide and grow in what they do best, under their own control."

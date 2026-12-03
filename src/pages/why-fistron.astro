@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Differentiators from "../sections/Differentiators.astro";
+import OurVision from "../sections/OurVision.astro";
 import WhyNow from "../sections/WhyNow.astro";
 import Dogfood from "../sections/Dogfood.astro";
 import OpenCore from "../sections/OpenCore.astro";
@@ -17,6 +18,7 @@ const page = await section("whyPage");
     intro={page.intro}
     art={{ pose: "lightbulb", label: "Fištrónek with an idea lighting up above his head" }}
   />
+  <OurVision />
   <Differentiators detailed />
   <WhyNow />
   <Dogfood />

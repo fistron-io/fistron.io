@@ -88,3 +88,22 @@ test("the vision's title and the footer lead to the term; the menu's AaaP stays 
   assert.match(read("../components/Footer.astro"), /\{ label: "AaaP – Assurance as a Platform", href: "\/aaap\/" \}/);
   assert.match(read("../config/site.ts"), /\{ label: "AaaP", href: "\/platform\/" \}/);
 });
+
+test("the vision of 2026-12-03, the same on the homepage and on Why Fistron, its title the term's link", () => {
+  assert.equal(sections.vision.title, "Assurance as a Platform that elevates engineering potential");
+  assert.equal(
+    sections.vision.lead,
+    "Assurance that elevates engineers' potential: software assured, not assumed, and people free to do the work they enjoy.",
+  );
+  assert.equal(
+    sections.vision.intro,
+    "Infrastructure became a platform, software became a service. Assurance is next. We see engineering where " +
+      "assurance runs as a platform (AaaP): every change, release and service ships with proof anyone can check, " +
+      "and engineers, no longer chasing failures, raise their potential and grow by focusing on the work they enjoy " +
+      "and do best.",
+  );
+  assert.match(read("../pages/why-fistron.astro"), /<OurVision \/>/);
+  assert.match(read("../sections/OurVision.astro"), /<a href=\{vision\.linkHref\}>\{vision\.title\}<\/a>/);
+  // the term's own name and its definition stay
+  assert.equal(sections.aaapDefinition.title, "Assurance as a Platform (AaaP)");
+});
