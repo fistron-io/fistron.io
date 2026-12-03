@@ -18,8 +18,8 @@ import { capabilities, STATUSES } from "../src/lib/capabilities.mjs";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const CONTENT = "src/content";
 const OWN = "src/content/en/capabilities.yaml";
-// machine data, no words for a reader: the core's plans, the currencies
-const DATA = new Set(["plans.json", "currencies.yaml"]);
+// machine data, no words for a reader: the core's plans
+const DATA = new Set(["plans.json"]);
 const STATUS_KEYS = new Set(["status", "state", "support"]);
 const STATUS_WORDS = new Set([...STATUSES, "implemented", "limited"]);
 const MARK = /\((in development|planned|available now|being validated|implemented)\)/i;

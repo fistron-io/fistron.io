@@ -71,7 +71,7 @@ What a model writes is a proposal. Fistron's verdicts come from rules and eviden
 
 Prices are shown on the pricing page and at checkout. They exclude VAT; Paddle adds the taxes that apply to you.
 
-You pay in Czech crowns (CZK) in Czechia, in US dollars (USD) in the United States and in euros (EUR) everywhere else, at the fixed prices on the pricing page. Paddle determines your country from your location, and you can change the country at checkout; you cannot choose another currency.
+Prices are in euros (EUR). Paddle determines your country from your location, and you can change the country at checkout. For your country, Paddle's checkout may show and charge the price in your local currency, converted from EUR at Paddle's rate; the amount shown at checkout is what you pay. A subscription renews in the currency of its first payment.
 
 Subscriptions renew automatically for the same period, monthly or yearly, until you cancel.
 

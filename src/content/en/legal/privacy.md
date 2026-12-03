@@ -46,7 +46,7 @@ We do not use your data for automated decisions that have legal or similarly sig
 
 Our websites set no cookies and load no analytics, advertising or tracking scripts, and they make no requests to third parties. Our forms set no cookies either: the check that a person sends them runs in your browser without one.
 
-We keep two values in your browser's local storage, only when you choose them: the colour theme and the currency shown in the price list. They stay in your browser and are not sent to us. You can delete them in your browser at any time.
+We keep one value in your browser's local storage, only when you choose it: the colour theme. It stays in your browser and is not sent to us. You can delete it in your browser at any time.
 
 The payment page loads the checkout of our payment partner, which may use its own cookies as described in its privacy notice.
 
