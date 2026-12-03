@@ -227,6 +227,7 @@ const contactPurposes = defineCollection({
     label: z.string(),
     note: z.string().optional(),
     committers: z.boolean().default(false), // asks how many active committers
+    message: z.boolean().default(false), // needs a message: a question, a problem, a feature
   }),
 });
 

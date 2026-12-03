@@ -3,12 +3,13 @@
 # contact form with a purpose). A button preselects one with
 # /contact/?purpose=<id>, and a link from Fistron's GUI also fills the message
 # (&message=..., the request Ask for it prepares on a control plane without an
-# operator). The ids and which ask for the active committers are the
-# Worker's (forms/validate.mjs); forms/forms.test.mjs compares them.
+# operator). The ids, which ask for the active committers and which need a
+# message are the Worker's (forms/validate.mjs); forms/forms.test.mjs compares them.
 - id: demo
   label: "A demo with us"
 - id: contact
   label: "A question"
+  message: true
 - id: startups
   label: "Fistron for Startups: apply for the Startup Pilot"
   note: "Tell us your company with its founding date and country, or \"not founded yet\" with your name and a few sentences about your product; your website, how many engineers, your GitHub or GitLab organisation, and who referred you."
@@ -23,3 +24,11 @@
 - id: licence
   label: "Our licence: a feature our plan does not include"
   note: "Ask for it on your control plane's Organisation page and it fills in the message: the feature, your licence, its plan and your installation's version. Add what you need it for."
+- id: problem
+  label: "Report a problem with Fistron"
+  note: "For a pilot before you sign in, or without Fistron installed; in Fistron, Report a problem beside Fištrónek takes what we need. Say what happened, what you expected, the steps, and the versions if you know them. Never a security issue here: write to security@fistron.io."
+  message: true
+- id: feature
+  label: "A feature I want"
+  note: "Say what Fistron should do, what it would let you do, what you do today instead, and how much you want it: nice to have, it would help a lot, or it keeps you from using Fistron as you need."
+  message: true

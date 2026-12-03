@@ -12,9 +12,11 @@
 - id: report
   part: channel
   title: "Report a problem in Fistron"
-  text: "Something in Fistron misbehaves, or a feature is missing: click Report a problem on any page of Fistron, or run fistron report-problem. It takes what we need to find the problem and nothing of your evidence unless you attach it. In a control plane it comes straight to us and our reply is under the report."
+  text: "Something in Fistron misbehaves, or a feature is missing: click Report a problem on any page of Fistron, or run fistron report-problem. It takes what we need to find the problem and nothing of your evidence unless you attach it. In a control plane it comes straight to us and our reply is under the report. A report Fistron keeps as a file (the local UI, the command line, an installation without the internet): e-mail it to the address under Write to us, with the subject Fistron shows. Without Fistron installed: the contact form."
   links:
     - { label: "How to report a problem", href: "docs:/report-a-problem/" }
+    - { label: "Report a problem with the contact form", href: "/contact/?purpose=problem" }
+    - { label: "Ask for a feature with the contact form", href: "/contact/?purpose=feature" }
 - id: write
   part: channel
   title: "Write to us"

@@ -41,6 +41,7 @@ const purposes = await listWithIds("contactPurposes");
           hidden
           data-path="/api/contact"
           data-counted={JSON.stringify(purposes.filter((p) => p.committers).map((p) => p.id))}
+          data-messaged={JSON.stringify(purposes.filter((p) => p.message).map((p) => p.id))}
           data-success="contact-success"
           data-messages={JSON.stringify(messages)}
         >
@@ -115,14 +116,15 @@ const purposes = await listWithIds("contactPurposes");
     const purpose = form.querySelector<HTMLSelectElement>("select[name=purpose]")!;
     const committers = form.querySelector<HTMLElement>("[data-committers]")!;
     const counted = new Set(JSON.parse(form.dataset.counted ?? "[]") as string[]);
+    const messaged = new Set(JSON.parse(form.dataset.messaged ?? "[]") as string[]);
     const message = form.querySelector<HTMLTextAreaElement>("textarea[name=message]")!;
     const optional = form.querySelector<HTMLElement>("[data-message-optional]")!;
     const show = () => {
       for (const note of form.querySelectorAll<HTMLElement>("[data-note-for]"))
         note.hidden = note.dataset.noteFor !== purpose.value;
       committers.hidden = !counted.has(purpose.value);
-      // a question needs its text; everything else may come without one
-      message.required = purpose.value === "contact";
+      // a question, a problem and a feature need their text; the others may come without one
+      message.required = messaged.has(purpose.value);
       optional.hidden = message.required;
     };
     // the button that led here chose the purpose (/contact/?purpose=team-invoice); a

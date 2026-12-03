@@ -7,7 +7,7 @@ import { DatabaseSync } from "node:sqlite";
 import { parse } from "yaml";
 import { solveChallenge } from "altcha-lib";
 import { deriveKey } from "altcha-lib/algorithms/web/pbkdf2";
-import { contactFields, COUNTED, pilotFields, PURPOSES } from "./validate.mjs";
+import { contactFields, COUNTED, MESSAGED, pilotFields, PURPOSES } from "./validate.mjs";
 import { body, headerText, rawMessage, subject } from "./mail.mjs";
 import { admit, FormGate, RULES, SqlStore } from "./gate.mjs";
 import { handle, MIN_SECONDS } from "./handler.mjs";
@@ -66,6 +66,11 @@ test("the contact form's purpose, committers and message", () => {
   assert.equal(contactFields({ ...sent, purpose: "demo" }).fields.committers, undefined);
   // a question needs its text; the company is optional
   assert.deepEqual(contactFields({ ...sent, purpose: "contact", message: " ", company: "" }).problems, ["message"]);
+  // a problem and a feature need their text, as a question does (Fistron ADR 0149, 2026-12-03)
+  for (const purpose of ["problem", "feature"]) {
+    assert.deepEqual(contactFields({ ...sent, purpose, message: "" }).problems, ["message"]);
+    assert.deepEqual(contactFields({ ...sent, purpose, message: "It stops" }).problems, []);
+  }
   assert.deepEqual(contactFields({ ...sent, message: "x".repeat(4001) }).problems, ["message"]);
   // the request Fistron's GUI prepares for a feature (Ask for it without an operator)
   const request = "Feature: Compliance (compliance)\nLicence: acme-2026\nPlan: Team (team)\nInstallation: Fistron 0.4.0";
@@ -79,6 +84,7 @@ test("the website's purposes are the Worker's", () => {
   const site = parse(readFileSync(new URL("../src/content/en/contact-purposes.yaml", import.meta.url), "utf8"));
   assert.deepEqual(site.map((p) => p.id).sort(), Object.keys(PURPOSES).sort());
   assert.deepEqual(site.filter((p) => p.committers).map((p) => p.id).sort(), [...COUNTED].sort());
+  assert.deepEqual(site.filter((p) => p.message).map((p) => p.id).sort(), [...MESSAGED].sort());
 });
 
 test("the e-mail: prefix, Reply-To, UTF-8, no header from the visitor's line breaks", () => {
