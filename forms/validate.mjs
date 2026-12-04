@@ -12,6 +12,7 @@ export const PURPOSES = {
   contact: "A question",
   startups: "Fistron for Startups",
   "team-invoice": "Team by invoice",
+  "expert-help": "Expert help",
   individual: "Individual",
   licence: "A feature for a licence",
   problem: "A problem with Fistron",
@@ -22,7 +23,7 @@ export const PURPOSES = {
 export const COUNTED = new Set(["team-invoice", "startups"]);
 
 /** The purposes that need a message: a question, a problem, a feature. */
-export const MESSAGED = new Set(["contact", "problem", "feature"]);
+export const MESSAGED = new Set(["contact", "problem", "feature", "expert-help"]);
 
 export const LIMITS = { name: 100, company: 120, email: 254, message: 4000, committers: 100000 };
 

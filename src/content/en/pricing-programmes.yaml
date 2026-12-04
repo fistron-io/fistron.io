@@ -15,7 +15,7 @@
     - "A starter model credit of EUR 100 for Fistron Managed models {status:managed-models}"
     - "For a company up to 5 years old, or a team of two or more building its product before it founds the company"
     - "20 places in the first year"
-  note: "Not included: Fistroneer days (at the standard price), on-premises, Business and Enterprise. Apply with the contact form until the application form is ready."
+  note: "Not included: on-premises, Business and Enterprise; expert help is by contract and invoice. Apply with the contact form until the application form is ready."
   cta: "Apply"
   href: "/contact/?purpose=startups"
   more: { label: "Fistron for Startups", href: "/startups/" }

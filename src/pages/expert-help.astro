@@ -1,0 +1,126 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import CallToAction from "../components/CallToAction.astro";
+import { section, list } from "../lib/content";
+
+// Expert help (the founder's brief of 2026-12-04, after Paddle's review of fistron.io):
+// Fistron is software, and a licence bought by card includes no person's work. What
+// the company's engineers, the Fistroneers, do is a service by a written contract and
+// invoice only, never sold online; the homepage has one line that leads here.
+const page = await section("expertHelp");
+const items = await list("fistroneer");
+const services = await section("pricingServices");
+const offered = await list("pricingServices");
+const days = await section("pricingDays");
+---
+
+<BaseLayout title={page.title} description={page.intro}>
+  <PageHeader title={page.title} intro={page.intro} art={{ pose: "desk", label: "Fištrónek at his desk" }} />
+
+  <Section labelledby="does-title">
+    <h2 id="does-title">What a Fistroneer does</h2>
+    <ul class="items">
+      {
+        items.map((item) => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="note">{page.note}</p>
+  </Section>
+
+  <Section tone="white" labelledby="services-title">
+    <h2 id="services-title">{services.title}</h2>
+    <p class="intro">{services.intro}</p>
+    <ul class="items">
+      {
+        offered.map((item) => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section labelledby="days-title">
+    <h2 id="days-title">{days.title}</h2>
+    {days.intro && <p class="intro">{days.intro}</p>}
+    <ul class="days">
+      {
+        days.paragraphs?.map((d) => {
+          const [what, much] = d.split(": ");
+          return (
+            <li>
+              <span>{what}</span>
+              <span class="much">{much}</span>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </Section>
+
+  <CallToAction title={page.title} primary={page.primaryCta} href="/contact/?purpose=expert-help" />
+</BaseLayout>
+
+<style>
+  .items {
+    list-style: none;
+    padding: 0;
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+  }
+  .items li {
+    background: var(--surface-card);
+    border: 1px solid var(--color-line);
+    border-top: 3px solid var(--color-leaf);
+    border-radius: var(--radius-card);
+    padding: 24px;
+  }
+  .items h3 {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-heading);
+  }
+  .items p {
+    margin-top: 8px;
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+  .intro,
+  .note {
+    margin-top: 16px;
+    max-width: 48rem;
+    color: var(--color-muted);
+  }
+  .note {
+    margin-top: 28px;
+    font-size: 0.9375rem;
+  }
+  .days {
+    list-style: none;
+    padding: 0;
+    margin-top: 24px;
+    max-width: 48rem;
+  }
+  .days li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .much {
+    color: var(--color-muted);
+    text-align: right;
+  }
+</style>

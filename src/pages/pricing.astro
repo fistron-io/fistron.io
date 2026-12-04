@@ -2,7 +2,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
-import Fistroneer from "../sections/Fistroneer.astro";
 import Sovereign from "../sections/Sovereign.astro";
 import CallToAction from "../components/CallToAction.astro";
 import Fistronek from "../components/Fistronek.astro";
@@ -33,6 +32,8 @@ type Card = {
   href: string; // the Pilot form, or the contact form with a purpose
   featured?: boolean;
   more?: { label: string; href: string };
+  bought?: boolean; // by card through Paddle: a software licence (2026-12-04)
+  services?: string[]; // the expert help a contract includes, apart from the software
 };
 const [pilot, ...paid] = tiers;
 const rows: { id: string; title: string; intro?: string; cards: Card[] }[] = [
@@ -40,11 +41,13 @@ const rows: { id: string; title: string; intro?: string; cards: Card[] }[] = [
   { id: "plans", title: ways.caption ?? "The plans", cards: paid },
 ];
 const extras = await list("pricingExtras");
+// the services: by contract and invoice only, never online (the founder's brief of 2026-12-04)
+const servicesCopy = await section("pricingServices");
+const services = await list("pricingServices");
 const how = await section("pricingHow");
 const examples = await list("pricingExamples");
 // a price in money, said + VAT; "Free" and the like are not
 const priced = (price: string) => /\d/.test(price);
-const days = await section("pricingDays");
 const modelsCopy = await section("pricingModels");
 const models = await list("models");
 const stateLabel = LABELS;
@@ -108,12 +111,23 @@ const teamPeriods = [
                     </li>
                   ))}
                 </ul>
+                {t.services && (
+                  <div class="services">
+                    <p class="services-title">{servicesCopy.caption}</p>
+                    <ul class="features">
+                      {t.services.map((s) => (
+                        <li>{s}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 {t.note && <p class="tier-note">{t.note}</p>}
                 {t.more && (
                   <p class="tier-more">
                     <a href={t.more.href}>{t.more.label} →</a>
                   </p>
                 )}
+                {t.bought && <p class="bought">{page.bought}</p>}
                 <a href={t.href} class:list={["btn", t.featured ? "btn-primary" : "btn-secondary"]}>
                   {t.cta}
                 </a>
@@ -128,6 +142,20 @@ const teamPeriods = [
     <ul class="extras">
       {
         extras.map((e) => (
+          <li>
+            <h3>{e.title}</h3>
+            <p>{e.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <h2 class="extras-title">{servicesCopy.title}</h2>
+    <p class="services-note">
+      {servicesCopy.intro} <a href="/expert-help/">{servicesCopy.linkLabel} →</a>
+    </p>
+    <ul class="extras">
+      {
+        services.map((e) => (
           <li>
             <h3>{e.title}</h3>
             <p>{e.text}</p>
@@ -270,7 +298,7 @@ const teamPeriods = [
         ))
       }
     </ul>
-    <p class="note">{how.note}</p>
+    {how.note && <p class="note">{how.note}</p>}
   </Section>
 
   <Section labelledby="team-title">
@@ -302,25 +330,6 @@ const teamPeriods = [
     {teamCopy.note && <p class="note">{teamCopy.note}</p>}
   </Section>
 
-  <Section labelledby="days-title">
-    <h2 id="days-title" class="block-title">{days.title}</h2>
-    {days.intro && <p class="how-intro">{days.intro}</p>}
-    <ul class="days">
-      {
-        days.paragraphs?.map((d) => {
-          const [what, much] = d.split(": ");
-          return (
-            <li>
-              <span>{what}</span>
-              <span class="much">{much}</span>
-            </li>
-          );
-        })
-      }
-    </ul>
-  </Section>
-
-  <Fistroneer link={false} />
   <Sovereign />
   <CallToAction title="Try it on your own project" primary="Start your pilot, free for 30 days" />
 </BaseLayout>
@@ -518,6 +527,34 @@ const teamPeriods = [
     font-size: 0.875rem;
     color: var(--color-muted);
   }
+  /* the expert help a contract includes, apart from the software (2026-12-04) */
+  .services {
+    margin: -12px 0 24px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--color-line);
+  }
+  .services-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+  .services .features {
+    margin-top: 8px;
+  }
+  /* what a card bought by card is: a software licence, through Paddle (2026-12-04) */
+  .bought {
+    margin: -8px 0 16px;
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+  .services-note {
+    margin-top: 12px;
+    color: var(--color-muted);
+  }
+  .services-note a {
+    margin-left: 6px;
+    font-weight: 500;
+  }
   .tier-more {
     margin: -8px 0 20px;
     font-size: 0.9375rem;
@@ -591,25 +628,6 @@ const teamPeriods = [
     margin-top: 4px;
     font-size: 0.9375rem;
     color: var(--color-muted);
-  }
-  .days {
-    list-style: none;
-    padding: 0;
-    margin-top: 20px;
-    max-width: 560px;
-  }
-  .days li {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--color-line);
-    color: var(--color-ink-2);
-  }
-  .days .much {
-    color: var(--color-heading);
-    font-weight: 500;
-    white-space: nowrap;
   }
   .extras-title {
     margin-top: 72px;

@@ -50,6 +50,10 @@ const sections = defineCollection({
     demoCta: z.string().optional(),
     linkLabel: z.string().optional(),
     linkHref: z.string().optional(),
+    // a line that stands for a page elsewhere (the homepage's of expert help), and what a
+    // card bought by card says it is (the founder's brief of 2026-12-04)
+    line: z.string().optional(),
+    bought: z.string().optional(),
     // the vision and mission's short lines on the homepage, their whole texts folded under
     // them (the founder's choice of 2026-11-29)
     lead: z.string().optional(),
@@ -99,6 +103,8 @@ const simpleItem = z.object({
 const problems = defineCollection({ loader: orderedList("problems"), schema: simpleItem });
 const fistroneer = defineCollection({ loader: orderedList("fistroneer"), schema: simpleItem });
 const pricingExtras = defineCollection({ loader: orderedList("pricing-extras"), schema: simpleItem });
+/** The services on /pricing/: by contract and invoice only, never online (2026-12-04). */
+const pricingServices = defineCollection({ loader: orderedList("pricing-services"), schema: simpleItem });
 /** Worked examples of the yearly price (Fistron ADR 0118 point 7). */
 const pricingExamples = defineCollection({
   loader: orderedList("pricing-examples"),
@@ -187,6 +193,10 @@ const pricing = defineCollection({
     for: z.string(),
     features: z.array(z.string()).min(1),
     note: z.string().optional(), // what it does not include or what is coming
+    // bought by card through Paddle: the card says it is a software licence (2026-12-04)
+    bought: z.boolean().default(false),
+    // the expert help a contract includes, apart from the software (2026-12-04)
+    services: z.array(z.string()).optional(),
     cta: z.string(),
     // where the button leads: the Pilot form, /contact/, or the purchase by card on
     // account.fistron.io (Paddle's go-live, fistron-ops docs/account.md step 11)
@@ -438,6 +448,7 @@ export const collections = {
   startups,
   support,
   pricingExtras,
+  pricingServices,
   pricingExamples,
   planFeatures,
   planInterfaces,

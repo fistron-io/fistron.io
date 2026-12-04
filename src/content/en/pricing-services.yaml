@@ -1,0 +1,19 @@
+# The services on /pricing/, shown in file order: by a written contract and invoice
+# from the company only, never sold online and never through Paddle (the founder's brief
+# of 2026-12-04, after Paddle's review). Source: Fistron ADR 0118 point 5 and
+# business-model.md. Prices exclude VAT.
+- id: days
+  title: "Fistroneer days"
+  text: "EUR 1,300 a person-day: a setup with an engineer, quality engineering, training, audit preparation, beyond the days your contract includes; remote or on site, on site in Central Europe (Czechia) and Italy at the day rate, elsewhere with travel and accommodation at cost, agreed beforehand; fixed-scope packages (assess, design, deliver) on request."
+- id: migration
+  title: "Rehearsal and cutover"
+  text: "The rehearsal and the cutover of a migration project, as Fistroneer days."
+- id: dcc
+  title: "Joining an environment"
+  text: "Joining a customer environment to Distributed Continuous Verification takes 4 Fistroneer days once."
+- id: models
+  title: "Model benchmark and adaptation"
+  text: "A benchmark of models on your own data, and the adaptation of Fistron Sovereign LLM to your data, as Fistroneer packages."
+- id: certification
+  title: "Certification coordination"
+  text: "Keystar's preparation and coordination with an accredited partner; the certification body's fee passed through at cost where the body accepts it."

@@ -10,8 +10,8 @@
     },
     {
       "id": "end-to-end",
-      "you_do": "Tell Fistron's people the quality problem to solve and connect your CI, repositories and tests.",
-      "fistron_does": "Fistron's people design and run the solution with the platform: a test plan per change, analyses of each failure, the gaps closed through requests you approve.",
+      "you_do": "Tell Fistron the quality problem to solve and connect your CI, repositories and tests.",
+      "fistron_does": "The Fistron platform runs the solution: a test plan per change, analyses of each failure, the gaps closed through requests you approve.",
       "you_get": "A solved problem with its evidence: the plan of what each change needs, and reports you can show management, customers and auditors.",
       "guide": "solution-end-to-end",
       "pictures": [
@@ -59,7 +59,7 @@
       "pictures": [
         {
           "name": "review",
-          "alt": "Fistron's review of a pull request: the findings by level and by rule, each with its evidence.",
+          "alt": "Fistron's review of a pull request as the chat answers it: the verdict, what it verified, what it assumes and what to do, each with its source.",
           "caption": "The review of a synthetic pull request (the demo's document)."
         }
       ]

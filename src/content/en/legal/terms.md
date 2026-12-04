@@ -28,6 +28,8 @@ You accept these terms when you start a pilot, complete a purchase, or install o
 
 The features of each plan are those described on our pricing page at the time of your purchase or renewal.
 
+Plans bought by card are software licences. Expert services (Fistroneer days, set-up with an engineer, training, audit preparation, on-site work) are not sold through Paddle; Keystar provides them only under a separate written contract and invoice.
+
 An **active committer** is a person who authored at least one commit, other than a merge, in the last 90 days in the repositories in scope. Automated accounts are not counted.
 
 ## 3. Licence
@@ -141,3 +143,8 @@ These terms are written in English; we also publish them in Czech and Italian. T
 ## 14. Contact
 
 KEYSTAR TECHNOLOGY, spol. s r.o., Chrlické náměstí 65/1, 643 00 Brno-Chrlice, Czech Republic. E-mail: fistron-support@keystartechnology.cz.
+
+## 15. Versions of these terms
+
+- **4 December 2026:** section 2 says plainly that plans bought by card are software licences and that expert services are not sold through Paddle. A clarification: nothing in your plan changes.
+- **1 December 2026:** the first version.

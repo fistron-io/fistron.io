@@ -41,7 +41,7 @@
   capability: test-repair
 - id: headcount
   question: "Quality work grows faster than our team. How do we keep up and still grow?"
-  answer: "A Fistroneer, a named quality engineer from Fistron, adds QE capacity now, with the platform: Fistron set up in your toolchain and, from Business, 10 or 40 person-days a year of quality engineering and one hour every week, while the platform does the repetitive work. Your engineers spend their time on growing the business; hire to deliver more and expand, not to catch up."
+  answer: "The platform takes the repetitive quality work off your team: the Daily CI review, failure analysis, flaky quarantine, test selection, coverage gaps and reviews, set up in your toolchain in one pull or merge request. Your engineers spend their time on growing the business; hire to deliver more and expand, not to catch up. An engineer beside your team is expert help, by contract."
   capability: headcount
 - id: pr-installation
   question: "Our CI never installs the product. Can each pull request be installed before the merge?"
@@ -129,5 +129,5 @@
   capability: sovereignty
 - id: agile-transformation
   question: "We want to become more agile. Where do we start?"
-  answer: "With where you are and how agile you really need to be. Today Fistron assesses the current state per area from its checklist, your leadership chooses and approves the target, and you get what lies between as Markdown and CSV for your project manager or a Fistroneer. Your issue tracker and CI add the measured signals beside the answers, for a team of five or more and never per person. Fistron's core then plans the way there, per statement the action and its success criterion with a metric, a baseline and a target, and every quarter shows how far the team got."
+  answer: "With where you are and how agile you really need to be. Today Fistron assesses the current state per area from its checklist, your leadership chooses and approves the target, and you get what lies between as Markdown and CSV for your project manager. Your issue tracker and CI add the measured signals beside the answers, for a team of five or more and never per person. Fistron's core then plans the way there, per statement the action and its success criterion with a metric, a baseline and a target, and every quarter shows how far the team got."
   capability: agile-transformation

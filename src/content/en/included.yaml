@@ -1,24 +1,13 @@
-# What Business and Enterprise include besides the software (offer
-# section), shown in file order (Fistron ADR 0068, the tiers of ADR 0118).
+# What Business and Enterprise include (offer section), shown in file order (Fistron
+# ADR 0068, the tiers of ADR 0118): what the platform measures and proves; a person's
+# work is expert help by contract, on /expert-help/ (the founder's brief of 2026-12-04).
 # Terms are set per contract; the prices are on /pricing/ only.
-- id: architect
-  title: "A Fistroneer on your team"
-  text: "A named quality engineer from Fistron who installs and sets Fistron up with you and works on your quality: 10 person-days a year in Business, 40 in Enterprise with the ongoing work, and one hour every week. On-site work as your contract says."
 - id: outcomes
   title: "Results you can measure"
   text: "Goals, signals and metrics agreed at the start, as the KPIs you report or key results under your OKRs, with a baseline and targets, measured from evidence."
 - id: review
-  title: "A quarterly quality review"
-  text: "With your leadership: the agreed KPIs against the baseline, delivery speed, open gaps and the next steps."
+  title: "A quarterly quality report"
+  text: "For your leadership: the agreed KPIs against the baseline, delivery speed, open gaps and the next steps."
 - id: regulation
-  title: "Regulation followed for you"
-  text: "Changes in NIS2, EU DORA, the Cyber Resilience Act and the EU AI Act, turned into updated controls and rules, with what changes for you."
-- id: audit-day
-  title: "Someone with you at the audit"
-  text: "A Fistron person at your external audit or supplier assessment, in the scope we delivered."
-- id: rca
-  title: "An engineer when it breaks"
-  text: "A Fistron engineer joins the analysis of a production or pipeline failure in the delivered scope, within the SLA."
-- id: training
-  title: "Training for your team"
-  text: "Your people learn the method and the tool, so the knowledge stays with you."
+  title: "Regulation followed"
+  text: "Changes in NIS2, EU DORA, the Cyber Resilience Act and the EU AI Act, turned into updated controls and rules in Fistron, with what changes for you."

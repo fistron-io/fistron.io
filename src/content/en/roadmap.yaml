@@ -119,7 +119,7 @@
 - id: v4-5
   capability: compliance
   note: "Being validated"
-  title: "Compliance, done for you"
+  title: "Compliance, proven continuously"
   detail: "Readiness: framework profiles, first ISO 27001 mapped to NIS2, each control's state with its evidence or the reason, monitored continuously; recorded on Fistron's own repositories. The audit: remediation through your tools, management approvals, findings, the signed audit package, auditor access and Fistron's attestation. The certificate comes from an accredited partner."
   parts:
     - text: "Readiness: framework profiles and each control's state with its evidence"
@@ -218,7 +218,7 @@
   capability: agile-transformation
   note: "Being validated"
   title: "Agile Transformation"
-  detail: "Where your engineering organisation is and how agile it needs to be: the current state per area from Fistron's checklist and your own delivery data (teams of five or more, never people), the target your leadership approves, and the plan in stages with actions and measurable success criteria for your project manager or a Fistroneer, as Markdown and CSV; progress measured again every quarter. Next: its exit on a synthetic organisation."
+  detail: "Where your engineering organisation is and how agile it needs to be: the current state per area from Fistron's checklist and your own delivery data (teams of five or more, never people), the target your leadership approves, and the plan in stages with actions and measurable success criteria for your project manager, as Markdown and CSV; progress measured again every quarter. Next: its exit on a synthetic organisation."
 - id: ga
   capability: general-availability
   note: "After the closed loop on your tests, new tests, Migration Assurance and Agile Transformation"

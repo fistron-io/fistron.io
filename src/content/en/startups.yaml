@@ -20,8 +20,8 @@
   text: "EUR 100 once for Fistron Managed models {status:managed-models}, so you see Fistron's analyses with a model from the first day. After it, your own model, Fistron Sovereign Rules, or Team's model pool."
 - id: fistroneer
   part: excluded
-  title: "Fistroneer days"
-  text: "A Fistroneer sets Fistron up with you by the day, at the standard price. The guide, Fištrónek and Report a problem are there for everyone."
+  title: "Expert help"
+  text: "An engineer who sets Fistron up with you is a service by contract and invoice, never part of the programme. The guide, Fištrónek and Report a problem are there for everyone."
 - id: on-premises
   part: excluded
   title: "On-premises, Business and Enterprise"

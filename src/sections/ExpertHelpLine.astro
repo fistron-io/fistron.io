@@ -1,0 +1,26 @@
+---
+import { section } from "../lib/content";
+import Section from "../components/Section.astro";
+
+/** One line on the homepage for expert help (the founder's brief of 2026-12-04):
+ * Fistron is software; the company's engineers are optional, by contract, on their own page. */
+const copy = await section("expertHelp");
+---
+
+<Section labelledby="expert-help-line">
+  <p class="line" id="expert-help-line">
+    {copy.line}
+    <a href="/expert-help/">{copy.linkLabel} →</a>
+  </p>
+</Section>
+
+<style>
+  .line {
+    max-width: 48rem;
+    color: var(--color-muted);
+  }
+  .line a {
+    margin-left: 8px;
+    font-weight: 500;
+  }
+</style>

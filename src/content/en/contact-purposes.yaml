@@ -18,6 +18,10 @@
   label: "Team, paid by invoice"
   note: "By card, your pilot's administrator buys Team in Fistron's GUI. To pay by invoice, leave your details and we set your team up."
   committers: true
+- id: expert-help
+  label: "Expert help, by contract"
+  note: "Say what you need: a setup with an engineer, training, audit preparation, quality engineering days or on-site work, and your plan. We answer with an offer; it is a written contract and an invoice from Keystar, never a purchase online."
+  message: true
 - id: individual
   label: "Individual"
   note: "By card, buy it at account.fistron.io/buy. To pay by invoice, leave your details and we set you up."

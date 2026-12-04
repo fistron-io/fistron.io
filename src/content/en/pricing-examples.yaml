@@ -9,7 +9,7 @@
   committers: 10
   yearly: 3000
   title: "10 active committers, Team"
-  text: "10 × EUR 25 × 12 = EUR 3,000 a year paid monthly, or 10 × EUR 240 = EUR 2,400 paid yearly; no minimum. A Fistroneer installs and sets Fistron up with you."
+  text: "10 × EUR 25 × 12 = EUR 3,000 a year paid monthly, or 10 × EUR 240 = EUR 2,400 paid yearly; no minimum."
 - id: business-30
   plan: business
   committers: 30
@@ -21,7 +21,7 @@
   committers: 60
   yearly: 32400
   title: "60 active committers, Business"
-  text: "60 × EUR 45 × 12 = EUR 32,400 a year; with one more compliance framework EUR 42,400. Fistroneer days beyond the 10 included at EUR 1,300."
+  text: "60 × EUR 45 × 12 = EUR 32,400 a year; with one more compliance framework EUR 42,400."
 - id: business-lines
   plan: business
   committers: 5
