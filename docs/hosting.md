@@ -158,6 +158,10 @@ runs their tests (`node --test get/*.test.mjs registry/*.test.mjs`).
   Content-Security-Policy that allows only the site's own origin, HSTS,
   no framing, no sniffing) and a year's cache for the hashed `/_astro/`
   files. The forms' Worker sets its own (`no-store`).
+- Each page's styles are in the page itself (`build.inlineStylesheets` in
+  `astro.config.mjs`), never a stylesheet file of its own: a page from an
+  earlier deployment, cached somewhere, never names a stylesheet the new
+  deployment no longer has, and a page never shows without its styles.
 - `public/og.png` (1200×630): the preview image of shared links, from the
   site's own origin; the wordmark, the category, the motto and Fištrónek.
 
