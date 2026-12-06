@@ -1,0 +1,24 @@
+# The ad (the brand repository's ads/): one story, drawn frame by frame, in a
+# variant for each solution it shows. Each plays from public/films/<id>.mp4
+# with its still public/films/<id>.jpg: beside the Pilot form one of them at
+# random on each visit, and on its solution's page its own. A film is an
+# illustration, never Fistron's GUI, and shows only a solution this site lists
+# as available (the brand's ads/README.md, What the ad may say). `solution` is
+# an id of solutions.yaml, checked when the pages are built; `shows` is what
+# the film shows, for those who do not watch it.
+- id: flaky
+  solution: quality-improvement
+  label: "A flaky test, found and quarantined"
+  shows: "At 03:07 a build fails, and fails again on each retry; at 05:40 the tired engineer reads: \"You didn't become an engineer for this, did you?\" Fištrónek flies in through the window and finds the root cause: test_checkout is flaky, it failed 3 of its last 5 runs and no code changed. He takes it to quarantine, and the next build passes. At 10:30 the engineer works with headphones on, happy. The end card: Elevate your potential. Start your pilot, fistron.io."
+- id: cause
+  solution: failed-build
+  label: "The cause of a failed build, found"
+  shows: "At 03:07 a build fails with the same error as the two before it; at 05:40 the tired engineer reads: \"You didn't become an engineer for this, did you?\" Fištrónek flies in through the window and finds the root cause, and why: commit 3f9c2a1 changed the login redirect, at tests/test_login.py line 42. At 10:30 the engineer works with headphones on, happy. The end card: Elevate your potential. Start your pilot, fistron.io."
+- id: aicode
+  solution: ai-written-code
+  label: "Code written by AI, its broken rule caught before the merge"
+  shows: "At 03:07 a huge pull request written by AI is approved unread, with TLS verification turned off; at 05:40 the tired engineer reads: \"You didn't become an engineer for this, did you?\" Fištrónek flies in through the window and reviews it by the team's rule 7, never turn off TLS verification: verify=False in client/http.py, line 211, written by AI. The line is fixed and the pull request is ready for review, before the merge. At 10:30 the engineer works with headphones on, happy. The end card: Elevate your potential. Start your pilot, fistron.io."
+- id: slowci
+  solution: fast-feedback-loop
+  label: "A slow pipeline, its fast tests first"
+  shows: "At 03:07 a pipeline runs 47 minutes and fails at its very last test; at 05:40 the tired engineer reads: \"You didn't become an engineer for this, did you?\" Fištrónek flies in through the window and finds why the feedback is slow: the slow tests run first. He proposes, as a pull request, the fast tests first and the full suite later. At 10:30 the engineer works with headphones on, happy. The end card: Elevate your potential. Start your pilot, fistron.io."

@@ -23,10 +23,15 @@ configuration without deploying.
 
 ## The forms' Worker
 
-The same Worker runs code on `/api/*` only (`main: forms/worker.mjs`,
-`assets.run_worker_first: ["/api/*"]`): every page and asset is served as a
-static asset without running it, so a flood of page requests costs no
-invocation. The founder's handover of 2026-11-28 and decisions:
+The same Worker runs code on `/api/*` and `/films/*` only (`main:
+forms/worker.mjs`, `assets.run_worker_first: ["/api/*", "/films/*"]`): every
+other page and asset is served as a static asset without running it, so a
+flood of page requests costs no invocation. The films (the ad, beside the
+Pilot form and on solutions' pages) run it because static assets answer a
+request for a range of bytes with the whole file, and Safari plays no video
+it cannot ask for in ranges: `forms/films.mjs` takes the file from the
+assets (`assets.binding: "ASSETS"`) and answers one range with its bytes in a
+206, a range past the end with 416. The founder's handover of 2026-11-28 and decisions:
 
 | Path | What it does |
 |---|---|

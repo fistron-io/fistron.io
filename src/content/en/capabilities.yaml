@@ -13,7 +13,7 @@
 end-to-end: available
 pipeline: available
 quality-improvement: available
-failed-build: in-development
+failed-build: available
 pr-installation: in-development
 platform-partners: planned
 manual-verification: available

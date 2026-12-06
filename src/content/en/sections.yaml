@@ -202,6 +202,13 @@ demo:
   successText: "Check your e-mail: verify your address and choose your password. Fištrónek sets up your organisation as soon as you have, and you sign in."
   errorText: "That didn't go through. Please try again in a moment."
 
+# The ad's films (films.yaml): beside the Pilot form one at random, on a
+# solution's page its own; the words every film has under it
+film:
+  title: "What the film shows"
+  caption: "Drawn as an illustration, 22 seconds without sound."
+  linkLabel: "The solution it shows"
+
 contactPage:
   title: "Contact"
   intro: "A demo with us, a question, Fistron for Startups, Team paid by invoice or Individual: choose what you need and we answer by e-mail."

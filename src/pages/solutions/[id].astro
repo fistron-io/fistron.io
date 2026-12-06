@@ -13,6 +13,7 @@ import Outcomes from "../../sections/Outcomes.astro";
 import Trust from "../../sections/Trust.astro";
 import Governance from "../../sections/Governance.astro";
 import SeeIt from "../../sections/SeeIt.astro";
+import Film from "../../components/Film.astro";
 import { section, listWithIds } from "../../lib/content";
 import showcase from "../../content/en/showcase.json";
 import { site } from "../../config/site";
@@ -42,6 +43,8 @@ const guide = showcase.solutions.find((s) => s.id === solution.id)?.guide;
 const guideUrl = guide ? `${site.services.docs.url}/${guide}/` : undefined;
 // it runs in the team's own CI (Fistron ADR 0170): the step Add it to your CI
 const ciStep = solution.ci ? await section("pipelineStep") : undefined;
+// the ad's film of this solution, when it has one (films.yaml)
+const films = (await listWithIds("films")).filter((film) => film.solution === solution.id);
 const related = { offer: Offer, "open-core": OpenCore, ci: CiFailure, outcomes: Outcomes, trust: Trust, governance: Governance };
 ---
 
@@ -75,6 +78,13 @@ const related = { offer: Offer, "open-core": OpenCore, ci: CiFailure, outcomes: 
           )
         }
         {solution.note && <p class="note">{solution.note}</p>}
+        {
+          films.length > 0 && (
+            <div class="ad-film">
+              <Film films={films} />
+            </div>
+          )
+        }
       </div>
       <div class="gets">
         <h2>{page.intro}</h2>
@@ -260,6 +270,9 @@ const related = { offer: Offer, "open-core": OpenCore, ci: CiFailure, outcomes: 
     margin-top: 8px;
     font-size: 0.9375rem;
     color: var(--color-muted);
+  }
+  .ad-film {
+    margin-top: 32px;
   }
   .problem .note {
     margin-top: 16px;

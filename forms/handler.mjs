@@ -1,7 +1,7 @@
 // The website's forms (the founder's handover of 2026-11-28): what the forms'
-// Worker (worker.mjs) does on /api/*, the only code of fistron.io that runs per
-// request (wrangler.jsonc's run_worker_first); every page and asset is served as
-// a static asset.
+// Worker (worker.mjs) does on /api/*, with the films' ranges (films.mjs) the
+// only code of fistron.io that runs per request (wrangler.jsonc's
+// run_worker_first); every other page and asset is served as a static asset.
 //
 //   GET  /api/challenge   a proof-of-work challenge (ALTCHA, signed, 10 minutes)
 //   POST /api/contact     the contact form: an e-mail to the forms' mailbox

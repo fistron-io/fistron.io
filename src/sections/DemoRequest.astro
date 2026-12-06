@@ -1,13 +1,16 @@
 ---
 import "../styles/forms.css";
-import { section } from "../lib/content";
+import { listWithIds, section } from "../lib/content";
 import { site } from "../config/site";
 import Section from "../components/Section.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import Fistronek from "../components/Fistronek.astro";
 import StatusIcon from "../components/StatusIcon.astro";
+import Film from "../components/Film.astro";
 
 const copy = await section("demo");
+// the ad beside the form: one of its films, at random on each visit
+const films = await listWithIds("films");
 const { messages = {} } = await section("formMessages");
 const action = site.trialFormAction;
 const demo = site.services.demo;
@@ -26,6 +29,9 @@ const demo = site.services.demo;
           </p>
         )
       }
+    </div>
+    <div class="ad-film">
+      <Film films={films} linked tone="dark" />
     </div>
     <div class="panel">
       <noscript><p class="form-noscript">{messages.noscript}</p></noscript>
@@ -128,22 +134,43 @@ const demo = site.services.demo;
 </script>
 
 <style>
+  /* the film under the words beside the form; on a narrow screen after the form */
   .layout {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 56px;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "text panel"
+      "film panel";
+    column-gap: 56px;
+    align-items: start;
   }
   .text {
-    flex: 1 1 400px;
-    min-width: 0;
+    grid-area: text;
   }
   .panel {
-    flex: 1 1 420px;
-    min-width: 0;
+    grid-area: panel;
+  }
+  .ad-film {
+    grid-area: film;
+    margin-top: 32px;
   }
   .try {
     margin-top: 24px;
+  }
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      grid-template-areas:
+        "text"
+        "panel"
+        "film";
+      row-gap: 56px;
+    }
+    .ad-film {
+      margin-top: 0;
+    }
   }
   .fax-field:disabled {
     background: var(--color-paper);

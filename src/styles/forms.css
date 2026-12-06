@@ -19,6 +19,11 @@
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 18px;
 }
+/* a field of a pair as wide as its column, never wider: two side by side in a
+ * narrow panel stay inside it */
+.site-form .pair input {
+  width: 100%;
+}
 .site-form label {
   display: grid;
   gap: 6px;

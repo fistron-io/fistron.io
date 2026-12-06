@@ -1,0 +1,160 @@
+---
+/**
+ * The ad's film (films.yaml, public/films/): its player, its name and what it
+ * shows under it. Of several films one plays, chosen at random on each visit
+ * (without JavaScript the first). A film plays by itself, muted, while at
+ * least half of it is in view, waits while it is not, plays once and rests on
+ * its end card; never for a visitor who asks for less motion, and not again
+ * after they paused it: its controls are theirs.
+ */
+import { listWithIds, section } from "../lib/content";
+
+interface Film {
+  id: string;
+  solution: string;
+  label: string;
+  shows: string;
+}
+interface Props {
+  films: Film[];
+  // a link to the solution each shows (beside the Pilot form)
+  linked?: boolean;
+  tone?: "light" | "dark";
+}
+
+const { films, linked = false, tone = "light" } = Astro.props;
+const copy = await section("film");
+const solutions = await listWithIds("solutions");
+const shown = films.map((film) => {
+  const solution = solutions.find((s) => s.id === film.solution);
+  if (!solution) throw new Error(`films.yaml ${film.id}: no solution "${film.solution}" in solutions.yaml`);
+  if (solution.status !== "available")
+    throw new Error(`films.yaml ${film.id}: "${film.solution}" is not available, and a film shows only what is`);
+  return { ...film, solution };
+});
+---
+
+<div class:list={["films", tone]} data-films>
+  {
+    shown.map((film, index) => (
+      <figure class="film" data-film hidden={index > 0}>
+        <video
+          src={`/films/${film.id}.mp4`}
+          poster={`/films/${film.id}.jpg`}
+          width="1280"
+          height="720"
+          muted
+          playsinline
+          controls
+          preload="none"
+          aria-label={film.label}
+        >
+          <a href={`/films/${film.id}.mp4`}>{film.label} (MP4)</a>
+        </video>
+        <figcaption>
+          <strong>{film.label}.</strong> {copy.caption}
+          {linked && (
+            <>
+              {" "}
+              <a href={`/solutions/${film.solution.id}/`}>
+                {copy.linkLabel}: {film.solution.title}
+              </a>
+            </>
+          )}
+        </figcaption>
+        <details>
+          <summary>{copy.title}</summary>
+          <p>{film.shows}</p>
+        </details>
+      </figure>
+    ))
+  }
+</div>
+
+<script>
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // of several films one, at random on each visit
+  for (const group of document.querySelectorAll<HTMLElement>("[data-films]")) {
+    const figures = [...group.querySelectorAll<HTMLElement>("[data-film]")];
+    const chosen = Math.floor(Math.random() * figures.length);
+    figures.forEach((figure, index) => {
+      figure.hidden = index !== chosen;
+    });
+  }
+  // paused by the visitor: it waits for them; a pause of ours under way
+  const held = new WeakSet<HTMLVideoElement>();
+  const ours = new WeakSet<HTMLVideoElement>();
+  const watcher = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+          if (!still.matches && !held.has(video) && !video.ended) video.play().catch(() => undefined);
+        } else if (!video.paused) {
+          ours.add(video);
+          video.pause();
+        }
+      }
+    },
+    { threshold: [0, 0.5] },
+  );
+  for (const video of document.querySelectorAll<HTMLVideoElement>("[data-film]:not([hidden]) video")) {
+    video.muted = true;
+    video.addEventListener("pause", () => {
+      if (ours.has(video)) ours.delete(video);
+      else if (!video.ended) held.add(video);
+    });
+    video.addEventListener("play", () => held.delete(video));
+    watcher.observe(video);
+  }
+</script>
+
+<style>
+  .film {
+    margin: 0;
+  }
+  .film[hidden] {
+    display: none;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-card);
+    background: var(--color-night-deep);
+  }
+  figcaption {
+    margin-top: 12px;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  figcaption strong {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  details {
+    margin-top: 8px;
+    font-size: 0.875rem;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--color-indigo);
+  }
+  details p {
+    margin-top: 8px;
+    color: var(--color-muted);
+  }
+  .dark figcaption,
+  .dark details p {
+    color: var(--color-on-dark-muted);
+  }
+  .dark figcaption strong,
+  .dark summary {
+    color: var(--color-on-dark);
+  }
+  .dark a {
+    color: var(--color-leaf-light);
+  }
+</style>

@@ -403,6 +403,24 @@ const solutions = defineCollection({
   }),
 });
 
+/**
+ * The ad's films (films.yaml): one story drawn in a variant for each solution it
+ * shows, public/films/<id>.mp4 with its still <id>.jpg. An illustration, never
+ * Fistron's GUI, of a solution the site lists as available.
+ */
+const films = defineCollection({
+  loader: orderedList("films"),
+  schema: z.object({
+    order,
+    // an id of solutions.yaml, checked when the pages are built
+    solution: z.string(),
+    // the film's name, for its player and under it
+    label: z.string(),
+    // what it shows, for those who do not watch it
+    shows: z.string(),
+  }),
+});
+
 /** How Fistron differs from a category of alternatives (never a named product). */
 const differentiators = defineCollection({
   loader: orderedList("differentiators"),
@@ -479,4 +497,5 @@ export const collections = {
   roadmap,
   legal,
   contactPurposes,
+  films,
 };

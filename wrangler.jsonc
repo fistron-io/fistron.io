@@ -1,5 +1,5 @@
 // Cloudflare Workers configuration: serves the static build in dist/, and the
-// forms' Worker (forms/worker.mjs) on /api/* only.
+// forms' Worker (forms/worker.mjs) on /api/* and /films/* only.
 // https://developers.cloudflare.com/workers/static-assets/
 {
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -9,9 +9,12 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
+    // the Worker's way to the same files (forms/films.mjs)
+    "binding": "ASSETS",
     // every page and asset is served without running the Worker (no
-    // invocation, no cost, nothing to flood); only the forms run it
-    "run_worker_first": ["/api/*"]
+    // invocation, no cost, nothing to flood); only the forms run it, and the
+    // films, whose ranges of bytes Safari needs and static assets do not serve
+    "run_worker_first": ["/api/*", "/films/*"]
   },
   // Served only on fistron.io. No *.workers.dev address and no public preview
   // URLs that would bypass the zone's rules (and Cloudflare Access while private).
