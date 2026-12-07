@@ -30,6 +30,11 @@
       "guide": "solution-quality-improvement",
       "pictures": [
         {
+          "name": "quality-audit",
+          "alt": "Fistron's quality audit of a suite: the plan of what to fix first, each step with why and where Fistron does it.",
+          "caption": "The quality audit of a synthetic project's suite and CI history (the demo's document)."
+        },
+        {
           "name": "suite-health",
           "alt": "Fistron's Suite Health audit: the tests that work badly and the recommendations, each with its evidence.",
           "caption": "A Suite Health audit of a synthetic suite (the demo's document)."
@@ -121,8 +126,13 @@
       "fistron_does": "Fistron groups the failed tests by their error, folds the cascades, looks for a cause of each group and reads the history of the files it cites.",
       "you_get": "Every cause with the layer it is fixed in and the evidence it rests on, and the open pull requests that already touch it.",
       "guide": "use-investigate-a-failed-build",
-      "pictures": [],
-      "pending": "Shown once the fixes by repository are implemented, on a synthetic build with several causes."
+      "pictures": [
+        {
+          "name": "investigation",
+          "alt": "Fistron's investigation of a failed build: the cause it waits on you for, what it found before, what it verified and the fix, and beside it what to do now and the way to the fix.",
+          "caption": "The investigation of a synthetic build of five failed tests (the demo's document)."
+        }
+      ]
     },
     {
       "id": "pr-installation",
@@ -181,6 +191,11 @@
           "name": "outcomes",
           "alt": "Fistron's outcome values: each quality metric with its value and the evidence it comes from.",
           "caption": "The outcome values of a synthetic project (the demo's document)."
+        },
+        {
+          "name": "status-report",
+          "alt": "Fistron's status report of a project: the gaps, the missing evidence, the open findings and the next steps, each counted, then each gap with what it rests on.",
+          "caption": "The status report of a synthetic project for its period (the demo's document)."
         }
       ]
     },
