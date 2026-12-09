@@ -147,6 +147,8 @@
   title: "Author new tests"
   detail: "Fistron writes the tests your plan says are missing, from your suite's own steps first, generating only what no step provides and labelling it, and proposes each as a pull or merge request a person merges. A test is accepted only when it runs, is stable and measurably meets its plan item; reviewers' comments on the request are answered with a checked revision. For an infrastructure change (an image, a package, an Ansible role), the system checks written as tests in your own tools: openQA, Testkube, Ansible or testinfra."
   parts:
+    - text: "In validation: review the API source, suite evidence, run set, patch, target branch and writer before opening a draft request."
+      capability: new-tests
     - text: "Tests from your suite's own building blocks: Gherkin scenarios and unit tests"
       capability: tests-from-suite
     - text: "Tests in your own tools for infrastructure changes"
