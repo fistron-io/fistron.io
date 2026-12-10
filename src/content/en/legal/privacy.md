@@ -3,7 +3,7 @@ title: Privacy Policy
 summary: Who controls your personal data, what we process and why, who receives it, how long we keep it, and your rights.
 order: 1
 # The day the text takes effect, as YYYY-MM-DD; none while it is a draft.
-effective: 2026-12-01
+effective: 2026-12-11
 # A draft is shown with a notice that it is not in force yet. The founder's final
 # wording, after the advocate's review, sets draft to false and the effective date.
 draft: false
@@ -21,7 +21,7 @@ Contact for privacy matters: fistron-support@keystartechnology.cz. We have not a
 
 It covers the websites fistron.io, docs.fistron.io, get.fistron.io, dl.fistron.io and registry.fistron.io, our contact and pilot forms, and our account and purchase pages.
 
-It does not cover the data our customers put into Fistron when they use it. There we act as a processor for the customer under a data processing agreement, and the customer's own privacy notice applies.
+It does not cover the data our customers put into Fistron when we host it for them. There we act as a processor for the customer under our [Data Processing Agreement](/legal/dpa/), and the customer's own privacy notice applies.
 
 ## 3. What we process and why
 
@@ -54,13 +54,16 @@ The payment page loads the checkout of our payment partner, which may use its ow
 
 - **Hosting and delivery:** Cloudflare, which serves our websites and download files and passes the messages from our forms to our mailbox (Cloudflare's Email Service), as our processor. Download files are stored in the European Union.
 - **E-mail:** Seznam.cz, a.s. (Seznam Email Profi), which hosts our company mailbox as our processor. The messages from our forms and the e-mails you send us are stored there, and the e-mails we send you go through it.
-- **Our own servers** in the European Union, where our account, pilot and licence services run.
+- **Hosting:** netcup GmbH, whose servers in Nuremberg, Germany, run app.fistron.io, our sign-in service (auth.fistron.io) and our account service (account.fistron.io), as our processor.
+- **Backups:** OVH SAS (OVHcloud), whose object storage in Gravelines, France, keeps the backups of our databases, as our processor.
 - **Security:** CrowdSec, which receives the addresses our servers block, with the time and the kind of attack (section 3).
 - **Payments:** Paddle, which sells Individual and Team subscriptions as the merchant of record. Paddle is an independent controller for the payment and the invoice; its privacy notice applies to them.
 - **Sign-in:** GitHub or GitLab, when you choose to sign in with your account there.
 - **Advisers and authorities:** our accountants, tax and legal advisers, and public authorities where the law requires it.
 
 We do not pass your data to anyone for their own marketing.
+
+Our [sub-processor list](/legal/sub-processors/) names these companies with what they process and where, and says how we announce a change.
 
 ## 6. Transfers outside the European Economic Area
 
@@ -73,6 +76,7 @@ We keep the data we control in the European Union. Some of our providers are par
 | Enquiries and demo requests | 2 years from the last contact |
 | Pilot records (account, start and end, the hash of the address the request came from) | For the pilot and 3 years after, to prevent repeated pilots |
 | Customer account and licence records | For the contract and 3 years after it ends |
+| The data of an organisation we host, as its processor | As the customer decides while it uses Fistron; deleted 30 days after the end, and from our backups at most 30 days later ([Data Processing Agreement](/legal/dpa/), section 12) |
 | Invoices and accounting records | 10 years, as Czech law requires |
 | The hash of your IP address kept by our forms | 10 minutes |
 | Technical logs | At most 30 days |
@@ -87,10 +91,16 @@ You may also complain to the supervisory authority: the Office for Personal Data
 
 ## 9. Security
 
-We protect personal data with encryption in transit, access limited to the people who need it, and separate storage for each customer. Details of the security of the paid service are in our data processing agreement.
+We protect personal data with encryption in transit, access limited to the people who need it, and separate storage for each customer. Details of the security of the hosted service are in Annex 2 of our [Data Processing Agreement](/legal/dpa/).
 
 ## 10. Changes
 
 We will publish any change to this policy on this page with its date. If a change is significant, we will tell the people it affects by e-mail where we have their address.
 
 This policy is written in English; we also publish it in Czech and Italian. The English version prevails, and the translations are provided for your convenience. This does not limit the rights that mandatory consumer law gives you as a consumer.
+
+## 11. Versions of this policy
+
+- **11 December 2026:** section 5 names the companies that host our services and keep our backups, and points to our sub-processor list; section 7 says how long we keep the data of an organisation we host; sections 2 and 9 point to our Data Processing Agreement.
+- **3 December 2026:** section 4 says that the colour theme is the one value kept in your browser.
+- **1 December 2026:** the first version.
