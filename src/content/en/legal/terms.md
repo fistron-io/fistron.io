@@ -3,7 +3,7 @@ title: Terms of Service and Licence
 summary: The plans, the licence, your data, models, fees and cancellation, liability, and the law that applies.
 order: 2
 # The day the text takes effect, as YYYY-MM-DD; none while it is a draft.
-effective: 2026-12-01
+effective: 2026-12-11
 draft: false
 ---
 
@@ -57,13 +57,13 @@ Your code, logs, test results and other content you put into Fistron stay yours.
 
 **Individual** runs on your machine. We do not receive your code or results. We receive only what is needed to issue your licence and, if your plan includes models, to meter their use.
 
-**Team** is hosted by us. Where your content includes personal data, we process it for you as a processor under our Data Processing Agreement, which forms part of these terms.
+**Team** is hosted by us. Where your content includes personal data, we process it for you as a processor under our [Data Processing Agreement](/legal/dpa/), which forms part of these terms. The same applies to a Pilot or Startup Pilot, which we host too. Our [sub-processor list](/legal/sub-processors/) names the companies that process it for us.
 
 How we handle personal data as a controller is described in our Privacy Policy.
 
 ## 5. Models
 
-Fistron can work without a model, with your own model, or with models we provide ("Fistron Managed"). Fistron Managed sends the content needed for a task to the model provider you choose through our gateway. It is not a sovereign option; the providers and locations are listed in our sub-processor list.
+Fistron can work without a model, with your own model, or with models we provide ("Fistron Managed"). Fistron Managed sends the content needed for a task to the model provider you choose through our gateway. It is not a sovereign option; its providers and where they process the content are listed in our [sub-processor list](/legal/sub-processors/) before it is offered.
 
 A plan with a model credit includes the monthly credit stated on the pricing page. Credit is used at the provider's list prices, does not carry over, and has no cash value. When it is used up, Fistron continues without the model or with your own model, unless you buy more.
 
@@ -146,5 +146,6 @@ KEYSTAR TECHNOLOGY, spol. s r.o., Chrlické náměstí 65/1, 643 00 Brno-Chrlice
 
 ## 15. Versions of these terms
 
+- **11 December 2026:** sections 4 and 5 link to the Data Processing Agreement and the sub-processor list, now published; section 4 says that a Pilot and a Startup Pilot are hosted under the same agreement. Nothing in your plan changes.
 - **4 December 2026:** section 2 says plainly that plans bought by card are software licences and that expert services are not sold through Paddle. A clarification: nothing in your plan changes.
 - **1 December 2026:** the first version.
