@@ -40,7 +40,7 @@
   detail: "Evidence-backed RCA, live reads, replay, CI reports and policy-controlled job re-runs. Broader real-case validation continues."
   parts:
     - label: "Every cause of a failed build"
-      text: "A build with many failed tests: its failures in groups, the cascades, a cause for each with the layer it is fixed in, and the questions it asks you; the fixes by repository follow"
+      text: "A build with many failed tests: its failures in groups, the cascades, a cause for each with the layer it is fixed in, and the questions it asks you; the fixes by repository follow. In validation: What needs a decision links to an open fix when the build’s RCA explains how that change addresses its leading cause."
       capability: failed-build
       href: "/solutions/failed-build/"
     - label: "MCP sources"
@@ -86,6 +86,11 @@
   note: "Being validated"
   title: "Your suite against your product"
   detail: "Which of your product's functions the test suite reaches: the pages of its documentation, the methods of its API, the platforms it supports, linked to the scenarios that test them, with what CI ran. What is missing becomes a plan of the missing tests by priority. Being validated on an open-source project's acceptance suite."
+  parts:
+    - text: "In validation: a map and its testing framework profile are built in the project workspace. If only the map is built, Work identifies the missing profile so you can retry it."
+      capability: suite-against-product
+    - text: "In validation: each suite profile lists its assigned streams and flags competing assignments. Open the map settings from the profile to review the selection. Pipeline search shows where each repository ref came from and checks each accepted code ref for its job definitions, including a separate pipeline branch in the testsuite repository. The profile distinguishes a job declaration from a matching pipeline filename and flags filenames shared by several jobs. A saved map keeps its nightly schedule when the schedule is renamed or paused. Building the map shows when CI evidence is stale and opens the history selector for that map. Set up how we test shows the suite branch, maps, jobs and history collectors for each review stream. It explains proposed assignments and flags conflicting maps, paused collectors and a profile stored for another branch. It compares the latest recorded history at each scheduled output with its expected source and flags missing or stale evidence. Engineers can propose stream assignments and managers can confirm those selections together from the setup table or project chat. The same approval can build selected maps and profiles and create or resume their schedules. Each approved build links to its work. A project agent can inspect selected CI sources and show the build, checkout revision or workflow definition behind a suggested map. A conflicting saved assignment is flagged for review. A new suite branch can be inspected, reviewed and saved as a map in the same approval as its first build and schedule. Engineers can propose adding code refs observed in CI for attached repositories to Analysis sources. Managers review the exact refs alongside the map assignments and CI histories. The setup table and scheduled builds also flag active collectors writing different CI sources to the same history path. Subsequent scheduled builds flag a paused collector, stale record or a change of source. If a scheduled map loses an approved history path, its next run shows the approved and current selections for review."
+      capability: suite-against-product
 - id: v3-6
   capability: developer-assistant
   note: "Being validated"
@@ -135,6 +140,8 @@
     - text: "Guidance, status reports and measurable outcomes, without AI"
       capability: guidance
     - text: "The conversation, and the same tools as an MCP server"
+      capability: conversation
+    - text: "In validation: resume a pending ticket comment for approval. A review that the project cannot read can be copied from the chat."
       capability: conversation
     - label: "Your engineering work"
       text: "Ask Fištrónek about your logs, tests and code: Fistron sends the model only what matters"

@@ -39,6 +39,7 @@
       - "What Fistron does there: the review of each pull or merge request, as a summary or also as comments on it, never an approval; the change's assessment and risk; the analysis of a failed build while its environment still exists."
       - "Your CI found and named for you: GitHub Actions and their workflows, GitLab CI and its stages, Jenkins and its jobs, read only."
       - "One pull or merge request with the files, and a guide for your repository: every variable, secret and credential, the token's permissions and where they are set. Fistron never edits your .gitlab-ci.yml or Jenkinsfile."
+      - "Revisit a completed GitHub Actions run or GitLab pipeline in chat using its CI link. See the report from that run and any reason the agent could only read part of the evidence."
       - "The reports back in your control plane by default, and per repository whether the pipeline reports: the last upload, what came, what is missing."
       - "The project's token shown once, or set in your repository by Fistron's agent where your organisation allows it."
       - "Fistron never fails your build: what fails is said in the log."
@@ -55,6 +56,10 @@
   stage: "CI failure analysis, change assessment, test plans and coverage gaps work today. Flaky quarantine, evidence selection and the Suite Health audit run in shadow mode; the repair of bad tests, the risk of each change with its measured accuracy, the value of end-to-end tests, Gherkin and unit tests written for your plan and tests in your own tools for infrastructure changes are implemented and being validated. A quality audit of a project shows where to start. An analysis may also read evidence from your own MCP servers (a product, monitoring, ticketing), through the tools you allow that only read."
   problem: "Red pipelines nobody can explain, flaky re-runs, test plans assembled by hand, thousands of tests run for a one-line change, and suites full of tests that check nothing. Each tool answers its own question; nobody answers whether the change is good enough."
   gets:
+    - "Before opening a test proposal from chat or Test plan, review the target, the base from the checked suite, head branch, write account, patch and full commit messages. Chat can compare the saved patch with the draft you reviewed. API proposals read the product handler and look for setup in the suite’s scenario steps."
+    - "See why a requested test or change to an open request produced no patch. Work keeps the reason and stops before opening a request."
+    - "Return to a ticket in a new chat to find its latest saved plan. Use the repository and ticket number to find the original work you can read. Chat asks for the full URL when the tracker is ambiguous."
+    - "When Jenkins is temporarily unavailable, chat can show the saved RCA for the same server, job and build number, with its source and the live CI error."
     - "Why a pipeline failed, from evidence across CI, source, cluster and endpoints; what is missing is acquired read-only or named."
     - "The evidence a change requires, the existing tests that support it, and a test plan for what is still missing."
     - "Changed lines no test executes, from your own coverage tools, and your suite mapped against your product's functions."
@@ -283,10 +288,12 @@
     - "The root cause of your pull request's failure, from the CI run's evidence, inside your assistant."
     - "A review of your branch before you open the pull request: the evidence the change needs, what is missing, tests that don't check what changed."
     - "Your feature's steps checked against the suite: undefined or ambiguous steps, a feature outside every run set, a step without an assertion."
-    - "A test proposed for an item of the plan, as a change you review, never pushed for you."
+    - "Search the plan for a missing test, choose a project repository or a fork offered by its agent, and check its permissions. Review the patch against the selected suite branch before publishing it."
     - "Your team's review rules given to the assistant before it writes, and its branch reviewed before the pull request."
+    - "Draft fixes, proposed tests, test repairs, CI setup and compliance remediation follow your repository's branch naming template. Testing setup shows which merged requests and CI rules support a proposed template. Before saving a template, Repository settings checks both the proposed name and its first collision alternative against repository rules. It checks GitHub workflow triggers and GitLab branch-push rules for both verification names. On GitHub it reads the selected workflow and checks that Fistron can dispatch it without supplying inputs and receive its result. For a compatible GitHub action, review the exact workflow diff for a custom branch name before opening its draft pull request. Fistron checks the creating run’s record before publishing a custom branch’s verdict. Preview the source branch before confirming a proposed test, sending a fix from chat or opening the CI setup request. CI verdicts preserve the verification branch for inspection. Open the run number to see each verification attempt, the branch and commit the code host acknowledged, and any reason the workflow needs attention. If a workflow request fails, you can see which step it reached. Each CI attempt keeps its own report. On GitLab the verification commit and report identify the pipeline and the job that created the branch. Each new verification records its exact branch, including a collision suffix. If a concurrent push takes the branch during automatic verification, Fistron retries with an available name once GitHub or GitLab confirms the collision. Fistron checks the GitHub workflow or GitLab push pipeline against that branch and commit even if the naming template changes."
+    - "Before you approve paid project work in chat, the card shows the model and payer for each eligible agent and a cost range when comparable priced runs are available."
     - "The same tools for any assistant that speaks MCP; answers cite the reports they come from, and your data classes and model policy apply."
-    - "Ask Fištrónek about your logs, tests and code: Fistron sends the model only what matters."
+    - "A nightly build can restore a missing or mismatched suite profile. Ask Fištrónek how the suite runs. It checks the stored profile for the selected map, repository and branch and cites the matching statements."
   questions: [dev-assistant, ai-code]
   related: [trust]
   see: [become-a-developer, code-review-rules]
