@@ -13,7 +13,7 @@
   capability: test-coverage
 - id: test-plan
   question: "What is the test plan for this change?"
-  answer: "Derive a reviewable plan from required evidence, existing tests and the checks still missing."
+  answer: "Derive a reviewable plan from required evidence, existing tests and the checks still missing. A suite map can include the histories of several CI jobs and show which runs it used."
   capability: test-plan
 - id: coverage-gap
   question: "Which changed lines does no test even execute?"
