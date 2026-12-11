@@ -84,7 +84,7 @@
     - "The history of the files a cause cites: a change made on purpose is said to be one, never a product bug to revert."
     - "The open pull requests and issues that already touch a cause, so nobody fixes it twice."
     - "One concrete question at a time where the evidence is out of reach: a read-only command to run, a file, a run again. Your answer is evidence with your name; the cause that rests on it says so."
-    - "The same report on the command line, in your coding assistant, on the page and in the Daily CI review, a line per cause."
+    - "Daily CI review lists each cause. When you review a change, Fistron looks for related failures and open tickets in the project’s saved reports."
   questions: [pipeline-failure]
   related: [ci]
   see: [quality-improvement, continuous-verification]
