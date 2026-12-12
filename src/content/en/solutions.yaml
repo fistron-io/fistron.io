@@ -40,6 +40,8 @@
       - "Your CI found and named for you: GitHub Actions and their workflows, GitLab CI and its stages, Jenkins and its jobs, read only."
       - "One pull or merge request with the files, and a guide for your repository: every variable, secret and credential, the token's permissions and where they are set. Fistron never edits your .gitlab-ci.yml or Jenkinsfile."
       - "Revisit a completed GitHub Actions run or GitLab pipeline in chat using its CI link. See the report from that run and any reason the agent could only read part of the evidence."
+      - "Review ticket and bug drafts for the tracker your team chose. Choose the source repository when teams use different trackers."
+      - "Give CI a token that can upload results to one project. Engineers can correct their own reports. Project managers and admins control the settings."
       - "The reports back in your control plane by default, and per repository whether the pipeline reports: the last upload, what came, what is missing."
       - "The project's token shown once, or set in your repository by Fistron's agent where your organisation allows it."
       - "Fistron never fails your build: what fails is said in the log."
@@ -84,7 +86,7 @@
     - "The history of the files a cause cites: a change made on purpose is said to be one, never a product bug to revert."
     - "The open pull requests and issues that already touch a cause, so nobody fixes it twice."
     - "One concrete question at a time where the evidence is out of reach: a read-only command to run, a file, a run again. Your answer is evidence with your name; the cause that rests on it says so."
-    - "The same report on the command line, in your coding assistant, on the page and in the Daily CI review, a line per cause."
+    - "Daily CI review lists each cause. When you review a change, Fistron looks for related failures and open tickets in the project’s saved reports."
   questions: [pipeline-failure]
   related: [ci]
   see: [quality-improvement, continuous-verification]

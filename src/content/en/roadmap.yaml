@@ -141,7 +141,7 @@
       capability: guidance
     - text: "The conversation, and the same tools as an MCP server"
       capability: conversation
-    - text: "In validation: resume a pending ticket comment for approval. A review that the project cannot read can be copied from the chat."
+    - text: "In validation: resume a pending ticket comment for approval. A review that the project cannot read can be copied from the chat. Saving a verdict requires a recorded diff from the target request."
       capability: conversation
     - label: "Your engineering work"
       text: "Ask Fištrónek about your logs, tests and code: Fistron sends the model only what matters"
