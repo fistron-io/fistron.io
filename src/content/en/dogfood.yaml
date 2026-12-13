@@ -3,7 +3,7 @@
 # repositories", and fistron-core README.
 - id: failed-run
   when: "When a monitored build fails"
-  text: "Fistron checks the failed jobs and flags gaps in the evidence. Our operations workflows use rules alone, so their logs stay in GitHub Actions."
+  text: "Fistron checks the failed jobs at their tested revision. The analysis summary for the application, core and control plane identifies the model or rules used for each job. Our operations workflows use rules alone, so their logs stay in GitHub Actions."
 - id: pull-request
   when: "Every pull request"
   text: "A change assessment, a test plan, and the CI jobs evidence selection would have skipped, with the reason for each."
