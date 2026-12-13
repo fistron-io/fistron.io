@@ -128,12 +128,16 @@ const purposes = await listWithIds("contactPurposes");
       optional.hidden = message.required;
     };
     // the button that led here chose the purpose (/contact/?purpose=team-invoice); a
-    // link from Fistron's GUI also brings the message (Ask for it without an operator)
+    // link from Fistron's GUI also brings the message (Ask for it without an operator) and,
+    // for Team by invoice from a pilot's Upgrade, the active committers (&committers=N)
     const query = new URLSearchParams(location.search);
     const asked = query.get("purpose");
     if (asked && [...purpose.options].some((o) => o.value === asked)) purpose.value = asked;
     const said = query.get("message");
     if (said && !message.value) message.value = said.slice(0, message.maxLength > 0 ? message.maxLength : 4000);
+    const count = query.get("committers");
+    const counter = committers.querySelector<HTMLInputElement>("input[name=committers]")!;
+    if (count && /^[1-9][0-9]{0,5}$/.test(count) && !counter.value) counter.value = count;
     purpose.addEventListener("change", show);
     show();
     wireForm(form, (f) => {
