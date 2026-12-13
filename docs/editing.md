@@ -335,12 +335,14 @@ ranges of bytes ([Hosting](hosting.md#the-forms-worker)).
 
 ## Services on other hosts
 
-app.fistron.io, docs.fistron.io, support.fistron.io, fistron.org and the
-demo (demo.fistron.io) are separate projects. `site.services` in
+app.fistron.io, docs.fistron.io, support.fistron.io, fistron.org, the
+demo (demo.fistron.io) and the pilots' address of the control plane
+(pilot-app.fistron.io) are separate projects. `site.services` in
 `src/config/site.ts` lists them with a `live` flag. While a service is not
 live, `NavLink` shows its name with a "Coming soon" tag (a short "Soon" in
 the header) instead of a link, so no page points at a host that doesn't
-answer; the pilot's section shows "Try the demo" only once the demo is live.
+answer; the pilot's section shows "Try the demo" only once the demo is live,
+and Install Fistron for GitHub only once `githubApp` is.
 Set `live: true` once the host is up.
 
 ## Legal pages and the operator
@@ -383,6 +385,14 @@ JavaScript they are not shown; the page gives the public address instead.
   shows a note instead of sending; set to `"/api/pilot"`, it shows the
   success panel ("Evidence: 1. Confidence: high.": check your e-mail) or the
   Worker's answer.
+- **Install Fistron for GitHub**, beside the Pilot form (Fistron ADR 0225
+  step 11), while `site.services.githubApp` is live: a team whose code is
+  on GitHub starts its pilot by installing the App instead. The button
+  leads to the control plane's `/github/install` at the pilots' address,
+  which sends the browser on to the App's installation page on github.com;
+  a pilot runs at that address until it pays. Its words are the `github*`
+  fields of `demo` in `sections.yaml`, and its note links the App's
+  permissions in the guide (`use-fistron-for-github/#permissions`).
 - **The contact form** (`/contact/`, the founder's decision of
   2026-11-28): one form with a purpose from `contact-purposes.yaml` (a demo,
   a question, Fistron for Startups, Team by invoice, Individual, a feature

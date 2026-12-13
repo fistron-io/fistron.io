@@ -1,6 +1,6 @@
 /** Site-wide settings: names, URLs and navigation. */
 
-export type ServiceKey = "app" | "docs" | "support" | "openSource" | "demo";
+export type ServiceKey = "app" | "docs" | "support" | "openSource" | "demo" | "githubApp";
 
 /**
  * A link inside this site, or one of the separate services. `menu` makes it a
@@ -55,6 +55,12 @@ export const site = {
     openSource: { url: "https://fistron.org", live: false },
     /** The demo (Fistron ADR 0122): every page with invented data, without an account. */
     demo: { url: "https://demo.fistron.io", live: false },
+    /**
+     * Fistron for GitHub (Fistron ADR 0225 step 11): the control plane's way to the
+     * GitHub App's installation page, at the pilots' address, where a pilot runs until it
+     * pays. Beside the Pilot form while live; live once the App is registered there.
+     */
+    githubApp: { url: "https://pilot-app.fistron.io/github/install", live: false },
   },
 
   nav: [
