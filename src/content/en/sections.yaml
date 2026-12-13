@@ -126,7 +126,7 @@ trust:
 
 dogfood:
   title: "We test Fistron with Fistron"
-  intro: "Fistron and its closed core are built on GitHub Actions, and Fistron watches its own CI before it watches yours. All of it runs in shadow mode: Fistron records what it would do, and a person decides."
+  intro: "We use Fistron to investigate failures in GitHub Actions across the application, core, control plane and deployment workflows. Fistron reports what it finds. A person decides what to change."
   quip: "Chef's rule: taste it before you serve it."
   paragraphs:
     - "In a controlled test, a pull request promised “no change in behaviour”. Fistron read the diff and the failing test instead, and named the change."
