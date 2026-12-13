@@ -392,7 +392,10 @@ JavaScript they are not shown; the page gives the public address instead.
   which sends the browser on to the App's installation page on github.com;
   a pilot runs at that address until it pays. Its words are the `github*`
   fields of `demo` in `sections.yaml`, and its note links the App's
-  permissions in the guide (`use-fistron-for-github/#permissions`).
+  permissions in the guide (`use-fistron-for-github/#permissions`). A
+  preview build for the end-to-end test against staging sets
+  `PUBLIC_GITHUB_APP_URL` to staging's `/github/install`: the button is
+  then shown and leads there, so the test starts where a visitor starts.
 - **The contact form** (`/contact/`, the founder's decision of
   2026-11-28): one form with a purpose from `contact-purposes.yaml` (a demo,
   a question, Fistron for Startups, Team by invoice, Individual, a feature
