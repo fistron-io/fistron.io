@@ -98,9 +98,11 @@ We give you the information we have and reasonable help with your data protectio
 
 12.1 While the Services last, you can export your data with the functions Fistron provides.
 
-12.2 When the Services end, you can export your data for 30 days. A pilot of Fistron for GitHub ends on its last day, or earlier when you uninstall the App. After that we delete your personal data, unless EU or Member State law requires us to keep it. Our backups keep it until they expire, at most 30 days later. If you ask before the end, we give you your data in a commonly used format.
+12.2 While the Services last, Fistron keeps your documents and the records of your organisation (finished work, changes of a control's state, management approvals and the evidence files you upload) for the current and three previous calendar years, unless your administrators set a longer or shorter period for a kind of them in Fistron. After that period Fistron deletes them by itself. A record a kept record still relies on stays as long as that one (a corrected document, a file a kept approval names), and an approval that has not ended stays. Each deletion is recorded in your organisation's audit trail with what kind went, how many and the first day kept, never with what the records held.
 
-12.3 On request we confirm the deletion in writing.
+12.3 When the Services end, you can export your data for 30 days. A pilot of Fistron for GitHub ends on its last day, or earlier when you uninstall the App. After that we delete your personal data, unless EU or Member State law requires us to keep it. Our backups keep it until they expire, at most 30 days later. If you ask before the end, we give you your data: one archive of your projects, documents, evidence files, approvals and audit trail, in commonly used formats (JSON and the files as they were uploaded), signed by the installation and encrypted. We send you a link that works for a limited time and, by another channel, the passphrase that opens it. We do not keep the archive after its link ends, and we record who received it and when, never what it holds.
+
+12.4 On request we confirm the deletion in writing.
 
 ## 13. Liability
 
@@ -123,7 +125,7 @@ The limits and exclusions of liability in the Agreement apply to this DPA. Nothi
 | Item | Description |
 |---|---|
 | Subject matter | Providing Fistron: analysing test and CI results, reviewing changes, writing reports and evidence, as you configure it |
-| Duration | The term of the Agreement, and the export and deletion periods of section 12 |
+| Duration | The term of the Agreement, the retention of section 12.2, and the export and deletion periods of section 12.3 |
 | Nature and purpose | Collecting from the systems you connect, storing, analysing, showing to your users, sending the content of a task to a model where you configured one or, in a pilot of Fistron for GitHub, to Fistron's model (section 3.4), and deleting |
 | Data subjects | Your users of Fistron; authors of commits, reviews, tickets and comments in the systems you connect (employees, contractors, external contributors); other people named in the material Fistron reads |
 | Categories of personal data | Name, e-mail address, user name and account identifier (GitHub, GitLab, your identity provider); role and membership in your organisation; authorship and time of commits, reviews and comments; activity in Fistron (the audit trail); IP address and time of sign-in; for a pilot of Fistron for GitHub, the GitHub account the App is installed on, who installed it and the repositories chosen; any personal data contained in the code, logs, test output, tickets and attachments you let Fistron read |
@@ -171,5 +173,5 @@ The limits and exclusions of liability in the Agreement apply to this DPA. Nothi
 
 ## Versions of this DPA
 
-- **14 December 2026:** a pilot of Fistron for GitHub at pilot-app.fistron.io (section 1.1), its use of Fistron's model (sections 3.4 and 7.1, Annex 1), its end (section 12.2), and where its work runs (Annex 2).
+- **14 December 2026:** a pilot of Fistron for GitHub at pilot-app.fistron.io (section 1.1), its use of Fistron's model (sections 3.4 and 7.1, Annex 1), its end (section 12.3), and where its work runs (Annex 2); how long Fistron keeps your documents and records while the Services last (section 12.2), and how we give you your data at the end (section 12.3).
 - **11 December 2026:** the first version.

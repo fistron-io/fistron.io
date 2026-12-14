@@ -77,7 +77,7 @@ We keep the data we control in the European Union. Some of our providers are par
 | Enquiries and demo requests | 2 years from the last contact |
 | Pilot records (account, start and end, the hash of the address the request came from; for Fistron for GitHub, the account it was installed on, who installed it and its repositories) | For the pilot and 3 years after, to prevent repeated pilots |
 | Customer account and licence records | For the contract and 3 years after it ends |
-| The data of an organisation we host, as its processor | As the customer decides while it uses Fistron; deleted 30 days after the end, and from our backups at most 30 days later ([Data Processing Agreement](/legal/dpa/), section 12) |
+| The data of an organisation we host, as its processor | While it uses Fistron, its documents and records for the current and three previous calendar years unless its administrators set another period, then deleted by Fistron; everything deleted 30 days after the end, and from our backups at most 30 days later; a copy given to the customer at its request before then ([Data Processing Agreement](/legal/dpa/), section 12) |
 | Invoices and accounting records | 10 years, as Czech law requires |
 | The hash of your IP address kept by our forms | 10 minutes |
 | Technical logs | At most 30 days |
@@ -102,7 +102,7 @@ This policy is written in English; we also publish it in Czech and Italian. The 
 
 ## 11. Versions of this policy
 
-- **14 December 2026:** sections 2, 3, 5 and 7 describe our GitHub App Fistron for GitHub and its pilots at pilot-app.fistron.io: what we process when you install it, why, and how long we keep it.
+- **14 December 2026:** sections 2, 3, 5 and 7 describe our GitHub App Fistron for GitHub and its pilots at pilot-app.fistron.io: what we process when you install it, why, and how long we keep it; section 7 says how long an organisation's documents and records are kept while it uses Fistron, and that it gets a copy of its data at its request before they are deleted.
 - **11 December 2026:** section 5 names the companies that host our services and keep our backups, and points to our sub-processor list; section 7 says how long we keep the data of an organisation we host; sections 2 and 9 point to our Data Processing Agreement.
 - **3 December 2026:** section 4 says that the colour theme is the one value kept in your browser.
 - **1 December 2026:** the first version.
