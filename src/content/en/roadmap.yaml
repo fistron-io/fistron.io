@@ -135,6 +135,8 @@
   capability: fistronek
   note: "Being validated"
   title: "Fištrónek, your assistant"
+  # he talks it over with the model while the chat asks it (2026-12-14)
+  art: { pose: debating, label: "Fištrónek asks a model a question and listens to its answer" }
   detail: "Recommendations, guided scope and status reports on request or every week, each statement linked to its evidence; measurable outcomes as KPIs and key results with baselines, targets and the quarterly review. Works without AI; with a model, a conversation that cites what it read, and the same tools as an MCP server for your own assistant. A guide on every page of the interface shows what the page needs next, does it as you after you confirm, and answers how-to questions from the guide; implemented, its onboarding measurement continues."
   parts:
     - text: "Guidance, status reports and measurable outcomes, without AI"

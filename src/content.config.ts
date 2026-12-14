@@ -48,6 +48,12 @@ const sections = defineCollection({
     primaryCta: z.string().optional(),
     secondaryCta: z.string().optional(),
     demoCta: z.string().optional(),
+    // Fistron for GitHub beside the Pilot form (Fistron ADR 0225 step 11)
+    githubTitle: z.string().optional(),
+    githubText: z.string().optional(),
+    githubCta: z.string().optional(),
+    githubPermissions: z.string().optional(),
+    githubPermissionsLink: z.string().optional(),
     linkLabel: z.string().optional(),
     linkHref: z.string().optional(),
     // a line that stands for a page elsewhere (the homepage's of expert help), and what a
@@ -349,6 +355,8 @@ const roadmap = defineCollection({
         }),
       )
       .default([]),
+    // Fištrónek at the foot of the stage's card, with what he does for screen readers
+    art: z.object({ pose: z.enum(POSES), label: z.string() }).optional(),
   }),
 });
 
@@ -400,6 +408,8 @@ const solutions = defineCollection({
         cta: z.object({ label: z.string(), href: z.string().startsWith("/") }),
       })
       .optional(),
+    // Fištrónek in the page's header, with what he does for screen readers
+    art: z.object({ pose: z.enum(POSES), label: z.string() }).optional(),
   }),
 });
 

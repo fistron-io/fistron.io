@@ -244,8 +244,15 @@ const teamPeriods = [
   </Section>
 
   <Section labelledby="models-title">
-    <h2 id="models-title" class="block-title">{modelsCopy.title}</h2>
-    {modelsCopy.intro && <p class="how-intro">{modelsCopy.intro}</p>}
+    <div class="models-top">
+      <div>
+        <h2 id="models-title" class="block-title">{modelsCopy.title}</h2>
+        {modelsCopy.intro && <p class="how-intro">{modelsCopy.intro}</p>}
+      </div>
+      <div class="models-art">
+        <Fistronek pose="debating" label="Fištrónek asks a model a question and listens to its answer" />
+      </div>
+    </div>
     <div class="compare-wrap">
       <table class="compare models">
         <thead>
@@ -576,6 +583,22 @@ const teamPeriods = [
     gap: 12px;
     max-width: 72ch;
     color: var(--color-ink-2);
+  }
+  /* Fištrónek talks it over with the model you choose, beside the table's heading (2026-12-14);
+     under the intro on a phone */
+  .models-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 48px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .models-top > div:first-child {
+    flex: 1 1 520px;
+  }
+  .models-art {
+    flex: 0 0 256px;
+    width: 256px;
   }
   .how-intro {
     margin-top: 12px;

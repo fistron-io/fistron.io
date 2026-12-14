@@ -1,7 +1,7 @@
 ---
 import Section from "./Section.astro";
 import Fistronek from "./Fistronek.astro";
-import type { POSES } from "../lib/poses.mjs";
+import { WIDE, type POSES } from "../lib/poses.mjs";
 
 /**
  * The header band of a page other than the homepage: a trail back to its
@@ -47,7 +47,7 @@ const { title, intro, parent, kicker, art } = Astro.props;
     }
     {
       art && (
-        <div class="art">
+        <div class:list={["art", { wide: art.pose in WIDE }]}>
           <Fistronek pose={art.pose} label={art.label} />
         </div>
       )
@@ -102,5 +102,11 @@ const { title, intro, parent, kicker, art } = Astro.props;
     flex: 0 0 190px;
     width: 190px;
     margin: 0 auto;
+  }
+  /* a wide pose (poses.mjs WIDE: the model beside him) as much wider, so that he keeps the size
+     of the others */
+  .art.wide {
+    flex-basis: 304px;
+    width: 304px;
   }
 </style>

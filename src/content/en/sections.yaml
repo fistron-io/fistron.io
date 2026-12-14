@@ -194,6 +194,12 @@ demo:
   intro: "30 days on one project, with every feature and without a card. Give us your work e-mail: Fistron sends you an e-mail to verify it and choose your password, and makes your organisation once you have."
   primaryCta: "Start my pilot"
   demoCta: "Try the demo"
+  # Fistron for GitHub beside the form, while site.services.githubApp is live
+  githubTitle: "Code on GitHub? Skip the form."
+  githubText: "Install Fistron for GitHub and Fistron Bot gets to work on your pull requests right away: 30 days free, no card, and Fistron pays for the model up to the pilot's budget."
+  githubCta: "Install Fistron for GitHub"
+  githubPermissions: "GitHub shows the permissions the App asks for before you install it."
+  githubPermissionsLink: "What each one is for"
   note: "Pilots open soon. This form doesn't send anything yet."
   faxLabel: "Fax number"
   faxJoke: "Just kidding :-)"
