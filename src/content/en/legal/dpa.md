@@ -3,7 +3,7 @@ title: Data Processing Agreement
 summary: How we process personal data for you when we host Fistron for your organisation, as GDPR Article 28 requires.
 order: 4
 # The day the text takes effect, as YYYY-MM-DD; none while it is a draft.
-effective: 2026-12-11
+effective: 2026-12-14
 draft: false
 ---
 
@@ -13,7 +13,7 @@ This Data Processing Agreement ("DPA") forms part of the agreement under which *
 
 1.1 This DPA applies where we process personal data on your behalf while providing Fistron (the "Services"):
 
-- when we host Fistron for your organisation at app.fistron.io (Pilot, Startup Pilot, Team, and hosted Business and Enterprise);
+- when we host Fistron for your organisation at app.fistron.io (Pilot, Startup Pilot, Team, and hosted Business and Enterprise), or at pilot-app.fistron.io for a pilot of Fistron for GitHub, our GitHub App;
 - when our engineers work with access to your environment or your data, where a written contract provides for it.
 
 1.2 For this processing you are the controller (or a processor acting for your own controller) and we are your processor (or sub-processor). "GDPR" means Regulation (EU) 2016/679.
@@ -40,6 +40,8 @@ This Data Processing Agreement ("DPA") forms part of the agreement under which *
 
 3.3 If you give Fistron your own model endpoint, Fistron sends the content of a task to that endpoint on your instruction. Its provider works for you, not for us, and is not our sub-processor.
 
+3.4 In a pilot of Fistron for GitHub, Fistron uses Fistron's model, which we provide and pay for up to the pilot's budget. Installing the App and keeping your pilot is your instruction to send the content of a task to the providers of Fistron's model on our sub-processor list, in the order it gives; past the budget, Fistron continues by rules alone. Once you add your own model endpoint, section 3.3 applies instead. These providers are our sub-processors and do not use the content to train models.
+
 ## 4. Confidentiality
 
 Everyone we authorise to process the personal data is bound by confidentiality, by contract or by law, and has access only as far as the Services need it.
@@ -62,7 +64,7 @@ Everyone we authorise to process the personal data is bound by confidentiality, 
 
 ## 7. Where the data is processed
 
-7.1 We host your organisation's data in the European Union: on servers in Germany, with backups in France.
+7.1 We host your organisation's data in the European Union: on servers in Germany, with backups in France. In a pilot of Fistron for GitHub, the content of a task goes to Fistron's model in the European Union first; only when that provider does not answer does it go to a provider in the United States, under section 7.2.
 
 7.2 We transfer personal data outside the European Economic Area only on your instruction or to a sub-processor on our list, and only under a transfer mechanism of Chapter V GDPR: an adequacy decision, including the EU-U.S. Data Privacy Framework where the recipient is certified under it, or the European Commission's standard contractual clauses (Implementing Decision (EU) 2021/914).
 
@@ -96,7 +98,7 @@ We give you the information we have and reasonable help with your data protectio
 
 12.1 While the Services last, you can export your data with the functions Fistron provides.
 
-12.2 When the Services end, you can export your data for 30 days. After that we delete your personal data, unless EU or Member State law requires us to keep it. Our backups keep it until they expire, at most 30 days later. If you ask before the end, we give you your data in a commonly used format.
+12.2 When the Services end, you can export your data for 30 days. A pilot of Fistron for GitHub ends on its last day, or earlier when you uninstall the App. After that we delete your personal data, unless EU or Member State law requires us to keep it. Our backups keep it until they expire, at most 30 days later. If you ask before the end, we give you your data in a commonly used format.
 
 12.3 On request we confirm the deletion in writing.
 
@@ -122,9 +124,9 @@ The limits and exclusions of liability in the Agreement apply to this DPA. Nothi
 |---|---|
 | Subject matter | Providing Fistron: analysing test and CI results, reviewing changes, writing reports and evidence, as you configure it |
 | Duration | The term of the Agreement, and the export and deletion periods of section 12 |
-| Nature and purpose | Collecting from the systems you connect, storing, analysing, showing to your users, sending the content of a task to a model only where you configured one, and deleting |
+| Nature and purpose | Collecting from the systems you connect, storing, analysing, showing to your users, sending the content of a task to a model where you configured one or, in a pilot of Fistron for GitHub, to Fistron's model (section 3.4), and deleting |
 | Data subjects | Your users of Fistron; authors of commits, reviews, tickets and comments in the systems you connect (employees, contractors, external contributors); other people named in the material Fistron reads |
-| Categories of personal data | Name, e-mail address, user name and account identifier (GitHub, GitLab, your identity provider); role and membership in your organisation; authorship and time of commits, reviews and comments; activity in Fistron (the audit trail); IP address and time of sign-in; any personal data contained in the code, logs, test output, tickets and attachments you let Fistron read |
+| Categories of personal data | Name, e-mail address, user name and account identifier (GitHub, GitLab, your identity provider); role and membership in your organisation; authorship and time of commits, reviews and comments; activity in Fistron (the audit trail); IP address and time of sign-in; for a pilot of Fistron for GitHub, the GitHub account the App is installed on, who installed it and the repositories chosen; any personal data contained in the code, logs, test output, tickets and attachments you let Fistron read |
 | Special categories | None intended; you do not send them (section 3.2) |
 | Frequency | Continuous, for as long as you use the Services |
 | Reports about people | Fistron reports outcomes for teams and projects. It does not rate the performance of individual people |
@@ -133,7 +135,7 @@ The limits and exclusions of liability in the Agreement apply to this DPA. Nothi
 
 **Hosting and separation**
 
-- Your organisation's data is hosted on servers of netcup GmbH in Nuremberg, Germany. Its backups are kept in OVHcloud object storage in Gravelines, France.
+- Your organisation's data is hosted on servers of netcup GmbH in Nuremberg, Germany, which run app.fistron.io, pilot-app.fistron.io and the agents that do their work. Its backups are kept in OVHcloud object storage in Gravelines, France.
 - Each organisation is a tenant of its own. The database separates tenants with row-level security, and roles in each project limit what a user sees and does.
 - Production runs apart from our staging environment, with databases of its own.
 
@@ -169,4 +171,5 @@ The limits and exclusions of liability in the Agreement apply to this DPA. Nothi
 
 ## Versions of this DPA
 
+- **14 December 2026:** a pilot of Fistron for GitHub at pilot-app.fistron.io (section 1.1), its use of Fistron's model (sections 3.4 and 7.1, Annex 1), its end (section 12.2), and where its work runs (Annex 2).
 - **11 December 2026:** the first version.

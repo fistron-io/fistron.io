@@ -3,13 +3,13 @@ title: Privacy Policy
 summary: Who controls your personal data, what we process and why, who receives it, how long we keep it, and your rights.
 order: 1
 # The day the text takes effect, as YYYY-MM-DD; none while it is a draft.
-effective: 2026-12-11
+effective: 2026-12-14
 # A draft is shown with a notice that it is not in force yet. The founder's final
 # wording, after the advocate's review, sets draft to false and the effective date.
 draft: false
 ---
 
-This policy explains what personal data we process when you visit fistron.io and its related sites, contact us, or start a pilot or a purchase, and what rights you have.
+This policy explains what personal data we process when you visit fistron.io and its related sites, contact us, install our GitHub App, or start a pilot or a purchase, and what rights you have.
 
 ## 1. Who we are
 
@@ -19,7 +19,7 @@ Contact for privacy matters: fistron-support@keystartechnology.cz. We have not a
 
 ## 2. What this policy covers
 
-It covers the websites fistron.io, docs.fistron.io, get.fistron.io, dl.fistron.io and registry.fistron.io, our contact and pilot forms, and our account and purchase pages.
+It covers the websites fistron.io, docs.fistron.io, get.fistron.io, dl.fistron.io and registry.fistron.io, our contact and pilot forms, our GitHub App Fistron for GitHub and its pilots at pilot-app.fistron.io, and our account and purchase pages.
 
 It does not cover the data our customers put into Fistron when we host it for them. There we act as a processor for the customer under our [Data Processing Agreement](/legal/dpa/), and the customer's own privacy notice applies.
 
@@ -30,6 +30,7 @@ It does not cover the data our customers put into Fistron when we host it for th
 | You visit our websites or use our services | IP address, time, the page or address requested, the response, browser type, as technical logs of Cloudflare and of our own servers | To deliver the pages and services and keep them secure, including blocking addresses that attack them | Legitimate interest in operating and protecting the sites and services |
 | You send the contact or pilot form | Name, work e-mail, company, what you write to us, and a SHA-256 hash of your IP address | To answer you and arrange a demo or a pilot; to limit abuse of the forms | Steps before a contract at your request; legitimate interest in answering enquiries and protecting the forms |
 | You confirm a pilot request | An account on our sign-in service (auth.fistron.io): your name, work e-mail and the password you set, kept only as a hash | To create your pilot and to prevent repeated pilots | Performance of a contract; legitimate interest in preventing abuse |
+| You install Fistron for GitHub, our GitHub App | The GitHub account it is installed on (an organisation's or your own: its name and number), who installed it (GitHub user name and number), the repositories chosen; at your first sign-in with GitHub, your name and the e-mail address GitHub gives us; the pilot's start and end and the notices we sent | To start and run your pilot, to tell you by e-mail its days left, when its model reaches a limit and its end, and to prevent repeated pilots | Performance of a contract; legitimate interest in preventing abuse |
 | You sign in to make a purchase | Your GitHub or GitLab account name and e-mail, the plan you chose | To issue your licence | Performance of a contract |
 | You buy Individual or Team by card | Purchase details we receive from our payment partner: plan, quantity, billing period, country, payment status. We never receive your card number. | To issue and renew your licence, and to keep accounting records | Performance of a contract; legal obligation |
 | You download licensed files | Your licence, which for an individual licence names your account | To check that you are entitled to the download | Performance of a contract |
@@ -38,7 +39,7 @@ It does not cover the data our customers put into Fistron when we host it for th
 
 **Our forms.** Before a form is sent, your browser solves a small proof-of-work puzzle, which shows that a person sends it; it needs no cookie. To limit abuse, the forms keep a SHA-256 hash of your IP address for 10 minutes. The contact form keeps nothing else: your message is delivered as an e-mail to our mailbox. A pilot request is kept with the pilot's record: your name, work e-mail, company and that hash (section 7).
 
-**Our own servers** (app.fistron.io, auth.fistron.io and account.fistron.io) keep an access log of each request: IP address, time, the address requested, the response and browser type. CrowdSec, a security tool on those servers, reads it and blocks addresses that attack them. For each address it blocks, the address, the time and the kind of attack are shared with CrowdSec's community, and we receive the community's list of attacking addresses in return.
+**Our own servers** (app.fistron.io, pilot-app.fistron.io, auth.fistron.io and account.fistron.io) keep an access log of each request: IP address, time, the address requested, the response and browser type. CrowdSec, a security tool on those servers, reads it and blocks addresses that attack them. For each address it blocks, the address, the time and the kind of attack are shared with CrowdSec's community, and we receive the community's list of attacking addresses in return.
 
 We do not use your data for automated decisions that have legal or similarly significant effects on you, and we do not sell personal data.
 
@@ -54,11 +55,11 @@ The payment page loads the checkout of our payment partner, which may use its ow
 
 - **Hosting and delivery:** Cloudflare, which serves our websites and download files and passes the messages from our forms to our mailbox (Cloudflare's Email Service), as our processor. Download files are stored in the European Union.
 - **E-mail:** Seznam.cz, a.s. (Seznam Email Profi), which hosts our company mailbox as our processor. The messages from our forms and the e-mails you send us are stored there, and the e-mails we send you go through it.
-- **Hosting:** netcup GmbH, whose servers in Nuremberg, Germany, run app.fistron.io, our sign-in service (auth.fistron.io) and our account service (account.fistron.io), as our processor.
+- **Hosting:** netcup GmbH, whose servers in Nuremberg, Germany, run app.fistron.io, pilot-app.fistron.io, our sign-in service (auth.fistron.io) and our account service (account.fistron.io), as our processor.
 - **Backups:** OVH SAS (OVHcloud), whose object storage in Gravelines, France, keeps the backups of our databases, as our processor.
 - **Security:** CrowdSec, which receives the addresses our servers block, with the time and the kind of attack (section 3).
 - **Payments:** Paddle, which sells Individual and Team subscriptions as the merchant of record. Paddle is an independent controller for the payment and the invoice; its privacy notice applies to them.
-- **Sign-in:** GitHub or GitLab, when you choose to sign in with your account there.
+- **Sign-in:** GitHub or GitLab, when you choose to sign in with your account there, and GitHub when you install our GitHub App.
 - **Advisers and authorities:** our accountants, tax and legal advisers, and public authorities where the law requires it.
 
 We do not pass your data to anyone for their own marketing.
@@ -74,7 +75,7 @@ We keep the data we control in the European Union. Some of our providers are par
 | Data | Kept for |
 |---|---|
 | Enquiries and demo requests | 2 years from the last contact |
-| Pilot records (account, start and end, the hash of the address the request came from) | For the pilot and 3 years after, to prevent repeated pilots |
+| Pilot records (account, start and end, the hash of the address the request came from; for Fistron for GitHub, the account it was installed on, who installed it and its repositories) | For the pilot and 3 years after, to prevent repeated pilots |
 | Customer account and licence records | For the contract and 3 years after it ends |
 | The data of an organisation we host, as its processor | As the customer decides while it uses Fistron; deleted 30 days after the end, and from our backups at most 30 days later ([Data Processing Agreement](/legal/dpa/), section 12) |
 | Invoices and accounting records | 10 years, as Czech law requires |
@@ -101,6 +102,7 @@ This policy is written in English; we also publish it in Czech and Italian. The 
 
 ## 11. Versions of this policy
 
+- **14 December 2026:** sections 2, 3, 5 and 7 describe our GitHub App Fistron for GitHub and its pilots at pilot-app.fistron.io: what we process when you install it, why, and how long we keep it.
 - **11 December 2026:** section 5 names the companies that host our services and keep our backups, and points to our sub-processor list; section 7 says how long we keep the data of an organisation we host; sections 2 and 9 point to our Data Processing Agreement.
 - **3 December 2026:** section 4 says that the colour theme is the one value kept in your browser.
 - **1 December 2026:** the first version.
