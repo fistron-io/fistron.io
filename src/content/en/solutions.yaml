@@ -375,6 +375,7 @@
   related: [outcomes]
 - id: fewer-tokens
   title: "Fewer tokens, lower model costs"
+  art: { pose: debating, label: "Fištrónek asks a model a question and listens to its answer" }
   for: "For teams paying for AI by the token"
   group: control
   short: "Fistron sends a model only the evidence that matters, not your whole log, and answers many questions with no model at all. Each run says what it cost against pasting the whole case."

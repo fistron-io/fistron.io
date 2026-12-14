@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { readdirSync } from "node:fs";
-import { AVAILABLE_NOW, GROUP_POSES, IN_DEVELOPMENT, POSES } from "./poses.mjs";
+import { AVAILABLE_NOW, GROUP_POSES, IN_DEVELOPMENT, POSES, WIDE } from "./poses.mjs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 
@@ -41,6 +41,25 @@ test("the pages Martin named have their pose", () => {
     assert.match(read(page), new RegExp(`art=\\{\\{ pose: "${pose}"`), page);
   }
   assert.match(read("../pages/pricing.astro"), /<Fistronek pose="clipboard"/);
+});
+
+// Decided 2026-12-14: he talks it over with a model where the website says what he asks it
+test("Fištrónek debates with the model beside the models, the assistant and fewer tokens", () => {
+  assert.ok(POSES.includes("debating"));
+  assert.equal(WIDE.debating, 320 / 200);
+  const drawing = read("../brand/mascot/fistronek-debating.svg");
+  assert.match(drawing, /viewBox="0 0 320 185"/);
+  assert.match(read("../pages/pricing.astro"), /<Fistronek pose="debating"/);
+  const roadmap = read("../content/en/roadmap.yaml");
+  const assistant = roadmap.slice(roadmap.indexOf("capability: fistronek"));
+  assert.match(assistant.slice(0, assistant.indexOf("\n- id:")), /art: \{ pose: debating, label: "/);
+  const solutions = read("../content/en/solutions.yaml");
+  const tokens = solutions.slice(solutions.indexOf("- id: fewer-tokens"));
+  assert.match(tokens.slice(0, tokens.indexOf("\n- id:", 1)), /art: \{ pose: debating, label: "/);
+  // a wide pose widens its place, so that he keeps the size of the others
+  assert.match(read("../components/PageHeader.astro"), /\{ wide: art\.pose in WIDE \}/);
+  assert.match(read("../sections/Roadmap.astro"), /\{ wide: s\.art\.pose in WIDE \}/);
+  assert.match(read("../pages/solutions/[id].astro"), /art=\{solution\.art\}/);
 });
 
 // Decided 2026-11-14: coffee beside "Available now", the pair of working beside

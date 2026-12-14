@@ -6,6 +6,7 @@ import Fistronek from "../components/Fistronek.astro";
 import StatusIcon from "../components/StatusIcon.astro";
 import Working from "../components/Working.astro";
 import { LABELS } from "../lib/capabilities.mjs";
+import { WIDE } from "../lib/poses.mjs";
 
 const copy = await section("roadmap");
 const stages = await list("roadmap");
@@ -57,6 +58,11 @@ const ICON = { available: "passed", "in-development": "running", planned: "pendi
               ))}
             </ul>
           )}
+          {s.art && (
+            <div class:list={["item-art", { wide: s.art.pose in WIDE }]}>
+              <Fistronek pose={s.art.pose} label={s.art.label} />
+            </div>
+          )}
         </li>
       ))
     }
@@ -64,6 +70,16 @@ const ICON = { available: "passed", "in-development": "running", planned: "pendi
 </Section>
 
 <style>
+  /* Fištrónek at the foot of a card (roadmap.yaml art); a wide pose (poses.mjs WIDE) as much
+     wider, so that he keeps his size */
+  .item-art {
+    width: 130px;
+    max-width: 100%;
+    margin-top: 16px;
+  }
+  .item-art.wide {
+    width: 208px;
+  }
   .top {
     display: flex;
     flex-wrap: wrap;
