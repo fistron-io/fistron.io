@@ -14,6 +14,9 @@ const films = await listWithIds("films");
 const { messages = {} } = await section("formMessages");
 const action = site.trialFormAction;
 const demo = site.services.demo;
+// Fistron for GitHub: its pilot starts at installation, at the pilots' address
+const github = site.services.githubApp;
+const permissions = `${site.services.docs.url}/use-fistron-for-github/#permissions`;
 ---
 
 <Section id="trial" tone="indigo" contours={{ cx: 1060, ring: true }} labelledby="demo-title">
@@ -27,6 +30,22 @@ const demo = site.services.demo;
               {copy.demoCta}
             </a>
           </p>
+        )
+      }
+      {
+        github.live && copy.githubCta && (
+          <div class="github">
+            <p class="github-title">{copy.githubTitle}</p>
+            <p>{copy.githubText}</p>
+            <p class="try">
+              <a href={github.url} class="btn btn-secondary">
+                {copy.githubCta}
+              </a>
+            </p>
+            <p class="note">
+              {copy.githubPermissions} <a href={permissions}>{copy.githubPermissionsLink}</a>.
+            </p>
+          </div>
         )
       }
     </div>
@@ -157,6 +176,19 @@ const demo = site.services.demo;
   }
   .try {
     margin-top: 24px;
+  }
+  .github {
+    margin-top: 32px;
+  }
+  .github-title {
+    font-weight: 600;
+  }
+  .github .note {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  .github .note a {
+    color: var(--color-white);
   }
   @media (max-width: 900px) {
     .layout {
