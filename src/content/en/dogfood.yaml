@@ -2,8 +2,8 @@
 # mode. Source: Fistron docs/design/roadmap.md, "Dogfooding on Fistron's own
 # repositories", and fistron-core README.
 - id: failed-run
-  when: "Every failed CI run"
-  text: "A root cause analysis from the run's evidence, with a model and deterministic rules as the fallback."
+  when: "When a monitored build fails"
+  text: "Fistron checks the failed jobs at their tested revision. The analysis summary for the application, core and control plane identifies the model or rules used for each job. Our operations workflows use rules alone, so their logs stay in GitHub Actions."
 - id: pull-request
   when: "Every pull request"
   text: "A change assessment, a test plan, and the CI jobs evidence selection would have skipped, with the reason for each."
