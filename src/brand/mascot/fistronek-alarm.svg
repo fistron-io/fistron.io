@@ -70,4 +70,28 @@
 @keyframes rise{from{transform:translateY(16px)}to{transform:translateY(-4px)}}
 .sprout{animation:sprout 3s ease-in-out infinite alternate}
 @keyframes sprout{from{transform:scale(.62)}to{transform:scale(1)}}
+.pace{animation:pace 3.5s ease-in-out infinite}
+@keyframes pace{0%,100%{transform:translateX(-12px)}30%{transform:translateX(12px)}60%{transform:translateX(-12px)}}
+.stepl{animation:stepl 3.5s linear infinite}
+@keyframes stepl{0%,15%,30%,45%,60%,100%{transform:rotate(0)}7.5%,37.5%{transform:rotate(14deg)}22.5%,52.5%{transform:rotate(-14deg)}}
+.stepr{animation:stepr 3.5s linear infinite}
+@keyframes stepr{0%,15%,30%,45%,60%,100%{transform:rotate(0)}7.5%,37.5%{transform:rotate(-14deg)}22.5%,52.5%{transform:rotate(14deg)}}
+.check{animation:check 3.5s ease-in-out infinite}
+@keyframes check{0%,56%{transform:rotate(34deg)}68%,92%{transform:rotate(0)}100%{transform:rotate(34deg)}}
+.jaw{animation:jaw 3.5s ease-in-out infinite}
+@keyframes jaw{0%,100%{transform:rotate(0)}5%{transform:rotate(18deg)}11%{transform:rotate(1deg)}17%{transform:rotate(16deg)}23%{transform:rotate(0)}30%{transform:rotate(18deg)}37%{transform:rotate(1deg)}42%,99%{transform:rotate(0)}}
+.ask{animation:ask 3.5s ease-in-out infinite}
+@keyframes ask{0%{opacity:0}4%,42%{opacity:1}48%,100%{opacity:0}}
+.reply{animation:reply 3.5s ease-in-out infinite}
+@keyframes reply{0%,48%{opacity:0}53%,92%{opacity:1}97%,100%{opacity:0}}
+.listen{animation:listen 3.5s ease-in-out infinite}
+@keyframes listen{0%,46%,100%{transform:rotate(0)}54%,90%{transform:rotate(7deg)}}
+.answer{animation:answer 3.5s ease-in-out infinite}
+@keyframes answer{0%,48%,100%{transform:translateY(0)}56%{transform:translateY(-4px)}64%{transform:translateY(0)}72%{transform:translateY(-4px)}80%{transform:translateY(0)}}
+.gesture{animation:gesture 3.5s ease-in-out infinite}
+@keyframes gesture{0%,44%,100%{transform:rotate(0)}8%{transform:rotate(-24deg)}18%{transform:rotate(-6deg)}28%{transform:rotate(-26deg)}38%{transform:rotate(-4deg)}}
+.dot1{animation:dot 1s infinite}
+.dot2{animation:dot 1s .2s infinite}
+.dot3{animation:dot 1s .4s infinite}
+@keyframes dot{0%,100%{opacity:.25}50%{opacity:1}}
 </style><ellipse cx="96" cy="172" rx="62" ry="5" fill="#24305e" opacity="0.12"/><g transform="translate(-18 0)"><path d="M62 116 L20 130 L28 108 Z" fill="#1a2347" stroke="var(--crow-outline, #1b2033)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M86 151 L84 168 M102 151 L104 168 M76 168 H92 M98 168 H112" stroke="var(--crow-leg, #3a415a)" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="92" cy="118" r="36" fill="#24305e" stroke="var(--crow-outline, #1b2033)" stroke-width="3"/><path d="M108 53 L114 38 L122 51 Z" fill="#24305e" stroke="var(--crow-outline, #1b2033)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="120" cy="76" r="27" fill="#24305e" stroke="var(--crow-outline, #1b2033)" stroke-width="3"/><path d="M143 66 L174 79 L143 90 Z" fill="#4a5170" stroke="var(--crow-outline, #1b2033)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g class="blink" style="transform-origin:126px 72px"><circle cx="126" cy="72" r="9" fill="#fff"/><circle cx="133" cy="77" r="4.5" fill="#1b2033"/></g><path d="M112 62 Q124 62 137 66" stroke="var(--crow-outline, #1b2033)" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M104 104 Q82 96 54 130 Q86 138 106 122 Z" fill="#1a2347" stroke="var(--crow-outline, #1b2033)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M98 56 Q112 30 138 46 Q150 30 160 40 Q148 44 142 58 Z" fill="#fff" stroke="var(--crow-outline, #1b2033)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="162" cy="40" r="5" fill="#fff" stroke="var(--crow-outline, #1b2033)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g class="shake" style="transform-origin:166px 142px"><path d="M152 160 L147 168 M180 160 L185 168" stroke="var(--crow-outline, #1b2033)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="152" cy="118" r="7" fill="#f2c94c" stroke="var(--crow-outline, #1b2033)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="180" cy="118" r="7" fill="#f2c94c" stroke="var(--crow-outline, #1b2033)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M166 112 V120" stroke="var(--crow-outline, #1b2033)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="166" cy="142" r="22" fill="#fff" stroke="var(--crow-outline, #1b2033)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M166 142 V128 M166 142 L176 148" stroke="var(--crow-outline, #1b2033)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="166" cy="142" r="2.5" fill="#1b2033"/></g></svg>

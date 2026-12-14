@@ -40,7 +40,13 @@ export const POSES = /** @type {const} */ ([
   "grow",
   // 2026-12-02: Enjoying work, the purpose's third point
   "enjoy",
+  // 2026-12-14: talking it over with a model (wider: the model beside him)
+  "debating",
 ]);
+
+/** The poses wider than 200 by 185, by how much: a place that shows one widens by as much,
+ * so that he keeps the size of the others (debating: the model beside him). */
+export const WIDE = /** @type {const} */ ({ debating: 320 / 200 });
 
 /** The pose beside everything "In development": he hammers a checkbox not finished yet. */
 export const IN_DEVELOPMENT = "working";
