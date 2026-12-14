@@ -55,7 +55,8 @@ test("everything available now has Fištrónek with his coffee beside it", () =>
 });
 
 test("the poses are the brand's the website uses, each with its drawing copied unchanged", () => {
-  assert.equal(POSES.length, 35); // the brand's but waiting (a feature's page in the GUI), enjoy since 2026-12-02
+  // the brand's but waiting (a feature's page in the GUI); enjoy since 2026-12-02, debating since 2026-12-14
+  assert.equal(POSES.length, 36);
   const files = readdirSync(new URL("../brand/mascot/", import.meta.url))
     .filter((f) => f.endsWith(".svg"))
     .map((f) => f.replace(/^fistronek-|\.svg$/g, ""));

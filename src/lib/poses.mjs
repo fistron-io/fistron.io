@@ -40,6 +40,8 @@ export const POSES = /** @type {const} */ ([
   "grow",
   // 2026-12-02: Enjoying work, the purpose's third point
   "enjoy",
+  // 2026-12-14: talking it over with a model (wider: the model beside him)
+  "debating",
 ]);
 
 /** The pose beside everything "In development": he hammers a checkbox not finished yet. */
