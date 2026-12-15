@@ -121,6 +121,15 @@
       "pending": "Shown with Fistron's own benchmark figures, once measured."
     },
     {
+      "id": "documentation-from-code",
+      "you_do": "Change the code, then read the documentation Fistron wrote of it and choose where it goes.",
+      "fistron_does": "Fistron writes the documentation from your change or a whole area, in your repository's own documentation and style, and checks each new sentence against the code.",
+      "you_get": "Documentation in your change's own request or a draft request beside it, with what each page rests on and what the check removed.",
+      "guide": "solution-documentation-from-code",
+      "pictures": [],
+      "pending": "Shown once the demo has a documented change to show its card with."
+    },
+    {
       "id": "failed-build",
       "you_do": "Paste a failed build's link on Investigate a failed build, and answer what Fistron asks.",
       "fistron_does": "Fistron groups the failed tests by their error, folds the cascades, looks for a cause of each group and reads the history of the files it cites.",
