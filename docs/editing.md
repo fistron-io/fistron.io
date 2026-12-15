@@ -313,7 +313,8 @@ in `sections.yaml`. The detail page shows its own film. The gallery at
 Set `preview: true` on concepts until the capability becomes available.
 The player labels previews and keeps them out of the Pilot form. The form
 picks one available film at random. Positive, unique `featured` numbers
-set the homepage playlist order for available films. The homepage advances
+set the homepage playlist order. Featured previews keep their label.
+The homepage advances
 after each film ends unless the visitor disables it, pauses playback or
 requests reduced motion. The gallery waits for user input.
 

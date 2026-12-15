@@ -1,15 +1,17 @@
 # One silent illustration per solution. Previews never enter the pilot rotation.
 - id: end-to-end
   solution: end-to-end
+  featured: 4
   label: "E2E Quality Assurance"
   shows: "A duck falls through a gap between code and proof. Fištrónek checks the tests that connect them."
 - id: flaky
   solution: quality-improvement
+  featured: 1
   label: "Continuous Quality Improvement"
   shows: "Flaky rocks a test between pass and fail. Fištrónek isolates the unstable test."
-  featured: 2
 - id: cause
   solution: failed-build
+  featured: 2
   label: "Autonomous Build Analysis"
   shows: "Three builds return the same error. Fištrónek traces them to the commit that changed the login redirect."
 - id: pr-installation
@@ -19,6 +21,7 @@
   preview: true
 - id: platform-partners
   solution: platform-partners
+  featured: 5
   label: "Embedded Platform Assurance"
   shows: "A duck is surrounded by separate tools. Assurance appears alongside deployment in the provider’s platform."
   preview: true
@@ -39,7 +42,6 @@
   solution: migration-assurance
   label: "Assurance of Migration"
   shows: "Three ducks leave the old server. Only two arrive. Fištrónek catches the mismatch in a migration rehearsal."
-  featured: 3
 - id: aicode
   solution: ai-written-code
   label: "AI Code Verification"
@@ -48,7 +50,6 @@
   solution: compliance
   label: "E2E Compliance Assurance"
   shows: "Audit paperwork buries a duck. Fištrónek gathers evidence into a signed audit package."
-  featured: 4
 - id: resilience
   solution: resilience
   label: "Recovery & Resilience Assurance"
@@ -83,12 +84,11 @@
   solution: fewer-tokens
   label: "AI Token Efficiency"
   shows: "An AI model is swamped by logs. Fištrónek removes repetitive lines and sends the relevant error."
-  featured: 5
 - id: slowci
   solution: fast-feedback-loop
+  featured: 3
   label: "E2E Fast Feedback Loop"
   shows: "The final check fails after 47 minutes. Fištrónek shows how the failure could reach the team while the full suite is still running."
-  featured: 1
 - id: cyber-resilience-act
   solution: cyber-resilience-act
   label: "Cyber Resilience Act Readiness"
