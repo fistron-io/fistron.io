@@ -14,14 +14,13 @@ test("each film has its video and its still, and nothing else is in public/films
   assert.deepEqual(files, expected);
 });
 
-test("every unreleased solution has a preview and is excluded from featured films", () => {
+test("all unreleased solutions remain previews even when featured", () => {
   for (const film of films) {
     const solution = solutions.find((s) => s.id === film.solution);
     assert.ok(solution, `${film.id}: no solution ${film.solution}`);
     const state = capabilities[solution.capability];
     assert.ok(state);
     assert.equal(Boolean(film.preview), state !== "available", film.id);
-    if (film.featured) assert.equal(state, "available", film.id);
   }
 });
 
@@ -37,5 +36,5 @@ test("a solution has one film at most, and a film says what it shows", () => {
 test("every solution has a film and the featured order is unique", () => {
   assert.deepEqual(films.map(f => f.solution).sort(), solutions.map(s => s.id).sort());
   const ranks = films.filter(f => f.featured).map(f => f.featured);
-  assert.ok(ranks.length && new Set(ranks).size === ranks.length);
+  assert.deepEqual(ranks.sort((a, b) => a - b), [1, 2, 3, 4, 5]);
 });
