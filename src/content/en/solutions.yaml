@@ -399,7 +399,7 @@
   group: control
   short: "You change the code, Fistron writes its documentation. From your change or a whole area, in your repository's own documentation and style, checked against the code, and you choose where it goes after you read it."
   capability: documentation-from-code
-  stage: "Implemented: fistron document on your machine and the step in Fištrónek's chat, from your branch's change, a range, a pull or merge request or a whole directory; each new sentence checked against the code, no secret's value written, links and navigation kept right; kept for a commit onto your own request's branch or a separate draft request. Coming: Document this change on the pages that show a change."
+  stage: "Use fistron document locally or choose Document this change in Check my changes, the list of pull and merge requests or a review. Check the proposed wording and its sources before you commit or open a draft request."
   problem: "A refactoring of the CI, a new module, a project started from nothing: the code changes and its documentation stays behind. The next engineer reads the code to learn what one page would have said, and the one who knows moves on to the next change."
   gets:
     - "The documentation of your change, written from its code: what it does, how to run it, its options, variables and settings."

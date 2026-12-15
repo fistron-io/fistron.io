@@ -106,3 +106,7 @@
   solution: expand-and-grow
   label: "Engineering Capacity Growth"
   shows: "Work piles up over three ducks. Fištrónek illustrates how automation can free the same team to deliver more."
+- id: documentation-from-code
+  solution: documentation-from-code
+  label: "Documentation from your code"
+  shows: "A timeout changes from 10 to 30 seconds. Fištrónek updates the README and checks the wording against the code before you commit."
