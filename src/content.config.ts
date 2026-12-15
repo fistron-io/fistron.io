@@ -416,7 +416,7 @@ const solutions = defineCollection({
 /**
  * The ad's films (films.yaml): one story drawn in a variant for each solution it
  * shows, public/films/<id>.mp4 with its still <id>.jpg. An illustration, never
- * Fistron's GUI, of a solution the site lists as available.
+ * Fistron's GUI. Pre-release concepts are explicitly marked as previews.
  */
 const films = defineCollection({
   loader: orderedList("films"),
@@ -424,6 +424,8 @@ const films = defineCollection({
     order,
     // an id of solutions.yaml, checked when the pages are built
     solution: z.string(),
+    preview: z.boolean().default(false),
+    featured: z.number().int().positive().optional(),
     // the film's name, for its player and under it
     label: z.string(),
     // what it shows, for those who do not watch it

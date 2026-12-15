@@ -302,36 +302,34 @@ failure analysis, deployment) and playful around it:
 The drawings are sketches for the private phase; an illustrator should refine
 the characters before launch.
 
-### The ad's films
+### Solution films
 
-The ad of the brand repository (`ads/`: one story of 22 seconds without
-sound, drawn frame by frame, a variant for each solution it shows) plays
-beside the Pilot form, one variant at random on each visit, and on its
-solution's page (`src/components/Film.astro`). `src/content/en/films.yaml`
-names each variant (`id`), the solution it shows, its name and what it shows
-for those who do not watch it; the words every film has under it are
-`sections.yaml`'s `film`. A film plays by itself, muted, while half of it is
-in view, plays once and rests on its end card; under
-`prefers-reduced-motion`, and after the visitor paused it, only its controls
-play it.
+Each solution has a silent 21-second illustration. Keep the entries in
+`src/content/en/films.yaml` in display order. Each entry has a unique film
+ID, a solution ID, a label and a description for readers. Shared copy lives
+in `sections.yaml`. The detail page shows its own film. The gallery at
+`/solutions/#films` offers the whole playlist.
 
-Each variant is `public/films/<id>.mp4` with its still `<id>.jpg`, made from
-the video of the brand's release (1920×1080) for the web, 1280×720 and about
-a megabyte:
+Set `preview: true` on concepts until the capability becomes available.
+The player labels previews and keeps them out of the Pilot form. The form
+picks one available film at random. Positive, unique `featured` numbers
+set the homepage playlist order for available films. The homepage advances
+after each film ends unless the visitor disables it, pauses playback or
+requests reduced motion. The gallery waits for user input.
+
+Keep a film and its poster together in `public/films/`. For a Full HD
+master from the brand repository, prepare the smaller web assets as follows:
 
 ```sh
-ffmpeg -i fistron-ad-B1-flaky-16x9.mp4 -an -map_metadata -1 \
+ffmpeg -i master.mp4 -an -map_metadata -1 \
   -vf scale=1280:720:flags=lanczos -c:v libx264 -preset veryfast -crf 26 \
   -pix_fmt yuv420p -profile:v high -movflags +faststart public/films/flaky.mp4
-ffmpeg -ss 15.6 -i fistron-ad-B1-flaky-16x9.mp4 -frames:v 1 \
+ffmpeg -ss 9.87 -i master.mp4 -frames:v 1 \
   -vf scale=1280:720:flags=lanczos -q:v 4 public/films/flaky.jpg
 ```
 
-The still is the finding at 15.6 seconds. A film shows only a solution the
-site lists as available, and a solution has one film at most
-(`src/lib/films.test.mjs`); a film is an illustration and says so under it,
-never a picture of Fistron's GUI. The films run the Worker for Safari's
-ranges of bytes ([Hosting](hosting.md#the-forms-worker)).
+The Worker handles byte ranges for Safari ([Hosting](hosting.md#the-forms-worker)).
+Run `npm run check` to validate the catalogue, assets and feature availability.
 
 ## Services on other hosts
 
