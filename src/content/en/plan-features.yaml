@@ -14,7 +14,7 @@
 - id: repair
   title: "The repair of tests that work badly"
 - id: authoring
-  title: "New tests for the test plan's gaps, and from a confirmed Happy Path Story"
+  title: "New tests for the test plan's gaps, and from a confirmed Happy Path Story; documentation written from your code"
 - id: triage-chain
   title: "What follows a new failure's triage by your project's rules: its investigation and its fix, the request prepared for you to send"
 - id: release-schedule
