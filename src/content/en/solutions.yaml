@@ -393,6 +393,25 @@
   questions: [model-cost, sovereignty]
   related: [trust]
   see: [sovereignty, expand-and-grow]
+- id: documentation-from-code
+  title: "Documentation from your code"
+  for: "For developers and QE engineers who change code faster than they document it"
+  group: control
+  short: "You change the code, Fistron writes its documentation. From your change or a whole area, in your repository's own documentation and style, checked against the code, and you choose where it goes after you read it."
+  capability: documentation-from-code
+  stage: "Implemented: fistron document on your machine and the step in Fištrónek's chat, from your branch's change, a range, a pull or merge request or a whole directory; each new sentence checked against the code, no secret's value written, links and navigation kept right; kept for a commit onto your own request's branch or a separate draft request. Coming: Document this change on the pages that show a change."
+  problem: "A refactoring of the CI, a new module, a project started from nothing: the code changes and its documentation stays behind. The next engineer reads the code to learn what one page would have said, and the one who knows moves on to the next change."
+  gets:
+    - "The documentation of your change, written from its code: what it does, how to run it, its options, variables and settings."
+    - "In your repository's documentation: MkDocs, Sphinx, Antora, Docusaurus, or plain Markdown, AsciiDoc and reStructuredText, in its own style."
+    - "The documents your change touches updated first, a new page only where none fits, a whole directory documented when it has nothing yet."
+    - "Checked before you read it: each new sentence against the code, and what the code does not support removed and named."
+    - "No secret copied: a password, a token or a key is written as its name, never its value."
+    - "You choose where it goes: a commit in your change's own request, or a draft request beside it; nothing is written before you read it."
+    - "Your models and data policy, air-gapped ones included, with the cost said before it runs."
+  questions: [model-cost, sovereignty]
+  related: [trust]
+  see: [become-a-developer, developer-assistant, code-review-rules]
 - id: fast-feedback-loop
   title: "Fast Feedback Loop"
   for: "For teams whose full suite runs for hours"
