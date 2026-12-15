@@ -1,12 +1,4 @@
 ---
-/**
- * The ad's film (films.yaml, public/films/): its player, its name and what it
- * shows under it. Of several films one plays, chosen at random on each visit
- * (without JavaScript the first). A film plays by itself, muted, while at
- * least half of it is in view, waits while it is not, plays once and rests on
- * its end card; never for a visitor who asks for less motion, and not again
- * after they paused it: its controls are theirs.
- */
 import { listWithIds, section } from "../lib/content";
 
 interface Film {
@@ -14,107 +6,149 @@ interface Film {
   solution: string;
   label: string;
   shows: string;
+  preview: boolean;
 }
 interface Props {
   films: Film[];
-  // a link to the solution each shows (beside the Pilot form)
   linked?: boolean;
   tone?: "light" | "dark";
+  mode?: "slides" | "gallery" | "single";
 }
-
-const { films, linked = false, tone = "light" } = Astro.props;
+const { films, linked = false, tone = "light", mode = "single" } = Astro.props;
 const copy = await section("film");
+const gallery = await section("filmGallery");
 const solutions = await listWithIds("solutions");
 const shown = films.map((film) => {
   const solution = solutions.find((s) => s.id === film.solution);
-  if (!solution) throw new Error(`films.yaml ${film.id}: no solution "${film.solution}" in solutions.yaml`);
-  if (solution.status !== "available")
-    throw new Error(`films.yaml ${film.id}: "${film.solution}" is not available, and a film shows only what is`);
+  if (!solution || (solution.status !== "available") !== film.preview)
+    throw new Error("Check preview status for " + film.solution);
   return { ...film, solution };
 });
 ---
-
-<div class:list={["films", tone]} data-films>
-  {
-    shown.map((film, index) => (
-      <figure class="film" data-film hidden={index > 0}>
-        <video
-          src={`/films/${film.id}.mp4`}
-          poster={`/films/${film.id}.jpg`}
-          width="1280"
-          height="720"
-          muted
-          playsinline
-          controls
-          preload="none"
-          aria-label={film.label}
-        >
-          <a href={`/films/${film.id}.mp4`}>{film.label} (MP4)</a>
-        </video>
-        <figcaption>
-          <strong>{film.label}.</strong> {copy.caption}
-          {linked && (
-            <>
-              {" "}
-              <a href={`/solutions/${film.solution.id}/`}>
-                {copy.linkLabel}: {film.solution.title}
-              </a>
-            </>
-          )}
-        </figcaption>
-        <details>
-          <summary>{copy.title}</summary>
-          <p>{film.shows}</p>
-        </details>
-      </figure>
-    ))
-  }
+<div class:list={["films", tone, mode]} data-films={mode}>
+  <div class="stage">
+    <div class="player">
+      <video src={`/films/${shown[0].id}.mp4`} poster={`/films/${shown[0].id}.jpg`}
+        width="1280" height="720" muted playsinline controls preload="none" aria-label={shown[0].label}>
+        <a href={`/films/${shown[0].id}.mp4`}>{shown[0].label} (MP4)</a>
+      </video>
+    </div>
+    {mode !== "single" && (
+      <div class="controls" hidden>
+        <button type="button" data-step="-1" aria-label={gallery.primaryCta}>←</button>
+        <span data-count></span>
+        <button type="button" data-step="1" aria-label={gallery.secondaryCta}>→</button>
+        <label><input type="checkbox" /> {gallery.note}</label>
+      </div>
+    )}
+    <div aria-live="polite">
+      {shown.map((film, index) => (
+        <div data-film={film.id} hidden={index !== 0}>
+          <div class="caption">
+            {film.preview && <strong>{gallery.caption} · </strong>}
+            <strong>{film.label}.</strong> {copy.caption}
+            {linked && <a href={`/solutions/${film.solution.id}/`}>{copy.linkLabel} →</a>}
+          </div>
+          <details>
+            <summary>{copy.title}</summary>
+            <p>{film.shows}</p>
+          </details>
+        </div>
+      ))}
+    </div>
+  </div>
+  {mode !== "single" && (
+    <div class="playlist" role="group" aria-label={gallery.title}>
+      {shown.map((film,i) => (
+        <a href={`/films/${film.id}.mp4`} data-select={i} aria-current={i===0?"true":"false"}>
+          <img src={`/films/${film.id}.jpg`} alt="" loading="lazy" width="160" height="90" />
+          <span>{film.preview && <small>{gallery.caption}</small>}{film.label}</span>
+        </a>
+      ))}
+    </div>
+  )}
 </div>
-
 <script>
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  // of several films one, at random on each visit
   for (const group of document.querySelectorAll<HTMLElement>("[data-films]")) {
-    const figures = [...group.querySelectorAll<HTMLElement>("[data-film]")];
-    const chosen = Math.floor(Math.random() * figures.length);
-    figures.forEach((figure, index) => {
-      figure.hidden = index !== chosen;
-    });
-  }
-  // paused by the visitor: it waits for them; a pause of ours under way
-  const held = new WeakSet<HTMLVideoElement>();
-  const ours = new WeakSet<HTMLVideoElement>();
-  const watcher = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        const video = entry.target as HTMLVideoElement;
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-          if (!still.matches && !held.has(video) && !video.ended) video.play().catch(() => undefined);
-        } else if (!video.paused) {
-          ours.add(video);
-          video.pause();
-        }
-      }
-    },
-    { threshold: [0, 0.5] },
-  );
-  for (const video of document.querySelectorAll<HTMLVideoElement>("[data-film]:not([hidden]) video")) {
+    const video = group.querySelector("video")!;
+    const items = [...group.querySelectorAll<HTMLElement>("[data-film]")];
+    const links = [...group.querySelectorAll<HTMLAnchorElement>("[data-select]")];
+    const controls = group.querySelector<HTMLElement>(".controls");
+    const auto = group.querySelector<HTMLInputElement>("input");
+    const slides = group.dataset.films === "slides";
+    let active = 0, visible = false, held = false;
+    const play = () => video.play().catch(() => undefined);
+    const choose = (index: number, start = true) => {
+      active = (index + items.length) % items.length;
+      const item = items[active];
+      items.forEach((it,i) => { it.hidden = i !== active; });
+      links.forEach((link,i) => link.setAttribute("aria-current",String(i === active)));
+      if (controls) controls.querySelector("[data-count]")!.textContent = (active+1)+" / "+items.length;
+      video.poster = "/films/" + item.dataset.film + ".jpg";
+      video.src = "/films/" + item.dataset.film + ".mp4";
+      video.setAttribute("aria-label",item.querySelector(".caption strong:last-of-type")!.textContent!);
+      held = false;
+      if (start) play();
+    };
+    if (controls && auto) {
+      controls.hidden = false;
+      auto.checked = slides && !still.matches;
+      for (const button of controls.querySelectorAll<HTMLButtonElement>("button"))
+        button.onclick = () => choose(active + Number(button.dataset.step));
+      links.forEach((link,i) => {
+        link.onclick = (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          choose(i);
+        };
+      });
+      video.addEventListener("ended", () => {
+        if (!auto.checked || !visible) return;
+        if (active === items.length - 1) { auto.checked = false; return; }
+        choose(active + 1);
+        const next = links[active], list = next.parentElement!;
+        list.scrollTop = next.offsetTop - links[0].offsetTop;
+      });
+    }
+    choose(links.length ? 0 : Math.floor(Math.random() * items.length), false);
     video.muted = true;
     video.addEventListener("pause", () => {
-      if (ours.has(video)) ours.delete(video);
-      else if (!video.ended) held.add(video);
+      if (visible && !video.ended && video.readyState > 0) held = true;
     });
-    video.addEventListener("play", () => held.delete(video));
+    video.addEventListener("play", () => { held = false; });
+    const watcher = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+      if (!visible) video.pause();
+      else if (!still.matches && !held && !video.ended && group.dataset.films !== "gallery") play();
+    }, { threshold: [0,0.5] });
     watcher.observe(video);
+    still.addEventListener("change", () => {
+      if (still.matches) { video.pause(); if (auto) auto.checked = false; }
+    });
   }
 </script>
-
 <style>
-  .film {
-    margin: 0;
-  }
-  .film[hidden] {
-    display: none;
+  .films:not(.single) { display:grid;grid-template-columns:minmax(0, 1.85fr) minmax(280px, 1fr);gap:24px; }
+  .stage { min-width:0; }
+  .playlist { display:flex; flex-direction:column; gap:6px; max-height:min(480px, 42vw); overflow:auto; padding:4px; }
+  .playlist a { display:flex;gap:14px;align-items:center;text-decoration:none;padding:9px;border:2px solid transparent;
+    border-radius:var(--radius-card);color:var(--color-ink);font-weight:600;line-height:1.25;font-size:.95rem; }
+  .playlist a[aria-current="true"], .playlist a:hover { background:var(--color-indigo-tint); }
+  .playlist a[aria-current="true"] { border-color:var(--color-indigo); }
+  .playlist img { width:32%;max-width:122px;height:auto;aspect-ratio:16/9;border-radius:var(--radius-sm); }
+  small { display:block;color:var(--color-muted);font-weight:400; }
+  .controls:not([hidden]) { display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:.9rem; }
+  .controls label { display:flex;align-items:center;gap:8px;cursor:pointer;margin-left:auto; }
+  .controls input { width:18px;height:18px;accent-color:var(--color-indigo); }
+  .controls button { width:44px;height:44px;border-radius:50%;background:var(--color-indigo-tint);border:1px solid var(--color-line);
+    color:var(--color-indigo);cursor:pointer;font-size:1.35rem; }
+  .controls button:hover { border-color:currentColor; }
+  .caption a { display:inline-block;margin-left:6px; }
+  @media(max-width:820px) {
+    .films:not(.single) { grid-template-columns: minmax(0,1fr);gap:12px; }
+    .playlist { max-height:250px; }
+    .controls label { margin-left:0; }
   }
   video {
     display: block;
@@ -124,12 +158,12 @@ const shown = films.map((film) => {
     border-radius: var(--radius-card);
     background: var(--color-night-deep);
   }
-  figcaption {
+  .caption {
     margin-top: 12px;
     font-size: 0.875rem;
     color: var(--color-muted);
   }
-  figcaption strong {
+  .caption strong {
     font-weight: 600;
     color: var(--color-ink);
   }
@@ -146,11 +180,11 @@ const shown = films.map((film) => {
     margin-top: 8px;
     color: var(--color-muted);
   }
-  .dark figcaption,
+  .dark .caption,
   .dark details p {
     color: var(--color-on-dark-muted);
   }
-  .dark figcaption strong,
+  .dark .caption strong,
   .dark summary {
     color: var(--color-on-dark);
   }

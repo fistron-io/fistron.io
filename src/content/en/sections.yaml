@@ -210,9 +210,17 @@ demo:
 
 # The ad's films (films.yaml): beside the Pilot form one at random, on a
 # solution's page its own; the words every film has under it
+filmGallery:
+  title: "See Fistron at work"
+  intro: "Pick a problem to see how Fistron tackles it in 21 seconds."
+  linkLabel: "Browse all films"
+  primaryCta: "Previous film"
+  secondaryCta: "Next film"
+  note: "Play next automatically"
+  caption: "Preview"
 film:
   title: "What the film shows"
-  caption: "Drawn as an illustration, 22 seconds without sound."
+  caption: "Silent illustration · 21 seconds."
   linkLabel: "The solution it shows"
 
 contactPage:

@@ -10,7 +10,7 @@ import Film from "../components/Film.astro";
 
 const copy = await section("demo");
 // the ad beside the form: one of its films, at random on each visit
-const films = await listWithIds("films");
+const films = (await listWithIds("films")).filter((film) => !film.preview);
 const { messages = {} } = await section("formMessages");
 const action = site.trialFormAction;
 const demo = site.services.demo;

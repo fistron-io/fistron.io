@@ -1,24 +1,108 @@
-# The ad (the brand repository's ads/): one story, drawn frame by frame, in a
-# variant for each solution it shows. Each plays from public/films/<id>.mp4
-# with its still public/films/<id>.jpg: beside the Pilot form one of them at
-# random on each visit, and on its solution's page its own. A film is an
-# illustration, never Fistron's GUI, and shows only a solution this site lists
-# as available (the brand's ads/README.md, What the ad may say). `solution` is
-# an id of solutions.yaml, checked when the pages are built; `shows` is what
-# the film shows, for those who do not watch it.
+# One silent illustration per solution. Previews never enter the pilot rotation.
+- id: end-to-end
+  solution: end-to-end
+  label: "E2E Quality Assurance"
+  shows: "A duck falls through a gap between code and proof. Fištrónek checks the tests that connect them."
 - id: flaky
   solution: quality-improvement
-  label: "A flaky test, found and quarantined"
-  shows: "At 03:07 a build fails, and fails again on each retry; at 05:40 the tired engineer reads: \"You didn't become an engineer for this, did you?\" Fištrónek flies in through the window and finds the root cause: test_checkout is flaky, it failed 3 of its last 5 runs and no code changed. He takes it to quarantine, and the next build passes. At 10:30 the engineer works with headphones on, happy. The end card: Elevate your potential. Start your pilot, fistron.io."
+  label: "Continuous Quality Improvement"
+  shows: "Flaky rocks a test between pass and fail. Fištrónek isolates the unstable test."
+  featured: 2
 - id: cause
   solution: failed-build
-  label: "The cause of a failed build, found"
-  shows: "At 03:07 a build fails with the same error as the two before it; at 05:40 the tired engineer reads: \"You didn't become an engineer for this, did you?\" Fištrónek flies in through the window and finds the root cause, and why: commit 3f9c2a1 changed the login redirect, at tests/test_login.py line 42. At 10:30 the engineer works with headphones on, happy. The end card: Elevate your potential. Start your pilot, fistron.io."
+  label: "Autonomous Build Analysis"
+  shows: "Three builds return the same error. Fištrónek traces them to the commit that changed the login redirect."
+- id: pr-installation
+  solution: pr-installation
+  label: "PR & MR Installation Testing"
+  shows: "CI passes but the package will not install. Fištrónek checks installation and upgrade on the pull request."
+  preview: true
+- id: platform-partners
+  solution: platform-partners
+  label: "Embedded Platform Assurance"
+  shows: "A duck is surrounded by separate tools. Assurance appears alongside deployment in the provider’s platform."
+  preview: true
+- id: manual-verification
+  solution: manual-verification
+  label: "Manual Quality Verification"
+  shows: "A duck keeps clicking the same button. Fištrónek records the checks against a ticket so they can be repeated."
+- id: happy-path-story
+  solution: happy-path-story
+  label: "Happy Path Story"
+  shows: "A duck gets stuck between cart and order. The test story includes the missing payment step."
+  preview: true
+- id: continuous-verification
+  solution: continuous-verification
+  label: "Distributed Continuous Verification"
+  shows: "A build works locally but fails for a customer. Checks in customer staging environments produce signed evidence."
+- id: migration-assurance
+  solution: migration-assurance
+  label: "Assurance of Migration"
+  shows: "Three ducks leave the old server. Only two arrive. Fištrónek catches the mismatch in a migration rehearsal."
+  featured: 3
 - id: aicode
   solution: ai-written-code
-  label: "Code written by AI, its broken rule caught before the merge"
-  shows: "At 03:07 a huge pull request written by AI is approved unread, with TLS verification turned off; at 05:40 the tired engineer reads: \"You didn't become an engineer for this, did you?\" Fištrónek flies in through the window and reviews it by the team's rule 7, never turn off TLS verification: verify=False in client/http.py, line 211, written by AI. The line is fixed and the pull request is ready for review, before the merge. At 10:30 the engineer works with headphones on, happy. The end card: Elevate your potential. Start your pilot, fistron.io."
+  label: "AI Code Verification"
+  shows: "A duck approves thousands of lines in seconds. Fištrónek spots disabled certificate verification in the AI-generated code."
+- id: compliance
+  solution: compliance
+  label: "E2E Compliance Assurance"
+  shows: "Audit paperwork buries a duck. Fištrónek gathers evidence into a signed audit package."
+  featured: 4
+- id: resilience
+  solution: resilience
+  label: "Recovery & Resilience Assurance"
+  shows: "The backup succeeded. Can the duck be restored in time? Fištrónek times a recovery drill."
+  preview: true
+- id: supplier-acceptance
+  solution: supplier-acceptance
+  label: "Supplier Acceptance"
+  shows: "A delivery arrives without proof. Fištrónek checks the test results and supporting evidence before acceptance."
+  preview: true
+- id: sovereignty
+  solution: sovereignty
+  label: "Data & AI Sovereignty"
+  shows: "Code and logs head towards an external model. Fištrónek shows how to keep processing inside the team’s network."
+- id: developer-assistant
+  solution: developer-assistant
+  label: "Coding Assistant Integration"
+  shows: "An assistant guesses why CI failed. A log entry shows the login timed out."
+- id: code-review-rules
+  solution: code-review-rules
+  label: "Rule-Based Code Review"
+  shows: "Three developers name a function three ways. Fištrónek reviews the change against the team’s naming rule."
+- id: become-a-developer
+  solution: become-a-developer
+  label: "Developer Coaching"
+  shows: "An engineer is puzzled by AI-generated code. Fištrónek connects a changed line to the test that covers it."
+- id: measurable-quality
+  solution: measurable-quality
+  label: "Measurable Quality & Velocity"
+  shows: "Two spinning dials tell the engineer little. Fištrónek compares quality, time and cost with a baseline."
+- id: fewer-tokens
+  solution: fewer-tokens
+  label: "AI Token Efficiency"
+  shows: "An AI model is swamped by logs. Fištrónek removes repetitive lines and sends the relevant error."
+  featured: 5
 - id: slowci
   solution: fast-feedback-loop
-  label: "A slow pipeline, its fast tests first"
-  shows: "At 03:07 a pipeline runs 47 minutes and fails at its very last test; at 05:40 the tired engineer reads: \"You didn't become an engineer for this, did you?\" Fištrónek flies in through the window and finds why the feedback is slow: the slow tests run first. He proposes, as a pull request, the fast tests first and the full suite later. At 10:30 the engineer works with headphones on, happy. The end card: Elevate your potential. Start your pilot, fistron.io."
+  label: "E2E Fast Feedback Loop"
+  shows: "The final check fails after 47 minutes. Fištrónek shows how the failure could reach the team while the full suite is still running."
+  featured: 1
+- id: cyber-resilience-act
+  solution: cyber-resilience-act
+  label: "Cyber Resilience Act Readiness"
+  shows: "A release reaches a barrier. Fištrónek gathers a software bill of materials, issue records and root causes for review."
+  preview: true
+- id: agile-transformation
+  solution: agile-transformation
+  label: "Agile Transformation"
+  shows: "A duck runs in circles through another sprint. Fištrónek maps steps from the current state to the team’s goal."
+- id: release-validation-report
+  solution: release-validation-report
+  label: "Autonomous Release Reporting"
+  shows: "An epic, issues and CI results spin around a duck. Fištrónek links release report claims to their evidence."
+- id: expand-and-grow
+  solution: expand-and-grow
+  label: "Engineering Capacity Growth"
+  shows: "Work piles up over three ducks. Fištrónek illustrates how automation can free the same team to deliver more."

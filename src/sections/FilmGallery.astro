@@ -1,0 +1,26 @@
+---
+import Section from "../components/Section.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Film from "../components/Film.astro";
+import { section, listWithIds } from "../lib/content";
+
+interface Props { featured?: boolean }
+const { featured = false } = Astro.props;
+const copy = await section("filmGallery");
+const all = await listWithIds("films");
+const films = featured
+  ? all.filter((film) => film.featured).sort((a,b) => a.featured! - b.featured!)
+  : all;
+---
+<Section id="films" tone="mist" labelledby="films-title">
+  <SectionHeading id="films-title" title={copy.title} intro={copy.intro}>
+    {featured && <a href="/solutions/#films">{copy.linkLabel} →</a>}
+  </SectionHeading>
+  <div class="gallery">
+    <Film films={films} linked mode={featured ? "slides" : "gallery"} />
+  </div>
+</Section>
+<style>
+  .gallery { margin-top: 24px; }
+  a { color: var(--color-indigo); font-weight: 600; }
+</style>
