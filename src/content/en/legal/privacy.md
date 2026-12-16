@@ -44,11 +44,11 @@ We do not use your data for automated decisions that have legal or similarly sig
 
 ## 4. Cookies and browser storage
 
-Our websites set no cookies and load no analytics, advertising or tracking scripts, and they make no requests to third parties. Our forms set no cookies either: the check that a person sends them runs in your browser without one.
+Our websites set no cookies and load no analytics, advertising or tracking scripts, and only the checkout page requests third-party resources. Our forms set no cookies either: the check that a person sends them runs in your browser without one.
 
 We keep one value in your browser's local storage, only when you choose it: the colour theme. It stays in your browser and is not sent to us. You can delete it in your browser at any time.
 
-The payment page loads the checkout of our payment partner, which may use its own cookies as described in its privacy notice.
+Only [the checkout page](https://fistron.io/checkout/) loads Paddle.js to take payment. Paddle may use its own cookies as described in [its privacy notice](https://www.paddle.com/legal/privacy).
 
 ## 5. Who receives your data
 
