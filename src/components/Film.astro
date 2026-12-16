@@ -8,6 +8,7 @@ interface Film {
   label: string;
   shows: string;
   preview: boolean;
+  seconds: number;
 }
 interface Props {
   films: Film[];
@@ -61,7 +62,7 @@ const filtered = mode === "gallery" && everyone && audiences.length > 1;
         <div data-film={film.id} data-audience={film.audience} hidden={index !== 0}>
           <div class="caption">
             {film.preview && <strong>{gallery.caption} · </strong>}
-            <strong>{film.label}.</strong> {copy.caption}
+            <strong>{film.label}.</strong> {copy.caption?.replace("{seconds}", String(film.seconds))}
             {linked && <a href={`/solutions/${film.solution.id}/`}>{copy.linkLabel} →</a>}
           </div>
           <details>

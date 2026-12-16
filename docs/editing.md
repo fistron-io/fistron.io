@@ -305,7 +305,9 @@ the characters before launch.
 
 ### Solution films
 
-Each solution has a silent 21-second illustration. Keep the entries in
+Each solution has a silent illustration of 21 seconds; a film of another
+length says it in `seconds` (`shift-left`: 35), and its caption says the
+film's own length. Keep the entries in
 `src/content/en/films.yaml` in display order. Each entry has a unique film
 ID, a solution ID, an audience, a label and a description for readers.
 Shared copy lives in `sections.yaml`. The detail page shows its own film.

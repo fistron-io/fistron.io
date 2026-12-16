@@ -1,6 +1,7 @@
 # One silent illustration per solution, in display order; code-review-rules has two, and its
 # page shows the first. Previews never enter the pilot rotation. audience: the playlist the
-# gallery's filter puts a film in (the brand repository's ads/audiences.json).
+# gallery's filter puts a film in (the brand repository's ads/audiences.json). seconds: a
+# film's length where it is not the usual 21.
 - id: end-to-end
   solution: end-to-end
   audience: management
@@ -31,7 +32,8 @@
   label: "Shift-left"
   shows: "Fištrónek moves code review, targeted tests and installation to the pull request, then turns repeated feedback into a proposed rule."
   # when each step of the solution is on screen, in seconds (the brand repository's shift-left.json)
-  steps: [[5, 6.8], [6.8, 8.6], [8.6, 10.4], [10.4, 12.2], [12.2, 14]]
+  steps: [[7, 11], [11, 15], [15, 19], [19, 23], [23, 27]]
+  seconds: 35
 - id: platform-partners
   solution: platform-partners
   audience: management

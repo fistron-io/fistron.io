@@ -61,5 +61,6 @@ test("a film that shows its solution's steps says when each is on screen, in ord
     const times = film.steps.flat();
     assert.deepEqual(times, [...times].sort((a, b) => a - b), film.id);
     assert.ok(film.steps.every(([start, end]) => start < end), film.id);
+    assert.ok(times.at(-1) <= (film.seconds ?? 21), film.id);
   }
 });
