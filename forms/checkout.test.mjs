@@ -13,8 +13,9 @@ test("only /checkout/ allows the Paddle script and frames", async () => {
   const page = await worker.fetch(new Request(url), {
     ASSETS: { fetch: () => new Response("html", { headers: { "Content-Security-Policy": "default-src 'self'" } }) },
   });
-  assert.match(page.headers.get("content-security-policy"), /script-src 'self' https:\/\/cdn.paddle.com;/);
-  assert.match(page.headers.get("content-security-policy"), /sandbox-buy.paddle.com/);
+  const policy = page.headers.get("content-security-policy").split("; ");
+  assert.ok(policy.includes("script-src 'self' https://cdn.paddle.com"));
+  assert.ok(policy.includes("frame-src https://buy.paddle.com https://sandbox-buy.paddle.com"));
   assert.equal(page.headers.get("cache-control"), "no-store");
   assert.equal(page.headers.get("referrer-policy"), "no-referrer");
   assert.equal(page.headers.get("set-cookie"), null);
