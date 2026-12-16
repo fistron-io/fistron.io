@@ -107,6 +107,81 @@
   questions: [pr-installation]
   related: [ci]
   see: [happy-path-story, code-review-rules, fast-feedback-loop, migration-assurance]
+- id: shift-left
+  title: "Shift Left"
+  for: "For teams told to shift left, and left alone with how"
+  group: quality
+  short: "Shift-left is easy to say, hard to do. This is how: five concrete steps that find a problem before the merge instead of the day after, each a Fistron feature with its own page and its own state."
+  capability: shift-left
+  stage: "A signpost: the steps are Fistron's features, each with its own state on its page. The review by your team's rules, the Fast Feedback Loop and tests in your repository's conventions are implemented and being validated. The installation of each pull request is in development. Your team's rules given to the coding assistant before it writes are a preview: built, not yet tested with a team. No speed-up is claimed until your own CI shows it."
+  problem: "Everyone agrees that a problem found before the merge costs less than one found the day after. Then the slide ends. Which checks move earlier, who runs them, and how do you know it worked? Teams wrestle with it for quarters: the full suite still runs at night, reviewers still write the same comments by hand, and the installer still breaks after the merge."
+  gets:
+    - "Five concrete steps, in the order most teams can take them. No step needs the others."
+    - "Each step a feature you can open today, with its own page and its state said plainly."
+    - "Checks on the pull request itself, before a person spends time on it."
+    - "Every change of your tests or your CI proposed as a pull or merge request: a person merges it, your own CI runs it."
+    - "How you know it worked: the wait for the first failure, measured from your own CI history."
+  steps:
+    - step: "Review each pull request by your team's rules"
+      does: "The change is checked against the rules your team reviews by, with tools, evidence and a model, and your branch by the same rules in your coding assistant before the pull request. Implemented and being validated. A preview: the rules given to the assistant before it writes {status:assistant-rules}."
+      links:
+        - {label: "Control your code and MR/PR review by your team's rules", href: "/solutions/code-review-rules/"}
+        - {label: "Control your coding assistant with Fistron", href: "/solutions/developer-assistant/"}
+    - step: "Run first the tests the change needs"
+      does: "Fistron proposes which tests run on every change and which later, and picks the tests the changed code needs. Implemented and being validated; the selection runs in shadow mode."
+      links:
+        - {label: "Fast Feedback Loop", href: "/solutions/fast-feedback-loop/"}
+    - step: "Add the missing tests in your repository's conventions"
+      does: "A missing test is composed from your suite's own steps, fixtures and helpers and proposed as a pull or merge request. Implemented and being validated."
+      links:
+        - {label: "Quality improvement", href: "/solutions/quality-improvement/"}
+    - step: "Install each pull request"
+      does: "The request's build is installed the way your users install it, upgraded from the last release and tested, before the merge {status:pr-installation}."
+      links:
+        - {label: "Quality for your PR/MR", href: "/solutions/pr-installation/"}
+    - step: "Turn repeated review comments into a rule"
+      does: "A comment your reviewers write again and again is proposed as a rule of the team; a person confirms it, and the next pull request is checked by it. Implemented and being validated."
+      links:
+        - {label: "Control your code and MR/PR review by your team's rules", href: "/solutions/code-review-rules/"}
+  # the plan of shifting left, as Fistron's data has it (src/fistron/shift_left, ADR 0233)
+  plan:
+    title: "The plan: what shifting left involves"
+    intro: "Six stages in their order, for the people who do it and for the manager who hands it on. Take the stages you need. In Fistron your own plan adds who owns each stage, its success criterion and date, and your team's effort as an estimate."
+    stages:
+      - stage: "Measure where your defects are found"
+        involves: "Fistron reads the last weeks of your CI and the reviews of your pull requests and counts where each defect was found: in the review, on the pull request, after the merge, in the nightly run or at the release."
+        needs: "An agent that reads your CI and your repositories; four weeks of CI history, or 30 failures."
+        waits: "Nothing."
+        told: "A baseline that rests on enough failures to compare with."
+      - stage: "Review and checks before the merge"
+        involves: "Every pull request is reviewed by the rules your team reviews by, with tools, evidence and a model, before a person spends time on it. An engineer can have the branch reviewed in the coding assistant first."
+        needs: "Your team's rules in the repository, or the default pack; a model for the review, or the rules alone."
+        waits: "Nothing."
+        told: "The share of defects found in the review."
+      - stage: "Tests run earlier"
+        involves: "Fistron proposes which tests run on every change and which later, picks the tests the changed code needs, and proposes the change of your CI as a pull or merge request. Your CI runs them."
+        needs: "The CI history; the Fast Feedback Loop in your plan."
+        waits: "Stage 1."
+        told: "The wait for the first failure."
+      - stage: "Tests one level down"
+        involves: "End-to-end scenarios that only call the API are proposed as API tests, and missing tests are written in your repository's conventions. Your engineers review and merge each."
+        needs: "The map of your end-to-end suite; the CI history."
+        waits: "Stage 1."
+        told: "The scenarios that now run as API tests on the pull request."
+      - stage: "Installation and requirements earlier"
+        involves: "The build of a pull request is installed the way your users install it, upgraded from the last release and tested {status:pr-installation}. The story of a feature is confirmed by its developer before the code is reviewed {status:happy-path-story}."
+        needs: "A test or staging target, never production; the pipeline or the agent that installs."
+        waits: "Nothing."
+        told: "The installation and upgrade failures found on the pull request."
+      - stage: "Review the effect and its cost"
+        involves: "Once a month the team reads where defects are found now against the baseline, what the pull request's checks and the CI minutes cost, and decides the next stage."
+        needs: "One of the stages before it on."
+        waits: "One of stages 2 to 5."
+        told: "The share of defects found before the merge, beside the time of a pull request's checks."
+    note: "In Fistron, a page of your project keeps your own plan and measures each stage {status:shift-left-page}."
+  questions: [review-rules, feedback-loop, pr-installation]
+  related: [ci]
+  see: [code-review-rules, fast-feedback-loop, pr-installation]
 - id: platform-partners
   title: "Quality for your platform's customers"
   for: "For PaaS and SaaS providers"
@@ -291,7 +366,7 @@
     - "A review of your branch before you open the pull request: the evidence the change needs, what is missing, tests that don't check what changed."
     - "Your feature's steps checked against the suite: undefined or ambiguous steps, a feature outside every run set, a step without an assertion."
     - "Search the plan for a missing test, choose a project repository or a fork offered by its agent, and check its permissions. Review the patch against the selected suite branch before publishing it."
-    - "Your team's review rules given to the assistant before it writes, and its branch reviewed before the pull request."
+    - "Your branch reviewed by your team's rules before the pull request; as a preview, the rules given to the assistant before it writes {status:assistant-rules}."
     - "Draft fixes, proposed tests, test repairs, CI setup and compliance remediation follow your repository's branch naming template. Testing setup shows which merged requests and CI rules support a proposed template. Before saving a template, Repository settings checks both the proposed name and its first collision alternative against repository rules. It checks GitHub workflow triggers and GitLab branch-push rules for both verification names. On GitHub it reads the selected workflow and checks that Fistron can dispatch it without supplying inputs and receive its result. For a compatible GitHub action, review the exact workflow diff for a custom branch name before opening its draft pull request. Fistron checks the creating run’s record before publishing a custom branch’s verdict. Preview the source branch before confirming a proposed test, sending a fix from chat or opening the CI setup request. CI verdicts preserve the verification branch for inspection. Open the run number to see each verification attempt, the branch and commit the code host acknowledged, and any reason the workflow needs attention. If a workflow request fails, you can see which step it reached. Each CI attempt keeps its own report. On GitLab the verification commit and report identify the pipeline and the job that created the branch. Each new verification records its exact branch, including a collision suffix. If a concurrent push takes the branch during automatic verification, Fistron retries with an available name once GitHub or GitLab confirms the collision. Fistron checks the GitHub workflow or GitLab push pipeline against that branch and commit even if the naming template changes."
     - "Before you approve paid project work in chat, the card shows the model and payer for each eligible agent and a cost range when comparable priced runs are available."
     - "The same tools for any assistant that speaks MCP; answers cite the reports they come from, and your data classes and model policy apply."
@@ -306,7 +381,7 @@
   ci: true
   short: "Every pull or merge request reviewed against Google's code review practices, your own rules, or both, and you choose what the review does: the code explained, the AI review, your conventions. Tools and evidence check what they can; a model judges only the rest, and blocks only if you allow it."
   capability: code-review-rules
-  stage: "Implemented and being validated: the review of pull and merge requests with Fistron's findings and an AI review; the review rules with Google's practices as the default pack, the language packs for Python, Go and Java, the evidence rules, the model's rules, the same rules in your coding assistant, the repository audit and repeated reviewer comments proposed as rules. Its synthetic exit is recorded; next: real pull requests of an open-source project."
+  stage: "Implemented and being validated: the review of pull and merge requests with Fistron's findings and an AI review; the review rules with Google's practices as the default pack, the language packs for Python, Go and Java, the evidence rules, the model's rules, your branch reviewed by the same rules in your coding assistant, the repository audit and repeated reviewer comments proposed as rules. A preview, not yet tested with a team: the rules given to the assistant before it writes. Its synthetic exit is recorded; next: real pull requests of an open-source project."
   note: "The default rules follow Google's Engineering Practices documentation, published by Google under CC-BY 3.0. Fistron is not affiliated with Google."
   problem: "Coding assistants write code that runs but ignores how your team writes code: needless abstractions, a new helper where the project already has one, tests without real assertions, names nobody would choose. Reviewers spend their time writing the same comments again and again."
   gets:
@@ -316,7 +391,7 @@
     - "One review on the pull or merge request together with the checks of AI-written code: every finding names its rule and its evidence."
     - "Findings of a model never block unless you turn it on, rule by rule."
     - "Stricter levels for AI-written changes, by policy."
-    - "The same rules given to your coding assistant before it writes, and its branch reviewed before the pull request."
+    - "Your branch reviewed by the same rules in your coding assistant before the pull request; as a preview, the rules given to the assistant before it writes {status:assistant-rules}."
     - "An audit of your code on request, by your rules: see Code audit by your rules below."
     - "Repeated reviewer comments proposed as new team rules, confirmed by a person."
   part:
@@ -336,7 +411,7 @@
       href: "/#trial"
   questions: [review-rules, ai-code]
   related: [trust]
-  see: [ai-written-code, become-a-developer, developer-assistant, pr-installation]
+  see: [ai-written-code, become-a-developer, developer-assistant, pr-installation, shift-left]
 - id: become-a-developer
   title: "Grow your capacity and become a developer"
   for: "For engineers who write code with assistants, and the teams they join"
@@ -416,7 +491,7 @@
   title: "Fast Feedback Loop"
   for: "For teams whose full suite runs for hours"
   group: growth
-  short: "Know within minutes, not tomorrow. Fistron measures how long your team waits for a test result, proposes test tiers from your own CI history, shows which slow end-to-end tests can move left and proposes the change of your CI configuration. Your CI runs the tiers; your team decides who owns each."
+  short: "Shift your tests left, with the reason for every move. Know within minutes, not tomorrow. Fistron measures how long your team waits for a test result, proposes test tiers from your own CI history, shows which slow end-to-end tests can move left and proposes the change of your CI configuration. Your CI runs the tiers; your team decides who owns each."
   capability: fast-feedback-loop
   stage: "Implemented and being validated: the loop measured from your CI history, the tiers proposed with their reasons, the selection within a tier in shadow mode, the change of your GitHub Actions, GitLab or Jenkins configuration proposed and validated, and the history replayed under the tiers as an estimate. No speed-up is claimed until your own CI runs the tiers. Next: a public end-to-end suite measured, its tiers reviewed by people who know it."
   problem: "The product is big, the components many, the full suite runs for twelve hours. A change pushed today shows its result tomorrow, the developer has moved on, and every failure costs a day. Some tests are slow because they test the API through the user interface; others run on every change though they add nothing."
@@ -424,13 +499,13 @@
     - "Your feedback loop measured from your CI history: time to the first result and to the first failure, the baseline and the trend."
     - "Test tiers proposed with the reason for every test: fast checks on every push, the tests a change needs on every pull or merge request, the full suite at night, release validation."
     - "The tiers' owners set by your team: developers, developers and QE, or QE, in a policy reviewed like code."
-    - "Slow end-to-end tests that only check the API proposed as API tests, and tests that add nothing moved out of the fast tiers, only with proof."
+    - "The shift-left proposals: slow end-to-end tests that only check the API proposed as API tests, and tests that add nothing moved out of the fast tiers, only with proof."
     - "Within a tier, the tests most likely to fail run first."
     - "Once you approve the tiers, the change of your CI configuration proposed as a pull or merge request for GitHub Actions, GitLab or Jenkins; you review and merge it, your CI runs it. No new pipeline tool."
     - "Failures that slipped to a later tier recorded, so the tiers improve with evidence."
   questions: [feedback-loop, suite-health, necessary-work]
   related: [ci, outcomes]
-  see: [pr-installation]
+  see: [shift-left, pr-installation]
 - id: cyber-resilience-act
   title: "Cyber Resilience Act readiness"
   for: "For vendors selling software in the EU"
@@ -498,7 +573,7 @@
     - "Hire to deliver more and expand, not to catch up."
   steps:
     - step: "Engineers use AI well"
-      does: "Become a developer; code and MR/PR review by the team's rules; the team's rules given to the coding assistant."
+      does: "Become a developer; code and MR/PR review by the team's rules; the branch reviewed by them in the coding assistant."
       links:
         - {label: "Grow your capacity and become a developer", href: "/solutions/become-a-developer/"}
         - {label: "Control your code and MR/PR review by your team's rules", href: "/solutions/code-review-rules/"}

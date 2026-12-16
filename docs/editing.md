@@ -27,10 +27,11 @@ touching layout:
 | File | Content |
 |---|---|
 | `sections.yaml` | Headings and short copy for every section, keyed by section |
-| `problems.yaml`, `steps.yaml`, `trust.yaml`, `governance.yaml`, `deployment.yaml`, `audiences.yaml`, `roadmap.yaml` | Section lists, shown in file order |
+| `problems.yaml` | The homepage's problems, shown in file order: four in a row, two by two or in one column. A problem may carry a `link` (label and path) to the solution that answers it |
+| `steps.yaml`, `trust.yaml`, `governance.yaml`, `deployment.yaml`, `audiences.yaml`, `roadmap.yaml` | Section lists, shown in file order |
 | `signals.yaml` | Market signals in the "Why now" section: third-party survey figures exactly as published, with source, link and date. Re-verify before going public |
 | `partner-models.yaml` | The two platform partner models (marketplace add-on, own brand) in the partners section; Fistron ADR 0064 |
-| `solutions.yaml` | The solutions: a card on the homepage and on `/solutions/`, and a page of each at `/solutions/<id>/` (the problem, what you get, where it stands, the questions it answers by id from `questions.yaml`, the homepage sections shown with it). Source: Fistron's `value-proposition.md`; each names its `capability` |
+| `solutions.yaml` | The solutions: a card on the homepage and on `/solutions/`, and a page of each at `/solutions/<id>/` (the problem, what you get, where it stands, the questions it answers by id from `questions.yaml`, the homepage sections shown with it). A solution may have a `plan`: stages with what each involves, needs and waits for and what tells it worked (Shift Left's, from Fistron's `src/fistron/shift_left`). Source: Fistron's `value-proposition.md`; each names its `capability` |
 | `differentiators.yaml` | How Fistron differs from categories of alternatives (never named products), on the homepage and on `/why-fistron/` |
 | `engagement.yaml`, `included.yaml`, `guarantees.yaml` | How an engagement runs, what every subscription includes besides the software, and what the offer commits to (offer section, "What we deliver"); no prices |
 | `outcomes.yaml`, `messages.yaml` | The quality, schedule and cost baselines and what each audience gets (outcomes section, in development as a whole) |
@@ -304,7 +305,9 @@ the characters before launch.
 
 ### Solution films
 
-Each solution has a silent 21-second illustration. Keep the entries in
+Each solution has a silent illustration of 21 seconds; a film of another
+length says it in `seconds` (`shift-left`: 35), and its caption says the
+film's own length. Keep the entries in
 `src/content/en/films.yaml` in display order. Each entry has a unique film
 ID, a solution ID, an audience, a label and a description for readers.
 Shared copy lives in `sections.yaml`. The detail page shows its own film.
@@ -314,6 +317,12 @@ A solution may have a second film, kept for the gallery: its detail page
 shows the first in display order. `code-review-rules` has two, `code-review`
 (its own) and `code-review-rules`; a new pair is named in
 `src/lib/films.test.mjs`.
+
+A film that shows its solution's steps one by one (`shift-left`) has
+`steps`: when each step is on screen, `[start, end]` in seconds, one pair
+for each step of the solution in `solutions.yaml` (the brand repository's
+`shift-left.json`). On the detail page the step the film plays is marked,
+and a step's number plays the film from that step.
 
 `audience` is `engineering` or `management`, as the brand repository's
 `ads/audiences.json` groups the films. The gallery filters its playlist by

@@ -212,7 +212,7 @@ demo:
 # solution's page its own; the words every film has under it
 filmGallery:
   title: "See Fistron at work"
-  intro: "Pick a problem to see how Fistron tackles it in 21 seconds."
+  intro: "Pick a problem to see how Fistron tackles it in about half a minute."
   linkLabel: "Browse all films"
   primaryCta: "Previous film"
   secondaryCta: "Next film"
@@ -222,7 +222,7 @@ filmGallery:
   groups: ["All films", "Engineering", "Management & Organization"]
 film:
   title: "What the film shows"
-  caption: "Silent illustration · 21 seconds."
+  caption: "Silent illustration · {seconds} seconds." # {seconds}: the film's own length
   linkLabel: "The solution it shows"
 
 contactPage:
@@ -298,6 +298,10 @@ solutionPage:
   linkLabel: "Questions it answers"
   primaryCta: "Discuss this solution"
   secondaryCta: "All solutions"
+  note: "Play the film from step" # a step's number, where the film shows the steps one by one
+  planNeeds: "It needs"
+  planWaits: "It waits for"
+  planTold: "What tells you it worked"
 
 whyPage:
   title: "Why Fistron"

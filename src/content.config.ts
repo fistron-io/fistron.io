@@ -43,6 +43,10 @@ const sections = defineCollection({
     intro: z.string().optional(),
     paragraphs: z.array(z.string()).optional(),
     note: z.string().optional(),
+    // the labels of a plan's stage on a solution's page
+    planNeeds: z.string().optional(),
+    planWaits: z.string().optional(),
+    planTold: z.string().optional(),
     caption: z.string().optional(),
     groups: z.array(z.string()).optional(),
     primaryCta: z.string().optional(),
@@ -106,7 +110,13 @@ const simpleItem = z.object({
   text: z.string(),
 });
 
-const problems = defineCollection({ loader: orderedList("problems"), schema: simpleItem });
+/** The homepage's problems; one may lead to the solution that answers it. */
+const problems = defineCollection({
+  loader: orderedList("problems"),
+  schema: simpleItem.extend({
+    link: z.object({ label: z.string(), href: z.string().startsWith("/") }).optional(),
+  }),
+});
 const fistroneer = defineCollection({ loader: orderedList("fistroneer"), schema: simpleItem });
 const pricingExtras = defineCollection({ loader: orderedList("pricing-extras"), schema: simpleItem });
 /** The services on /pricing/: by contract and invoice only, never online (2026-12-04). */
@@ -385,6 +395,25 @@ const solutions = defineCollection({
         }),
       )
       .default([]),
+    // a plan in stages: what each involves, needs and waits for, and what tells it worked
+    plan: z
+      .object({
+        title: z.string(),
+        intro: z.string(),
+        stages: z
+          .array(
+            z.object({
+              stage: z.string(),
+              involves: z.string(),
+              needs: z.string(),
+              waits: z.string(),
+              told: z.string(),
+            }),
+          )
+          .min(1),
+        note: z.string().optional(),
+      })
+      .optional(),
     // ids from questions.yaml, checked when the page is built
     questions: z.array(z.string()).default([]),
     // homepage sections shown on the solution's page
@@ -432,6 +461,10 @@ const films = defineCollection({
     label: z.string(),
     // what it shows, for those who do not watch it
     shows: z.string(),
+    // its length in seconds, said under it
+    seconds: z.number().int().positive().default(21),
+    // when each step of its solution is on screen: [start, end] in seconds, in the steps' order
+    steps: z.array(z.tuple([z.number().nonnegative(), z.number().positive()])).default([]),
   }),
 });
 

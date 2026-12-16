@@ -7,3 +7,7 @@
 - id: manual
   title: "Coordination is manual"
   text: "Someone decides what to run, chases the missing checks and explains the decision. Every time."
+- id: shift-left
+  title: "Shift left is easy to say"
+  text: "Everyone agrees: find the problem before the merge. Few can say which checks move earlier, and how you know it worked."
+  link: {label: "Shift left, step by step", href: "/solutions/shift-left/"}

@@ -48,6 +48,19 @@ test("the homepage keeps its five films, and each film is in one audience's play
   assert.deepEqual(featured, ["flaky", "cause", "slowci", "end-to-end", "platform-partners"]);
   const counted = Object.groupBy(films, (film) => film.audience);
   assert.deepEqual(Object.keys(counted).sort(), ["engineering", "management"]);
-  assert.equal(counted.engineering.length, 15);
+  assert.equal(counted.engineering.length, 16);
   assert.equal(counted.management.length, 11);
+});
+
+test("a film that shows its solution's steps says when each is on screen, in order", () => {
+  const timed = films.filter((film) => film.steps);
+  assert.deepEqual(timed.map((film) => film.id), ["shift-left"]);
+  for (const film of timed) {
+    const solution = solutions.find((s) => s.id === film.solution);
+    assert.equal(film.steps.length, solution.steps.length, film.id);
+    const times = film.steps.flat();
+    assert.deepEqual(times, [...times].sort((a, b) => a - b), film.id);
+    assert.ok(film.steps.every(([start, end]) => start < end), film.id);
+    assert.ok(times.at(-1) <= (film.seconds ?? 21), film.id);
+  }
 });

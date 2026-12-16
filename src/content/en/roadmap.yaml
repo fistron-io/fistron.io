@@ -76,7 +76,7 @@
     - text: "The review of pull and merge requests: Fistron's findings on the diff's lines and an AI review, by your project's agent or in your CI"
       capability: request-review
     - label: "Review rules"
-      text: "Code review by Google's practices, your own rules, or both; the same rules in your coding assistant, and the audit of a repository"
+      text: "Code review by Google's practices, your own rules, or both; your branch reviewed by them in your coding assistant, and the audit of a repository"
       capability: code-review-rules
     - label: "Become a developer"
       text: "Own your code: your change explained to you before you submit it, line by line if you want, a private learning path, and the codebase explained to newcomers"

@@ -81,7 +81,7 @@
   capability: ai-written-code
 - id: review-rules
   question: "Can Fistron review code by our own rules?"
-  answer: "Yes. Start from Google's code review practices, add your own rules, or use only yours. Fistron checks each rule with tools and evidence where it can and with a model only where it must, on every pull or merge request and in your coding assistant before it writes."
+  answer: "Yes. Start from Google's code review practices, add your own rules, or use only yours. Fistron checks each rule with tools and evidence where it can and with a model only where it must, on every pull or merge request, and on your branch in your coding assistant before the pull request."
   capability: code-review-rules
 - id: become-a-developer
   question: "AI wrote most of my change. How do I make sure I understand it?"
