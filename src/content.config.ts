@@ -424,6 +424,8 @@ const films = defineCollection({
     order,
     // an id of solutions.yaml, checked when the pages are built
     solution: z.string(),
+    // the playlist the gallery's filter puts it in
+    audience: z.enum(["engineering", "management"]),
     preview: z.boolean().default(false),
     featured: z.number().int().positive().optional(),
     // the film's name, for its player and under it

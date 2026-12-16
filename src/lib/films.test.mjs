@@ -24,9 +24,13 @@ test("all unreleased solutions remain previews even when featured", () => {
   }
 });
 
-test("a solution has one film at most, and a film says what it shows", () => {
-  const shown = films.map((film) => film.solution);
-  assert.equal(new Set(shown).size, shown.length);
+// code-review-rules has two sketches: its page shows the first, the gallery keeps both
+const SECOND = { "code-review-rules": "code-review-rules" };
+
+test("a solution has one film, a second only where it is named, and a film says what it shows", () => {
+  const second = films.filter((film, i) => films.findIndex((f) => f.solution === film.solution) !== i);
+  assert.deepEqual(Object.fromEntries(second.map((f) => [f.solution, f.id])), SECOND);
+  assert.equal(new Set(films.map((film) => film.id)).size, films.length);
   for (const film of films) {
     assert.match(film.id, /^[a-z0-9-]+$/);
     assert.ok(film.label && film.shows, film.id);
@@ -34,7 +38,16 @@ test("a solution has one film at most, and a film says what it shows", () => {
 });
 
 test("every solution has a film and the featured order is unique", () => {
-  assert.deepEqual(films.map(f => f.solution).sort(), solutions.map(s => s.id).sort());
+  assert.deepEqual([...new Set(films.map(f => f.solution))].sort(), solutions.map(s => s.id).sort());
   const ranks = films.filter(f => f.featured).map(f => f.featured);
   assert.deepEqual(ranks.sort((a, b) => a - b), [1, 2, 3, 4, 5]);
+});
+
+test("the homepage keeps its five films, and each film is in one audience's playlist", () => {
+  const featured = films.filter(f => f.featured).sort((a, b) => a.featured - b.featured).map(f => f.id);
+  assert.deepEqual(featured, ["flaky", "cause", "slowci", "end-to-end", "platform-partners"]);
+  const counted = Object.groupBy(films, (film) => film.audience);
+  assert.deepEqual(Object.keys(counted).sort(), ["engineering", "management"]);
+  assert.equal(counted.engineering.length, 15);
+  assert.equal(counted.management.length, 11);
 });

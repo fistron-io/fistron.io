@@ -43,8 +43,9 @@ const guide = showcase.solutions.find((s) => s.id === solution.id)?.guide;
 const guideUrl = guide ? `${site.services.docs.url}/${guide}/` : undefined;
 // it runs in the team's own CI (Fistron ADR 0170): the step Add it to your CI
 const ciStep = solution.ci ? await section("pipelineStep") : undefined;
-// the ad's film of this solution, when it has one (films.yaml)
-const films = (await listWithIds("films")).filter((film) => film.solution === solution.id);
+// the ad's film of this solution, when it has one (films.yaml): its first in display order,
+// where a solution has two; the other stays in the gallery
+const films = (await listWithIds("films")).filter((film) => film.solution === solution.id).slice(0, 1);
 const related = { offer: Offer, "open-core": OpenCore, ci: CiFailure, outcomes: Outcomes, trust: Trust, governance: Governance };
 ---
 

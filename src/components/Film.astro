@@ -4,6 +4,7 @@ import { listWithIds, section } from "../lib/content";
 interface Film {
   id: string;
   solution: string;
+  audience: string;
   label: string;
   shows: string;
   preview: boolean;
@@ -24,7 +25,21 @@ const shown = films.map((film) => {
     throw new Error("Check preview status for " + film.solution);
   return { ...film, solution };
 });
+// the gallery's filter: every film, then each audience that has films, with its count
+const [everyone, ...named] = gallery.groups ?? [];
+const audiences = ["engineering", "management"]
+  .map((key, i) => ({ key, name: named[i], count: films.filter((f) => f.audience === key).length }))
+  .filter((a) => a.name && a.count > 0);
+const filtered = mode === "gallery" && everyone && audiences.length > 1;
 ---
+{filtered && (
+  <div class="audiences" role="group" aria-label={gallery.title}>
+    <button type="button" data-audience="" aria-pressed="true">{everyone} ({films.length})</button>
+    {audiences.map((a) => (
+      <button type="button" data-audience={a.key} aria-pressed="false">{a.name} ({a.count})</button>
+    ))}
+  </div>
+)}
 <div class:list={["films", tone, mode]} data-films={mode}>
   <div class="stage">
     <div class="player">
@@ -43,7 +58,7 @@ const shown = films.map((film) => {
     )}
     <div aria-live="polite">
       {shown.map((film, index) => (
-        <div data-film={film.id} hidden={index !== 0}>
+        <div data-film={film.id} data-audience={film.audience} hidden={index !== 0}>
           <div class="caption">
             {film.preview && <strong>{gallery.caption} · </strong>}
             <strong>{film.label}.</strong> {copy.caption}
@@ -60,7 +75,7 @@ const shown = films.map((film) => {
   {mode !== "single" && (
     <div class="playlist" role="group" aria-label={gallery.title}>
       {shown.map((film,i) => (
-        <a href={`/films/${film.id}.mp4`} data-select={i} aria-current={i===0?"true":"false"}>
+        <a href={`/films/${film.id}.mp4`} data-select={i} data-audience={film.audience} aria-current={i===0?"true":"false"}>
           <img src={`/films/${film.id}.jpg`} alt="" loading="lazy" width="160" height="90" />
           <span>{film.preview && <small>{gallery.caption}</small>}{film.label}</span>
         </a>
@@ -77,14 +92,17 @@ const shown = films.map((film) => {
     const controls = group.querySelector<HTMLElement>(".controls");
     const auto = group.querySelector<HTMLInputElement>("input");
     const slides = group.dataset.films === "slides";
-    let active = 0, visible = false, held = false;
+    let active = 0, visible = false, held = false, audience = "";
     const play = () => video.play().catch(() => undefined);
+    // the films of the audience chosen, by their place among all; every film without one
+    const within = () => items.map((_, i) => i).filter((i) => !audience || items[i].dataset.audience === audience);
     const choose = (index: number, start = true) => {
       active = (index + items.length) % items.length;
       const item = items[active];
       items.forEach((it,i) => { it.hidden = i !== active; });
       links.forEach((link,i) => link.setAttribute("aria-current",String(i === active)));
-      if (controls) controls.querySelector("[data-count]")!.textContent = (active+1)+" / "+items.length;
+      const shown = within();
+      if (controls) controls.querySelector("[data-count]")!.textContent = (shown.indexOf(active)+1)+" / "+shown.length;
       video.poster = "/films/" + item.dataset.film + ".jpg";
       video.src = "/films/" + item.dataset.film + ".mp4";
       video.setAttribute("aria-label",item.querySelector(".caption strong:last-of-type")!.textContent!);
@@ -94,8 +112,13 @@ const shown = films.map((film) => {
     if (controls && auto) {
       controls.hidden = false;
       auto.checked = slides && !still.matches;
+      // the next and the previous film of the audience chosen, around its ends
+      const step = (by: number) => {
+        const shown = within();
+        return shown[(shown.indexOf(active) + by + shown.length) % shown.length];
+      };
       for (const button of controls.querySelectorAll<HTMLButtonElement>("button"))
-        button.onclick = () => choose(active + Number(button.dataset.step));
+        button.onclick = () => choose(step(Number(button.dataset.step)));
       links.forEach((link,i) => {
         link.onclick = (event) => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -105,11 +128,22 @@ const shown = films.map((film) => {
       });
       video.addEventListener("ended", () => {
         if (!auto.checked || !visible) return;
-        if (active === items.length - 1) { auto.checked = false; return; }
-        choose(active + 1);
+        const shown = within();
+        if (active === shown[shown.length - 1]) { auto.checked = false; return; }
+        choose(step(1));
         const next = links[active], list = next.parentElement!;
         list.scrollTop = next.offsetTop - links[0].offsetTop;
       });
+    }
+    const filter = group.previousElementSibling?.matches(".audiences") ? group.previousElementSibling : null;
+    for (const button of filter?.querySelectorAll<HTMLButtonElement>("button") ?? []) {
+      button.onclick = () => {
+        audience = button.dataset.audience ?? "";
+        filter!.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        links.forEach((link) => { link.hidden = Boolean(audience) && link.dataset.audience !== audience; });
+        const shown = within();
+        choose(shown.includes(active) ? active : shown[0], false);
+      };
     }
     choose(links.length ? 0 : Math.floor(Math.random() * items.length), false);
     video.muted = true;
@@ -132,6 +166,13 @@ const shown = films.map((film) => {
   .films:not(.single) { display:grid;grid-template-columns:minmax(0, 1.85fr) minmax(280px, 1fr);gap:24px; }
   .stage { min-width:0; }
   .playlist { display:flex; flex-direction:column; gap:6px; max-height:min(480px, 42vw); overflow:auto; padding:4px; }
+  .playlist a[hidden] { display:none; }
+  .audiences { display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px; }
+  /* the site's secondary button, and its primary one for the audience chosen */
+  .audiences button { min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--color-control);
+    background:var(--surface-card);color:var(--color-indigo);font:inherit;font-weight:600;font-size:.95rem;cursor:pointer; }
+  .audiences button:hover { border-color:var(--color-indigo); }
+  .audiences button[aria-pressed="true"] { background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg); }
   .playlist a { display:flex;gap:14px;align-items:center;text-decoration:none;padding:9px;border:2px solid transparent;
     border-radius:var(--radius-card);color:var(--color-ink);font-weight:600;line-height:1.25;font-size:.95rem; }
   .playlist a[aria-current="true"], .playlist a:hover { background:var(--color-indigo-tint); }

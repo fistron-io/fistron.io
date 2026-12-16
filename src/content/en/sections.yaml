@@ -218,6 +218,8 @@ filmGallery:
   secondaryCta: "Next film"
   note: "Play next automatically"
   caption: "Preview"
+  # the gallery's filter: every film, then the audiences in the order of films.yaml's values
+  groups: ["All films", "Engineering", "Management & Organization"]
 film:
   title: "What the film shows"
   caption: "Silent illustration · 21 seconds."
