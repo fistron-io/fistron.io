@@ -99,6 +99,8 @@ export function wireForm(form: HTMLFormElement, collect: (form: HTMLFormElement)
   startOnFirstUse(form, proof);
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const agreement = form.querySelector<HTMLInputElement>('input[name="agreement"]');
+    if (agreement && !agreement.checked) return;
     for (const field of form.querySelectorAll("[aria-invalid]")) field.removeAttribute("aria-invalid");
     if (error) error.hidden = true;
     if (status) {
@@ -106,8 +108,11 @@ export function wireForm(form: HTMLFormElement, collect: (form: HTMLFormElement)
       status.hidden = false;
     }
     if (button) button.disabled = true;
-    const answer = await send(path, collect(form), proof);
-    if (button) button.disabled = false;
+    const fields = collect(form);
+    if (agreement) agreement.disabled = true;
+    const answer = await send(path, fields, proof);
+    if (agreement) agreement.disabled = false;
+    if (button) button.disabled = Boolean(agreement && !agreement.checked);
     if (status) status.hidden = true;
     if (answer.ok) {
       form.hidden = true;

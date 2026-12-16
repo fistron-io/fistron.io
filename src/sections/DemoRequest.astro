@@ -1,5 +1,6 @@
 ---
 import "../styles/forms.css";
+import { PILOT_AGREEMENT } from "../../forms/validate.mjs";
 import { listWithIds, section } from "../lib/content";
 import { site } from "../config/site";
 import Section from "../components/Section.astro";
@@ -105,7 +106,12 @@ const permissions = `${site.services.docs.url}/use-fistron-for-github/#permissio
             </label>
           )
         }
-        <button type="submit" class="btn btn-primary">{copy.primaryCta}</button>
+        <label class="agreement">
+          <input type="checkbox" name="agreement" required value={PILOT_AGREEMENT} />
+          <span>I agree to the <a href="/legal/terms/" target="_blank" rel="noopener">Terms of Service and Licence</a>
+            and, for Pilot and Team, the <a href="/legal/dpa/" target="_blank" rel="noopener">Data Processing Agreement</a>.</span>
+        </label>
+        <button disabled type="submit" class="btn btn-primary">{copy.primaryCta}</button>
         <p class="hint notice" role="status" hidden>{copy.note}</p>
         <p class="status" role="status" hidden></p>
         <p class="error" role="alert" tabindex="-1" hidden></p>
@@ -140,6 +146,14 @@ const permissions = `${site.services.docs.url}/use-fistron-for-github/#permissio
     if (code) code.textContent = invite;
     if (note) note.hidden = false;
   }
+  if (form) {
+    const box = form.querySelector<HTMLInputElement>('input[name="agreement"]')!;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const sync = () => { submit.disabled = !box.checked; };
+    box.addEventListener("change", sync);
+    window.addEventListener("pageshow", sync);
+    sync();
+  }
   if (form && form.dataset.path) {
     wireForm(form, (f) => Object.fromEntries(new FormData(f)));
   } else if (form) {
@@ -153,6 +167,9 @@ const permissions = `${site.services.docs.url}/use-fistron-for-github/#permissio
 </script>
 
 <style>
+  .agreement { display: flex; align-items: flex-start; gap: .6rem; }
+  .agreement input { width: auto; height: auto; flex: none; margin-top: .3em; }
+  button:disabled { opacity: .65; cursor: not-allowed; }
   /* the film under the words beside the form; on a narrow screen after the form */
   .layout {
     display: grid;

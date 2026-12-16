@@ -51,6 +51,9 @@ function email(fields, problems, body) {
   else fields.email = value;
 }
 
+// Effective dates, in Terms then DPA order. The form submits the versions it displayed.
+export const PILOT_AGREEMENT = "2026-12-11/2026-12-11";
+
 /** The Pilot form's fields, or the names of those that are wrong. */
 export function pilotFields(body) {
   const fields = {};
@@ -59,6 +62,8 @@ export function pilotFields(body) {
   line(fields, problems, body, "name", { required: true });
   email(fields, problems, body);
   line(fields, problems, body, "company", { required: true });
+  if (body.agreement !== PILOT_AGREEMENT) problems.push("agreement");
+  else fields.agreement = PILOT_AGREEMENT;
   // an Individual's invite code (Fistron ADR 0152 point 5): its paid months off Team's first invoice
   const invite = text(body.invite);
   if (invite && !INVITE.test(invite)) problems.push("invite");
