@@ -306,9 +306,20 @@ the characters before launch.
 
 Each solution has a silent 21-second illustration. Keep the entries in
 `src/content/en/films.yaml` in display order. Each entry has a unique film
-ID, a solution ID, a label and a description for readers. Shared copy lives
-in `sections.yaml`. The detail page shows its own film. The gallery at
-`/solutions/#films` offers the whole playlist.
+ID, a solution ID, an audience, a label and a description for readers.
+Shared copy lives in `sections.yaml`. The detail page shows its own film.
+The gallery at `/solutions/#films` offers the whole playlist.
+
+A solution may have a second film, kept for the gallery: its detail page
+shows the first in display order. `code-review-rules` has two, `code-review`
+(its own) and `code-review-rules`; a new pair is named in
+`src/lib/films.test.mjs`.
+
+`audience` is `engineering` or `management`, as the brand repository's
+`ads/audiences.json` groups the films. The gallery filters its playlist by
+it; the buttons' names are `filmGallery.groups` in `sections.yaml` (every
+film first, then the audiences in that order). The homepage's playlist has
+no filter.
 
 Set `preview: true` on concepts until the capability becomes available.
 The player labels previews and keeps them out of the Pilot form. The form

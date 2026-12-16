@@ -1,112 +1,144 @@
-# One silent illustration per solution. Previews never enter the pilot rotation.
+# One silent illustration per solution, in display order; code-review-rules has two, and its
+# page shows the first. Previews never enter the pilot rotation. audience: the playlist the
+# gallery's filter puts a film in (the brand repository's ads/audiences.json).
 - id: end-to-end
   solution: end-to-end
+  audience: management
   featured: 4
   label: "E2E Quality Assurance"
   shows: "A duck falls through a gap between code and proof. Fištrónek checks the tests that connect them."
 - id: flaky
   solution: quality-improvement
+  audience: engineering
   featured: 1
   label: "Continuous Quality Improvement"
   shows: "Flaky rocks a test between pass and fail. Fištrónek isolates the unstable test."
 - id: cause
   solution: failed-build
+  audience: engineering
   featured: 2
   label: "Autonomous Build Analysis"
   shows: "Three builds return the same error. Fištrónek traces them to the commit that changed the login redirect."
 - id: pr-installation
   solution: pr-installation
+  audience: engineering
   label: "PR & MR Installation Testing"
   shows: "CI passes but the package will not install. Fištrónek checks installation and upgrade on the pull request."
   preview: true
 - id: platform-partners
   solution: platform-partners
+  audience: management
   featured: 5
   label: "Embedded Platform Assurance"
   shows: "A duck is surrounded by separate tools. Assurance appears alongside deployment in the provider’s platform."
   preview: true
 - id: manual-verification
   solution: manual-verification
+  audience: engineering
   label: "Manual Quality Verification"
   shows: "A duck keeps clicking the same button. Fištrónek records the checks against a ticket so they can be repeated."
 - id: happy-path-story
   solution: happy-path-story
+  audience: engineering
   label: "Happy Path Story"
   shows: "A duck gets stuck between cart and order. The test story includes the missing payment step."
   preview: true
 - id: continuous-verification
   solution: continuous-verification
+  audience: engineering
   label: "Distributed Continuous Verification"
   shows: "A build works locally but fails for a customer. Checks in customer staging environments produce signed evidence."
 - id: migration-assurance
   solution: migration-assurance
+  audience: engineering
   label: "Assurance of Migration"
   shows: "Three ducks leave the old server. Only two arrive. Fištrónek catches the mismatch in a migration rehearsal."
 - id: aicode
   solution: ai-written-code
+  audience: engineering
   label: "AI Code Verification"
   shows: "A duck approves thousands of lines in seconds. Fištrónek spots disabled certificate verification in the AI-generated code."
 - id: compliance
   solution: compliance
+  audience: management
   label: "E2E Compliance Assurance"
   shows: "Audit paperwork buries a duck. Fištrónek gathers evidence into a signed audit package."
 - id: resilience
   solution: resilience
+  audience: management
   label: "Recovery & Resilience Assurance"
   shows: "The backup succeeded. Can the duck be restored in time? Fištrónek times a recovery drill."
   preview: true
 - id: supplier-acceptance
   solution: supplier-acceptance
+  audience: management
   label: "Supplier Acceptance"
   shows: "A delivery arrives without proof. Fištrónek checks the test results and supporting evidence before acceptance."
   preview: true
 - id: sovereignty
   solution: sovereignty
+  audience: management
   label: "Data & AI Sovereignty"
   shows: "Code and logs head towards an external model. Fištrónek shows how to keep processing inside the team’s network."
 - id: developer-assistant
   solution: developer-assistant
+  audience: engineering
   label: "Coding Assistant Integration"
   shows: "An assistant guesses why CI failed. A log entry shows the login timed out."
+- id: code-review
+  solution: code-review-rules
+  audience: engineering
+  label: "Code Review"
+  shows: "A function branches only to return true or false. Fištrónek reviews the change by Google’s review practices and suggests returning the value directly."
 - id: code-review-rules
   solution: code-review-rules
+  audience: engineering
   label: "Rule-Based Code Review"
   shows: "Three developers name a function three ways. Fištrónek reviews the change against the team’s naming rule."
 - id: become-a-developer
   solution: become-a-developer
+  audience: engineering
   label: "Developer Coaching"
   shows: "An engineer is puzzled by AI-generated code. Fištrónek connects a changed line to the test that covers it."
 - id: measurable-quality
   solution: measurable-quality
+  audience: management
   label: "Measurable Quality & Velocity"
   shows: "Two spinning dials tell the engineer little. Fištrónek compares quality, time and cost with a baseline."
 - id: fewer-tokens
   solution: fewer-tokens
+  audience: engineering
   label: "AI Token Efficiency"
   shows: "An AI model is swamped by logs. Fištrónek removes repetitive lines and sends the relevant error."
 - id: slowci
   solution: fast-feedback-loop
+  audience: engineering
   featured: 3
   label: "E2E Fast Feedback Loop"
   shows: "The final check fails after 47 minutes. Fištrónek shows how the failure could reach the team while the full suite is still running."
 - id: cyber-resilience-act
   solution: cyber-resilience-act
+  audience: management
   label: "Cyber Resilience Act Readiness"
   shows: "A release reaches a barrier. Fištrónek gathers a software bill of materials, issue records and root causes for review."
   preview: true
 - id: agile-transformation
   solution: agile-transformation
+  audience: management
   label: "Agile Transformation"
   shows: "A duck runs in circles through another sprint. Fištrónek maps steps from the current state to the team’s goal."
 - id: release-validation-report
   solution: release-validation-report
+  audience: management
   label: "Autonomous Release Reporting"
   shows: "An epic, issues and CI results spin around a duck. Fištrónek links release report claims to their evidence."
 - id: expand-and-grow
   solution: expand-and-grow
+  audience: management
   label: "Engineering Capacity Growth"
   shows: "Work piles up over three ducks. Fištrónek illustrates how automation can free the same team to deliver more."
 - id: documentation-from-code
   solution: documentation-from-code
+  audience: engineering
   label: "Documentation from your code"
-  shows: "A timeout changes from 10 to 30 seconds. Fištrónek updates the README and checks the wording against the code before you commit."
+  shows: "Code, tests and CI change together: CI now retries twice on failure. Fištrónek turns the change into a README draft for you to review."
