@@ -106,7 +106,13 @@ const simpleItem = z.object({
   text: z.string(),
 });
 
-const problems = defineCollection({ loader: orderedList("problems"), schema: simpleItem });
+/** The homepage's problems; one may lead to the solution that answers it. */
+const problems = defineCollection({
+  loader: orderedList("problems"),
+  schema: simpleItem.extend({
+    link: z.object({ label: z.string(), href: z.string().startsWith("/") }).optional(),
+  }),
+});
 const fistroneer = defineCollection({ loader: orderedList("fistroneer"), schema: simpleItem });
 const pricingExtras = defineCollection({ loader: orderedList("pricing-extras"), schema: simpleItem });
 /** The services on /pricing/: by contract and invoice only, never online (2026-12-04). */

@@ -25,6 +25,11 @@ const problems = await list("problems");
         <div class="item">
           <h3>{p.title}</h3>
           <p>{p.text}</p>
+          {p.link && (
+            <p class="more">
+              <a href={p.link.href}>{p.link.label} →</a>
+            </p>
+          )}
         </div>
       ))
     }
@@ -62,8 +67,9 @@ const problems = await list("problems");
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 40px;
+    /* four problems: in one row, in two rows of two, or in one column; never three and one */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px 32px;
     margin-top: 56px;
   }
   .item {
@@ -77,5 +83,21 @@ const problems = await list("problems");
   .item p {
     margin-top: 8px;
     color: var(--color-muted);
+  }
+  .item .more {
+    margin-top: 12px;
+  }
+  .item .more a {
+    font-weight: 500;
+  }
+  @media (max-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

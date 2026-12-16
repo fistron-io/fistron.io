@@ -27,7 +27,8 @@ touching layout:
 | File | Content |
 |---|---|
 | `sections.yaml` | Headings and short copy for every section, keyed by section |
-| `problems.yaml`, `steps.yaml`, `trust.yaml`, `governance.yaml`, `deployment.yaml`, `audiences.yaml`, `roadmap.yaml` | Section lists, shown in file order |
+| `problems.yaml` | The homepage's problems, shown in file order: four in a row, two by two or in one column. A problem may carry a `link` (label and path) to the solution that answers it |
+| `steps.yaml`, `trust.yaml`, `governance.yaml`, `deployment.yaml`, `audiences.yaml`, `roadmap.yaml` | Section lists, shown in file order |
 | `signals.yaml` | Market signals in the "Why now" section: third-party survey figures exactly as published, with source, link and date. Re-verify before going public |
 | `partner-models.yaml` | The two platform partner models (marketplace add-on, own brand) in the partners section; Fistron ADR 0064 |
 | `solutions.yaml` | The solutions: a card on the homepage and on `/solutions/`, and a page of each at `/solutions/<id>/` (the problem, what you get, where it stands, the questions it answers by id from `questions.yaml`, the homepage sections shown with it). Source: Fistron's `value-proposition.md`; each names its `capability` |

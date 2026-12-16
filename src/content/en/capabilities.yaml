@@ -15,6 +15,7 @@ pipeline: available
 quality-improvement: available
 failed-build: available
 pr-installation: in-development
+shift-left: available
 platform-partners: planned
 manual-verification: available
 happy-path-story: in-development
@@ -28,6 +29,9 @@ sovereignty: available
 developer-assistant: available
 code-review-rules: available
 code-audit: in-development
+# the team's rules given to the coding assistant before it writes: a preview until it is
+# tested with a team (the founder's decision of 2026-12-16)
+assistant-rules: in-development
 become-a-developer: available
 measurable-quality: available
 fewer-tokens: available

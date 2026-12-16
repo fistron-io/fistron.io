@@ -153,6 +153,20 @@
       "pending": "Shown with the synthetic product of two repositories, once its pipeline runs."
     },
     {
+      "id": "shift-left",
+      "you_do": "Open a pull request.",
+      "fistron_does": "Fistron reviews it by your team's rules and with evidence, before a person does: each finding with its file, its line and its source.",
+      "you_get": "What is not proven and what to do, on the request itself, instead of in the next day's run.",
+      "guide": "solution-shift-left",
+      "pictures": [
+        {
+          "name": "review",
+          "alt": "Fistron's review of a pull request: the verdict, what it verified, what it assumes and what to do, each with its source.",
+          "caption": "The review of a synthetic pull request (the demo's document)."
+        }
+      ]
+    },
+    {
       "id": "platform-partners",
       "you_do": "Offer Fistron inside your platform's services.",
       "fistron_does": "Fistron runs each of your customers in its own tenant and region, with usage records for your billing.",
