@@ -53,3 +53,16 @@ test("only the correct identifier is forwarded and only public settings come bac
   assert.equal((await checkoutConfig(new Request(url+"?_ptxn=no"),assert.fail)).status,400);
   assert.equal((await checkoutConfig(source,get({sandbox:true,token:"live_example"}))).status,502);
 });
+
+test("the Worker rejects upstream redirects without following them", async () => {
+  // workerd accepts only manual or follow. Node also allows error.
+  const source = new Request(url + "?_ptxn=" + transaction);
+  let mode;
+  const result = await checkoutConfig(source, async (_, options) => {
+    mode = options.redirect;
+    return Response.redirect("https://other.example.test/");
+  });
+  assert.equal(mode, "manual");
+  assert.equal(result.status, 502);
+  assert.equal(result.headers.get("location"), null);
+});

@@ -37,7 +37,7 @@ export async function checkoutConfig(request, get = fetch) {
   else if (!transaction && intent && /^int_[a-f0-9]{32}$/.test(intent)) url.searchParams.set("intent", intent);
   else return new Response(null, { status: 400, headers });
   try {
-    const reply = await get(url, { redirect: "error", cache: "no-store" });
+    const reply = await get(url, { redirect: "manual", cache: "no-store" });
     if (reply.ok && reply.headers.get("content-type")?.startsWith("application/json")) {
       const data = await reply.json();
       const { token, sandbox, success } = data;
