@@ -1,0 +1,68 @@
+---
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "../styles/global.css";
+import Wordmark from "../components/Wordmark.astro";
+import catalog from "../content/en/plans.json";
+
+const individual = catalog.plans.find((plan) => plan.plan === "individual")!.price!;
+const model = individual.with_model!;
+const team = catalog.plans.find((plan) => plan.plan === "team")!.price!;
+const rows = [
+  ["Individual", individual.monthly_per_committer, individual.yearly_per_committer],
+  ["Individual with the model", model.monthly, model.yearly],
+  ["Team per active committer", team.monthly_per_committer, team.yearly_per_committer],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>Software subscriptions and checkout | Fistron</title>
+  </head>
+  <body>
+    <main>
+      <a class="brand" href="/" aria-label="Fistron home"><Wordmark /></a>
+      <p id="payment-status" role="status"></p>
+      <h1>Fistron software subscriptions</h1>
+      <p>Fistron helps software teams plan, run and review tests. It includes a command-line tool (CLI), a web application for teams and optional AI features.</p>
+      <h2>What you get</h2>
+      <p>Fistron is a digital product, delivered online. After payment, you receive your software licence immediately by email. Run <code>fistron licence login</code> to use it in the CLI. With Team, you also get access to the web application and shared test history.</p>
+      <table>
+        <caption>Subscription prices in EUR</caption>
+        <thead><tr><th scope="col">Plan</th><th scope="col">Monthly</th><th scope="col">Annual</th></tr></thead>
+        <tbody>
+          {rows.map(([name, month, year]) => <tr><th scope="row">{name}</th><td>€{month}</td><td>€{year}</td></tr>)}
+        </tbody>
+      </table>
+      <p>Team has a minimum of {team.minimum_committers} committers. Prices exclude VAT. Paddle adds any applicable VAT or sales tax at checkout based on your country.</p>
+      <nav><a class="btn btn-primary" href="https://account.fistron.io/buy">Buy Fistron</a><a href="/pricing/">Full pricing</a></nav>
+      <footer>
+        <p>Fistron is software by KEYSTAR TECHNOLOGY, spol. s r.o. Paddle is the reseller and Merchant of Record.</p>
+        <nav aria-label="Legal">
+          <a href="/legal/terms/">Terms</a><a href="/legal/privacy/">Privacy</a>
+          <a href="/legal/refund/">Refund</a><a href="/contact/">Contact</a>
+        </nav>
+      </footer>
+    </main>
+    <script is:inline src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+    <script is:inline type="module" src="/checkout.js"></script>
+  </body>
+</html>
+<style>
+  main { max-width: 46rem; margin: auto; padding: 2rem 1rem; }
+  .brand { display: inline-block; width: 9rem; }
+  h1 { font-size: clamp(2rem, 5vw, 2.85rem); }
+  h2, caption { font-size: 1.3rem; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; }
+  caption, th { text-align: left; }
+  th, td { padding: .6rem .25rem; border-bottom: 1px solid var(--color-control); }
+  td, th[scope="col"]:not(:first-child) { text-align: right; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+  footer { margin-top: 2rem; font-size: .94rem; color: var(--color-ink-2); }
+  #payment-status:not(:empty) { padding: .75rem; background: var(--surface-card); border-left: .25rem solid var(--color-indigo); }
+</style>

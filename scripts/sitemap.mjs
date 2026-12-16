@@ -17,6 +17,7 @@ function pages(dir) {
 
 const urls = pages(DIST)
   .map((path) => `/${relative(DIST, path).split(sep).slice(0, -1).join("/")}/`.replace(/^\/\/$/, "/"))
+  .filter((path) => path !== "/checkout/")
   .sort();
 const xml =
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
