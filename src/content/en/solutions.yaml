@@ -143,6 +143,42 @@
       does: "A comment your reviewers write again and again is proposed as a rule of the team; a person confirms it, and the next pull request is checked by it. Implemented and being validated."
       links:
         - {label: "Control your code and MR/PR review by your team's rules", href: "/solutions/code-review-rules/"}
+  # the plan of shifting left, as Fistron's data has it (src/fistron/shift_left, ADR 0233)
+  plan:
+    title: "The plan: what shifting left involves"
+    intro: "Six stages in their order, for the people who do it and for the manager who hands it on. Take the stages you need. In Fistron your own plan adds who owns each stage, its success criterion and date, and your team's effort as an estimate."
+    stages:
+      - stage: "Measure where your defects are found"
+        involves: "Fistron reads the last weeks of your CI and the reviews of your pull requests and counts where each defect was found: in the review, on the pull request, after the merge, in the nightly run or at the release."
+        needs: "An agent that reads your CI and your repositories; four weeks of CI history, or 30 failures."
+        waits: "Nothing."
+        told: "A baseline that rests on enough failures to compare with."
+      - stage: "Review and checks before the merge"
+        involves: "Every pull request is reviewed by the rules your team reviews by, with tools, evidence and a model, before a person spends time on it. An engineer can have the branch reviewed in the coding assistant first."
+        needs: "Your team's rules in the repository, or the default pack; a model for the review, or the rules alone."
+        waits: "Nothing."
+        told: "The share of defects found in the review."
+      - stage: "Tests run earlier"
+        involves: "Fistron proposes which tests run on every change and which later, picks the tests the changed code needs, and proposes the change of your CI as a pull or merge request. Your CI runs them."
+        needs: "The CI history; the Fast Feedback Loop in your plan."
+        waits: "Stage 1."
+        told: "The wait for the first failure."
+      - stage: "Tests one level down"
+        involves: "End-to-end scenarios that only call the API are proposed as API tests, and missing tests are written in your repository's conventions. Your engineers review and merge each."
+        needs: "The map of your end-to-end suite; the CI history."
+        waits: "Stage 1."
+        told: "The scenarios that now run as API tests on the pull request."
+      - stage: "Installation and requirements earlier"
+        involves: "The build of a pull request is installed the way your users install it, upgraded from the last release and tested {status:pr-installation}. The story of a feature is confirmed by its developer before the code is reviewed {status:happy-path-story}."
+        needs: "A test or staging target, never production; the pipeline or the agent that installs."
+        waits: "Nothing."
+        told: "The installation and upgrade failures found on the pull request."
+      - stage: "Review the effect and its cost"
+        involves: "Once a month the team reads where defects are found now against the baseline, what the pull request's checks and the CI minutes cost, and decides the next stage."
+        needs: "One of the stages before it on."
+        waits: "One of stages 2 to 5."
+        told: "The share of defects found before the merge, beside the time of a pull request's checks."
+    note: "In Fistron, a page of your project keeps your own plan and measures each stage {status:shift-left-page}."
   questions: [review-rules, feedback-loop, pr-installation]
   related: [ci]
   see: [code-review-rules, fast-feedback-loop, pr-installation]

@@ -299,6 +299,9 @@ solutionPage:
   primaryCta: "Discuss this solution"
   secondaryCta: "All solutions"
   note: "Play the film from step" # a step's number, where the film shows the steps one by one
+  planNeeds: "It needs"
+  planWaits: "It waits for"
+  planTold: "What tells you it worked"
 
 whyPage:
   title: "Why Fistron"

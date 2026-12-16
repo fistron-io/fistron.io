@@ -16,6 +16,9 @@ quality-improvement: available
 failed-build: available
 pr-installation: in-development
 shift-left: available
+# the page of a project that keeps its plan of shifting left and measures each stage
+# (Fistron ADR 0233): designed and approved, not built
+shift-left-page: in-development
 platform-partners: planned
 manual-verification: available
 happy-path-story: in-development

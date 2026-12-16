@@ -43,6 +43,10 @@ const sections = defineCollection({
     intro: z.string().optional(),
     paragraphs: z.array(z.string()).optional(),
     note: z.string().optional(),
+    // the labels of a plan's stage on a solution's page
+    planNeeds: z.string().optional(),
+    planWaits: z.string().optional(),
+    planTold: z.string().optional(),
     caption: z.string().optional(),
     groups: z.array(z.string()).optional(),
     primaryCta: z.string().optional(),
@@ -391,6 +395,25 @@ const solutions = defineCollection({
         }),
       )
       .default([]),
+    // a plan in stages: what each involves, needs and waits for, and what tells it worked
+    plan: z
+      .object({
+        title: z.string(),
+        intro: z.string(),
+        stages: z
+          .array(
+            z.object({
+              stage: z.string(),
+              involves: z.string(),
+              needs: z.string(),
+              waits: z.string(),
+              told: z.string(),
+            }),
+          )
+          .min(1),
+        note: z.string().optional(),
+      })
+      .optional(),
     // ids from questions.yaml, checked when the page is built
     questions: z.array(z.string()).default([]),
     // homepage sections shown on the solution's page

@@ -158,6 +158,40 @@ const related = { offer: Offer, "open-core": OpenCore, ci: CiFailure, outcomes: 
     }
 
     {
+      solution.plan && (
+        <div class="plan">
+          <h2>{solution.plan.title}</h2>
+          <p class="plan-intro">{solution.plan.intro}</p>
+          <ol>
+            {solution.plan.stages.map((s, i) => (
+              <li>
+                <h3>
+                  {i + 1}. {s.stage}
+                </h3>
+                <p>{s.involves}</p>
+                <dl>
+                  <div>
+                    <dt>{page.planNeeds}</dt>
+                    <dd>{s.needs}</dd>
+                  </div>
+                  <div>
+                    <dt>{page.planWaits}</dt>
+                    <dd>{s.waits}</dd>
+                  </div>
+                  <div>
+                    <dt>{page.planTold}</dt>
+                    <dd>{s.told}</dd>
+                  </div>
+                </dl>
+              </li>
+            ))}
+          </ol>
+          {solution.plan.note && <p class="plan-note">{solution.plan.note}</p>}
+        </div>
+      )
+    }
+
+    {
       questions.length > 0 && (
         <div class="questions">
           <h2>{page.linkLabel}</h2>
@@ -393,6 +427,54 @@ const related = { offer: Offer, "open-core": OpenCore, ci: CiFailure, outcomes: 
   .steps .links a {
     font-weight: 500;
   }
+  .plan {
+    margin-top: 72px;
+  }
+  .plan-intro,
+  .plan-note {
+    margin-top: 8px;
+    max-width: 880px;
+    color: var(--color-muted);
+  }
+  .plan ol {
+    list-style: none;
+    padding: 0;
+    margin-top: 16px;
+  }
+  .plan li {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 8px 40px;
+    padding: 20px 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .plan h3 {
+    grid-column: 1 / -1;
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+  .plan li > p {
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+  }
+  .plan dl {
+    margin: 0;
+    display: grid;
+    gap: 6px;
+    font-size: 0.9375rem;
+  }
+  .plan dl div {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 12px;
+  }
+  .plan dt {
+    font-weight: 500;
+  }
+  .plan dd {
+    margin: 0;
+    color: var(--color-muted);
+  }
   .questions {
     margin-top: 72px;
   }
@@ -452,7 +534,8 @@ const related = { offer: Offer, "open-core": OpenCore, ci: CiFailure, outcomes: 
   @media (max-width: 900px) {
     .body,
     .questions ul,
-    .steps ol {
+    .steps ol,
+    .plan li {
       grid-template-columns: 1fr;
     }
     .others {
@@ -460,8 +543,12 @@ const related = { offer: Offer, "open-core": OpenCore, ci: CiFailure, outcomes: 
     }
   }
   @media (max-width: 560px) {
-    .others {
+    .others,
+    .plan dl div {
       grid-template-columns: 1fr;
+    }
+    .plan dl div {
+      gap: 0;
     }
   }
 </style>

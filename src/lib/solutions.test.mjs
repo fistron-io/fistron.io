@@ -34,3 +34,15 @@ test("Shift Left is a signpost: every step leads to another solution and says it
     assert.match(text, /preview/, text);
   }
 });
+
+test("the plan of shifting left has six stages, the first waiting for nothing, the last for the others", () => {
+  const plan = solutions.find((solution) => solution.id === "shift-left").plan;
+  assert.equal(plan.stages.length, 6);
+  for (const stage of plan.stages) {
+    assert.ok(stage.stage && stage.involves && stage.needs && stage.waits && stage.told, stage.stage);
+  }
+  assert.equal(plan.stages[0].waits, "Nothing.");
+  assert.equal(plan.stages.at(-1).waits, "One of stages 2 to 5.");
+  // the page that keeps a project's own plan is not built yet, and the site says so
+  assert.match(plan.note, /\{status:shift-left-page\}/);
+});
