@@ -25,6 +25,13 @@
   label: "PR & MR Installation Testing"
   shows: "CI passes but the package will not install. Fištrónek checks installation and upgrade on the pull request."
   preview: true
+- id: shift-left
+  solution: shift-left
+  audience: engineering
+  label: "Shift-left"
+  shows: "Fištrónek moves code review, targeted tests and installation to the pull request, then turns repeated feedback into a proposed rule."
+  # when each step of the solution is on screen, in seconds (the brand repository's shift-left.json)
+  steps: [[5, 6.8], [6.8, 8.6], [8.6, 10.4], [10.4, 12.2], [12.2, 14]]
 - id: platform-partners
   solution: platform-partners
   audience: management

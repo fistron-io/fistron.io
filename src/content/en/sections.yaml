@@ -298,6 +298,7 @@ solutionPage:
   linkLabel: "Questions it answers"
   primaryCta: "Discuss this solution"
   secondaryCta: "All solutions"
+  note: "Play the film from step" # a step's number, where the film shows the steps one by one
 
 whyPage:
   title: "Why Fistron"

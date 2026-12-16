@@ -123,9 +123,10 @@
     - "How you know it worked: the wait for the first failure, measured from your own CI history."
   steps:
     - step: "Review each pull request by your team's rules"
-      does: "The change is checked against the rules your team reviews by, with tools, evidence and a model. Every finding names its rule and its evidence. Implemented and being validated."
+      does: "The change is checked against the rules your team reviews by, with tools, evidence and a model, and your branch by the same rules in your coding assistant before the pull request. Implemented and being validated. A preview: the rules given to the assistant before it writes {status:assistant-rules}."
       links:
         - {label: "Control your code and MR/PR review by your team's rules", href: "/solutions/code-review-rules/"}
+        - {label: "Control your coding assistant with Fistron", href: "/solutions/developer-assistant/"}
     - step: "Run first the tests the change needs"
       does: "Fistron proposes which tests run on every change and which later, and picks the tests the changed code needs. Implemented and being validated; the selection runs in shadow mode."
       links:
@@ -138,10 +139,10 @@
       does: "The request's build is installed the way your users install it, upgraded from the last release and tested, before the merge {status:pr-installation}."
       links:
         - {label: "Quality for your PR/MR", href: "/solutions/pr-installation/"}
-    - step: "Apply the rules before the pull request"
-      does: "Your coding assistant reviews your branch by the same rules before anyone else sees it: implemented and being validated. A preview: your team's rules given to the assistant before it writes {status:assistant-rules}."
+    - step: "Turn repeated review comments into a rule"
+      does: "A comment your reviewers write again and again is proposed as a rule of the team; a person confirms it, and the next pull request is checked by it. Implemented and being validated."
       links:
-        - {label: "Control your coding assistant with Fistron", href: "/solutions/developer-assistant/"}
+        - {label: "Control your code and MR/PR review by your team's rules", href: "/solutions/code-review-rules/"}
   questions: [review-rules, feedback-loop, pr-installation]
   related: [ci]
   see: [code-review-rules, fast-feedback-loop, pr-installation]

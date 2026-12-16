@@ -46,6 +46,10 @@ const ciStep = solution.ci ? await section("pipelineStep") : undefined;
 // the ad's film of this solution, when it has one (films.yaml): its first in display order,
 // where a solution has two; the other stays in the gallery
 const films = (await listWithIds("films")).filter((film) => film.solution === solution.id).slice(0, 1);
+// a film that shows the solution's steps one by one says when each is on screen: its step
+// is marked while the film plays it, and the step's number plays the film from there
+const stepTimes = films[0]?.steps ?? [];
+const timed = stepTimes.length > 0 && stepTimes.length === solution.steps.length;
 const related = { offer: Offer, "open-core": OpenCore, ci: CiFailure, outcomes: Outcomes, trust: Trust, governance: Governance };
 ---
 
@@ -122,10 +126,16 @@ const related = { offer: Offer, "open-core": OpenCore, ci: CiFailure, outcomes: 
           <h2>Step by step</h2>
           <ol>
             {solution.steps.map((s, i) => (
-              <li>
-                <span class="number" aria-hidden="true">
-                  {i + 1}
-                </span>
+              <li data-film-step={timed ? stepTimes[i].join(",") : undefined}>
+                {timed ? (
+                  <button type="button" class="number" aria-label={`${page.note} ${i + 1}`} title={`${page.note} ${i + 1}`}>
+                    {i + 1}
+                  </button>
+                ) : (
+                  <span class="number" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                )}
                 <div>
                   <h3>{s.step}</h3>
                   <p>{s.does}</p>
@@ -357,6 +367,20 @@ const related = { offer: Offer, "open-core": OpenCore, ci: CiFailure, outcomes: 
     font-weight: 600;
     font-size: 0.875rem;
   }
+  .steps button.number {
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .steps button.number:focus-visible {
+    outline: 2px solid var(--color-indigo);
+    outline-offset: 2px;
+  }
+  .steps li.playing {
+    border-color: var(--color-indigo);
+    box-shadow: 0 0 0 1px var(--color-indigo);
+  }
   .steps h3 {
     font-size: 1.0625rem;
     font-weight: 500;
@@ -441,3 +465,36 @@ const related = { offer: Offer, "open-core": OpenCore, ci: CiFailure, outcomes: 
     }
   }
 </style>
+
+<script>
+  // the steps a film shows one by one: the step on screen is marked, a step's number plays it
+  const video = document.querySelector<HTMLVideoElement>(".ad-film video");
+  const steps = [...document.querySelectorAll<HTMLElement>("[data-film-step]")].map((item) => {
+    const [start, end] = (item.dataset.filmStep ?? "").split(",").map(Number);
+    return { item, start, end };
+  });
+  if (video && steps.length > 0) {
+    const mark = () => {
+      const at = video.currentTime;
+      const playing = !video.paused && !video.ended;
+      for (const { item, start, end } of steps) {
+        item.classList.toggle("playing", playing && at >= start && at < end);
+      }
+    };
+    for (const event of ["timeupdate", "play", "pause", "ended", "seeked"]) video.addEventListener(event, mark);
+    for (const { item, start } of steps) {
+      item.querySelector("button.number")?.addEventListener("click", () => {
+        const from = () => {
+          video.currentTime = start;
+          void video.play();
+        };
+        if (video.readyState >= 1) from();
+        else {
+          video.addEventListener("loadedmetadata", from, { once: true });
+          video.load();
+        }
+        video.scrollIntoView({ block: "center", behavior: "smooth" });
+      });
+    }
+  }
+</script>

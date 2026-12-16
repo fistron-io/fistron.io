@@ -316,6 +316,12 @@ shows the first in display order. `code-review-rules` has two, `code-review`
 (its own) and `code-review-rules`; a new pair is named in
 `src/lib/films.test.mjs`.
 
+A film that shows its solution's steps one by one (`shift-left`) has
+`steps`: when each step is on screen, `[start, end]` in seconds, one pair
+for each step of the solution in `solutions.yaml` (the brand repository's
+`shift-left.json`). On the detail page the step the film plays is marked,
+and a step's number plays the film from that step.
+
 `audience` is `engineering` or `management`, as the brand repository's
 `ads/audiences.json` groups the films. The gallery filters its playlist by
 it; the buttons' names are `filmGallery.groups` in `sections.yaml` (every

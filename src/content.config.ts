@@ -438,6 +438,8 @@ const films = defineCollection({
     label: z.string(),
     // what it shows, for those who do not watch it
     shows: z.string(),
+    // when each step of its solution is on screen: [start, end] in seconds, in the steps' order
+    steps: z.array(z.tuple([z.number().nonnegative(), z.number().positive()])).default([]),
   }),
 });
 
