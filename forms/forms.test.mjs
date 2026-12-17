@@ -25,23 +25,23 @@ function sqlite() {
 }
 
 test("the Pilot form needs a name, a work e-mail and a company, without links", () => {
-  assert.deepEqual(pilotFields({ name: " Ada Example ", email: "ada@example.com", company: "Acme" }), {
-    fields: { name: "Ada Example", email: "ada@example.com", company: "Acme" },
+  assert.deepEqual(pilotFields({ agreement: "2026-12-11/2026-12-11", name: " Ada Example ", email: "ada@example.com", company: "Acme" }), {
+    fields: { agreement: "2026-12-11/2026-12-11", name: "Ada Example", email: "ada@example.com", company: "Acme" },
     problems: [],
   });
   assert.deepEqual(
-    pilotFields({ name: "Win https://spam.example", email: "not an address", company: "" }).problems,
+    pilotFields({ agreement: "2026-12-11/2026-12-11", name: "Win https://spam.example", email: "not an address", company: "" }).problems,
     ["name", "email", "company"],
   );
-  assert.deepEqual(pilotFields({ name: "Ada\r\nBcc: x@example.com", email: "ada@example.com", company: "Acme" }).problems, [
+  assert.deepEqual(pilotFields({ agreement: "2026-12-11/2026-12-11", name: "Ada\r\nBcc: x@example.com", email: "ada@example.com", company: "Acme" }).problems, [
     "name",
   ]);
-  assert.deepEqual(pilotFields({ name: "a".repeat(101), email: "ada@example.com", company: "Acme" }).problems, ["name"]);
+  assert.deepEqual(pilotFields({ agreement: "2026-12-11/2026-12-11", name: "a".repeat(101), email: "ada@example.com", company: "Acme" }).problems, ["name"]);
   assert.deepEqual(pilotFields(null).problems, ["body"]);
 });
 
 test("the Pilot form passes an Individual's invite code on, and only a code", () => {
-  const asked = { name: "Ada Example", email: "ada@example.com", company: "Acme" };
+  const asked = { agreement: "2026-12-11/2026-12-11", name: "Ada Example", email: "ada@example.com", company: "Acme" };
   assert.deepEqual(pilotFields({ ...asked, invite: " INV-BCDF-GHJK " }).fields, { ...asked, invite: "INV-BCDF-GHJK" });
   assert.deepEqual(pilotFields({ ...asked, invite: "" }).fields, asked);
   assert.deepEqual(pilotFields({ ...asked, invite: "<script>" }).problems, ["invite"]);
@@ -215,7 +215,7 @@ function setUp({ cp = 202, mailFails = false } = {}) {
 }
 
 const contact = { purpose: "contact", name: "Ada Example", email: "ada@example.com", company: "Acme", message: "Hello" };
-const pilot = { name: "Ada Example", email: "ada@example.com", company: "Acme" };
+const pilot = { agreement: "2026-12-11/2026-12-11", name: "Ada Example", email: "ada@example.com", company: "Acme" };
 
 test("a contact form with a solved proof becomes one e-mail to the mailbox", async () => {
   const { sent, proof, post, wait } = setUp();
@@ -299,4 +299,18 @@ test("without its settings a form says it is not available; other paths are not 
   assert.equal((await call("/api/challenge")).status, 503);
   assert.equal((await call("/api/other")).status, 404);
   assert.equal((await call("/api/contact")).status, 404); // GET
+});
+
+test("a pilot needs explicit agreement to both current documents", () => {
+  for (const agreement of [undefined, false, "false", "2026-12-11", "2026-12-11/2026-01-01"]) {
+    assert.deepEqual(pilotFields({ ...pilot, agreement }).problems, ["agreement"]);
+  }
+});
+
+test("the Pilot agreement follows the legal pages' effective dates", () => {
+  const versions = ["terms", "dpa"].map((name) => {
+    const legal = readFileSync(new URL(`../src/content/en/legal/${name}.md`, import.meta.url), "utf8");
+    return legal.match(/^effective: (\d{4}-\d{2}-\d{2})$/m)[1];
+  });
+  assert.equal(pilotFields({ ...pilot, agreement: versions.join("/") }).problems.length, 0);
 });
