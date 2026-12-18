@@ -52,7 +52,7 @@ function email(fields, problems, body) {
 }
 
 // Effective dates, in Terms then DPA order. The form submits the versions it displayed.
-export const PILOT_AGREEMENT = "2026-12-11/2026-12-11";
+export const PILOT_AGREEMENT = "2026-12-11/2026-12-18";
 
 /** The Pilot form's fields, or the names of those that are wrong. */
 export function pilotFields(body) {

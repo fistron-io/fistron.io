@@ -3,7 +3,7 @@ title: Data Processing Agreement
 summary: How we process personal data for you when we host Fistron for your organisation, as GDPR Article 28 requires.
 order: 4
 # The day the text takes effect, as YYYY-MM-DD; none while it is a draft.
-effective: 2026-12-11
+effective: 2026-12-18
 draft: false
 ---
 
@@ -18,7 +18,9 @@ This Data Processing Agreement ("DPA") forms part of the agreement under which *
 
 1.2 For this processing you are the controller (or a processor acting for your own controller) and we are your processor (or sub-processor). "GDPR" means Regulation (EU) 2016/679.
 
-1.3 This DPA does not apply where Fistron runs only on your own machines and we have no access to its data: Individual on your machine, and Fistron installed in your own environment. There we receive only what is needed to issue and check your licence. It does not apply either where we act as a controller (your account with us, purchases and licences, support, our websites); our [Privacy Policy](/legal/privacy/) describes that.
+1.3 Running Fistron on your own machines does not in itself give us access to your projects. This DPA does not cover processing that takes place solely in your environment without our involvement. If we process personal data on your behalf under section 1.1, this DPA applies to that processing even where you run the software yourself.
+
+An installed licence can be verified and monthly committers counted locally. A connected installation can still contact us, including automatically for release checks, image retrieval, signed-in licence refresh and configured CI or subscription services. An isolated installation needs local resources and network restrictions. Our [Privacy Policy](/legal/privacy/) describes these connections and where we act as controller, including for websites, accounts, purchases, licensing and support.
 
 1.4 Annex 1 describes the processing. Annex 2 lists our technical and organisational measures. Our sub-processors are on our [sub-processor list](/legal/sub-processors/).
 
@@ -152,7 +154,7 @@ The limits and exclusions of liability in the Agreement apply to this DPA. Nothi
 **Software integrity**
 
 - Releases are built in CI and signed; servers run images referenced by their digest.
-- Licences are signed and checked offline; checking a licence sends nothing to us.
+- Fistron verifies the signature and validity of an installed licence locally. Online issuance, refresh and authenticated downloads are separate operations and can transmit a complete signed licence.
 - Dependencies are kept up to date with automated update proposals.
 
 **Logging, backup and recovery**
@@ -169,4 +171,5 @@ The limits and exclusions of liability in the Agreement apply to this DPA. Nothi
 
 ## Versions of this DPA
 
+- **18 December 2026:** sections 1.3 and Annex 2 distinguish local verification from optional and automatic connections in self-hosted installations.
 - **11 December 2026:** the first version.
