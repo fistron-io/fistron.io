@@ -1,7 +1,7 @@
 # Commitments of the offer, shown in file order. Terms are set per contract.
 - id: eu-data
   title: "Your data stays where you need it"
-  text: "Fistron Cloud is hosted in the EU by default, and near you on request (for example in the US or Asia); on-premises setups and Fistron Sovereign Rules — Deterministic send nothing out at all."
+  text: "Fistron Cloud is hosted in the EU by default, and near you on request (for example in the US or Asia). On your own infrastructure, you can isolate Fistron with local resources and network controls. Connected installations can contact us automatically for updates and licensing."
 - id: sla
   title: "An SLA on the service"
   text: "Availability, response and fix times by support tier."

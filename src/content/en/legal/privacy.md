@@ -3,7 +3,7 @@ title: Privacy Policy
 summary: Who controls your personal data, what we process and why, who receives it, how long we keep it, and your rights.
 order: 1
 # The day the text takes effect, as YYYY-MM-DD; none while it is a draft.
-effective: 2026-12-11
+effective: 2026-12-18
 # A draft is shown with a notice that it is not in force yet. The founder's final
 # wording, after the advocate's review, sets draft to false and the effective date.
 draft: false
@@ -19,7 +19,7 @@ Contact for privacy matters: fistron-support@keystartechnology.cz. We have not a
 
 ## 2. What this policy covers
 
-It covers the websites fistron.io, docs.fistron.io, get.fistron.io, dl.fistron.io and registry.fistron.io, our contact and pilot forms, and our account and purchase pages.
+It covers the websites fistron.io, docs.fistron.io, get.fistron.io, dl.fistron.io and registry.fistron.io, our contact and pilot forms, our account and purchase pages, and requests to our services from software you run.
 
 It does not cover the data our customers put into Fistron when we host it for them. There we act as a processor for the customer under our [Data Processing Agreement](/legal/dpa/), and the customer's own privacy notice applies.
 
@@ -32,7 +32,9 @@ It does not cover the data our customers put into Fistron when we host it for th
 | You confirm a pilot request | An account on our sign-in service (auth.fistron.io): your name, work e-mail and the password you set, kept only as a hash | To create your pilot and to prevent repeated pilots | Performance of a contract; legitimate interest in preventing abuse |
 | You sign in to make a purchase | Your GitHub or GitLab account name and e-mail, the plan you chose | To issue your licence | Performance of a contract |
 | You buy Individual or Team by card | Purchase details we receive from our payment partner: plan, quantity, billing period, country, payment status. We never receive your card number. | To issue and renew your licence, and to keep accounting records | Performance of a contract; legal obligation |
-| You download licensed files | Your licence, which for an individual licence names your account | To check that you are entitled to the download | Performance of a contract |
+| Your software checks for releases or downloads files | Request details, requested versions and platform where applicable, and a signed licence or registry credential for protected files | To deliver updates securely and check download rights | Legitimate interest in secure distribution and performance of a contract for licensed downloads |
+| You use online licensing or connected billing | Account and device identifiers, credentials, licence details, CI run identity or seat totals as described below | To authenticate, issue or refresh licences and administer subscriptions | Performance of a contract and legitimate interest in preventing misuse |
+| You request support | Contact details and the report, files or message you choose to share | To investigate and answer your request | Performance of a contract or legitimate interest in assisting users |
 | You apply to Fistron for Startups | Company or team details, the founder's name and contact | To assess and run the programme | Steps before a contract at your request |
 | You are our business contact | Name, role, company, contact details, our correspondence, contracts and invoices | To manage the business relationship | Performance of a contract; legitimate interest; legal obligation |
 
@@ -41,6 +43,19 @@ It does not cover the data our customers put into Fistron when we host it for th
 **Our own servers** (app.fistron.io, auth.fistron.io and account.fistron.io) keep an access log of each request: IP address, time, the address requested, the response and browser type. CrowdSec, a security tool on those servers, reads it and blocks addresses that attack them. For each address it blocks, the address, the time and the kind of attack are shared with CrowdSec's community, and we receive the community's list of attacking addresses in return.
 
 We do not use your data for automated decisions that have legal or similarly significant effects on you, and we do not sell personal data.
+
+### When you run Fistron yourself
+
+Fistron checks the signature and validity of an installed licence locally. It also counts monthly committers within your installation. Neither operation needs to contact us. A connected installation can make the following requests. Each connection discloses the connecting IP address, time, requested address and client headers. A proxy may supply the address we see.
+
+- **Updates.** A command or page view can trigger the daily check for a signed release index and its signature. You can also request a check. Our service sees a generic client name. Older clients may send their installed version. These checks do not include a licence, organisation, project data or committer count.
+- **Downloads.** Installation, updates, bundle preparation and CI downloads can identify the channel, component, version, operating system and architecture. Scheduled image checks, starts and restarts can contact the registry automatically. Protected downloads or registry sign-in can send the full signed licence. This can identify the licence, account or organisation, issuer, audience, validity, plan, entitlements, limits, programme eligibility and any platform, repository and run binding.
+- **Sign-in.** Personal command-line sign-in can send a device name including the hostname and a device code. A saved sign-in can refresh automatically before other commands once a day or retry after a failure. Refresh and sign-out use a bearer credential. A file installed on its own does not sign you in.
+- **CI.** A job requesting a licence directly or through an online issuer can send the full CI identity token. Its claims may include the issuer, audience, subject, validity, owner, repository, visibility, run, event, branch and commit. A control plane requesting a licence also sends its organisation licence. For a pipeline token it sends the licence, tenant and pipeline token identifier and build identifier, excluding the pipeline secret and build URL.
+- **Subscriptions.** Where online billing is configured, opening the organisation page can send the licence for prices or billing details. Automatic hourly or requested refreshes can send it for renewal. Seat reporting sends the licence and active committer total, excluding individual names, addresses and their hashes. A purchase can also send the account or organisation identifiers, login, contact e-mail, plan, model choice, quantity, period, invite, agreement versions and return address. Direct Team setup can include the organisation name, a pseudonymous buyer identifier, verification proof and timestamp, and an IP address hash.
+- **Support.** There is no built-in automatic crash upload to us. Reports you choose to share can contain text, contact details, organisation, timestamps, software and browser versions, page and request details, errors, agent status and attachments. A configured tracker can receive reports and be checked for replies automatically. Opening a website link contacts that site before you submit a form. Older clients can include licence and contact details, version or invoice choices in a link.
+
+For isolation, use local packages, images and licences, enable offline mode on each component and block outbound access to supplier services on nodes and clients. Configure integrations and support destinations separately. A connected machine preparing an offline bundle still makes download requests.
 
 ## 4. Cookies and browser storage
 
@@ -101,6 +116,7 @@ This policy is written in English; we also publish it in Czech and Italian. The 
 
 ## 11. Versions of this policy
 
+- **18 December 2026:** sections 2 and 3 explain connections from self-hosted installations, including release checks, licensing, downloads, CI and support.
 - **11 December 2026:** section 5 names the companies that host our services and keep our backups, and points to our sub-processor list; section 7 says how long we keep the data of an organisation we host; sections 2 and 9 point to our Data Processing Agreement.
 - **3 December 2026:** section 4 says that the colour theme is the one value kept in your browser.
 - **1 December 2026:** the first version.
