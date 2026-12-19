@@ -51,7 +51,6 @@
   audience: engineering
   label: "Happy Path Story"
   shows: "A duck gets stuck between cart and order. The test story includes the missing payment step."
-  preview: true
 - id: continuous-verification
   solution: continuous-verification
   audience: engineering
