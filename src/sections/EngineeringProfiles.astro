@@ -1,0 +1,45 @@
+---
+import Section from "../components/Section.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import StatusBadge from "../components/StatusBadge.astro";
+import { section } from "../lib/content";
+
+const copy = await section("engineeringProfiles");
+---
+
+<Section id="profiles" labelledby="profiles-title" tone="mist">
+  <SectionHeading id="profiles-title" title={copy.title} intro={copy.intro}>
+    <StatusBadge capability="work-profiles" />
+  </SectionHeading>
+  <div class="profiles">
+    {copy.points?.map((profile) => (
+      <article>
+        <h3>{profile.title}</h3>
+        <p>{profile.text}</p>
+        <p>{profile.note}</p>
+        {profile.links.map(({ href, label }) => <a href={href}>{label} →</a>)}
+      </article>
+    ))}
+  </div>
+  <aside>
+    <h3>{copy.lead}</h3>
+    {copy.paragraphs?.map((line) => <p>{line}</p>)}
+    <p>{copy.note}</p>
+  </aside>
+</Section>
+
+<style>
+  .profiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    gap: 2rem 3rem;
+    margin-block: 2rem;
+  }
+  article, aside {
+    border-top: 1px solid var(--color-line);
+    padding-top: 1.25rem;
+  }
+  h3 { font-size: 1.3rem; color: var(--color-heading); }
+  p { max-width: 76ch; margin-block: 0.65rem; color: var(--color-muted); }
+  a { color: var(--color-indigo); font-weight: 500; }
+</style>
