@@ -30,6 +30,7 @@ const groups = heading
   {
     heading && (
       <SectionHeading id="solutions-title" title={copy.title} intro={copy.intro}>
+        <a href={copy.linkHref}>{copy.line} →</a>
         <div class="legend">
           <StatusBadge status="available" legend />
           <StatusBadge status="in-development" legend />
