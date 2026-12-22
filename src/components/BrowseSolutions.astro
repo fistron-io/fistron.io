@@ -12,7 +12,10 @@ const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults
       <button type="button" data-choice="profiles" aria-pressed="true">By profile</button>
       <button type="button" data-choice="topics" aria-pressed="false">By topic</button>
     </div>
-    <a class="all" href={href}>All solutions →</a>
+    <span class="destinations">
+      <a class="all" href={href}>All solutions →</a>
+      <a class="btn btn-primary buy" href="/pricing/#plans-title">Buy Fistron</a>
+    </span>
   </div>
   <div class="profiles">
     <div class="roles">
@@ -150,6 +153,9 @@ const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults
   [data-view="profiles"] .topics, [data-view="topics"] .profiles { display: none; }
   .switches, .context { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
   .switches { border-bottom: 1px solid var(--color-line); padding: 0 1.5rem; }
+  .destinations { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; }
+  .switches .buy { padding: .5rem 1rem; color: var(--btn-fg); }
+  .switches .buy:hover { color: var(--btn-fg); background: var(--btn-bg-hover); text-decoration: none; }
   .switches div { display: flex; gap: 1.5rem; }
   button, select { font: inherit; color: var(--color-ink-2); cursor: pointer; }
   button { background: none; font-weight: 500; border: 0; border-bottom: 3px solid transparent; padding: 1rem 0 .8rem; }
@@ -181,6 +187,8 @@ const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults
   .list .profile-link { order: 1; }
   .pick { margin: .85rem 0 .45rem; font-weight: 600; }
   .list .switches, .list .preview { padding: 0 .5rem .5rem; }
+  .list .destinations { width: 100%; justify-content: space-between; column-gap: .5rem; }
+  .list .switches .buy { padding: .625rem .75rem; font-size: .875rem; }
   .list .switches div { gap: .75rem; }
   .list .switches .all { font-size: .875rem; padding: .3rem 0; }
   .list .profile-link { padding: .5rem 0; }
