@@ -58,3 +58,12 @@ test("every work profile has one portrait shared by menus and films", () => {
   const faces = [...sprite.matchAll(/<symbol id="([^"]+)"/g)].map(match => match[1]);
   assert.deepEqual(faces.sort(), defaults.map(p => p.id).sort());
 });
+
+test("every named work group has a symbol keyed by its product ID", () => {
+  const ids = new Set(groups.filter(g => g.title).map(g => g.id));
+  const symbols = read("../components/WorkSymbols.astro");
+  for (const id of ids) {
+    assert.ok(id);
+    assert.equal(symbols.split('id="work-icon-' + id + '"').length, 2);
+  }
+});

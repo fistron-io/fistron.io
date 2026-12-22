@@ -42,8 +42,8 @@ const code = ts.transpileModule("const ORDER = " + load("menuorder.json") + ";\n
 const { arrange, NONE, PROFILES } = await import("data:text/javascript;base64," + Buffer.from(code.outputText).toString("base64"));
 const groups = [];
 function menu(all, view, profile) {
-  return arrange(all, view, NONE, profile).sections.map(({ title, views }) => {
-    const group = { title, pages: views.map(v => v.label) };
+  return arrange(all, view, NONE, profile).sections.map(({ id, title, views }) => {
+    const group = { id, title, pages: views.map(v => v.label) };
     const index = groups.findIndex(g => JSON.stringify(g) === JSON.stringify(group));
     return index < 0 ? groups.push(group) - 1 : index;
   });

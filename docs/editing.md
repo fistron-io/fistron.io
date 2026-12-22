@@ -490,3 +490,9 @@ and finally `#happy`. The menu uses the last frame. Keep the glasses,
 hair, headset and palette fixed across shots. Check the result at
 portrait size and in motion. A shared film may appear in several
 playlists. Preview a cut separately before replacing any shared asset.
+
+Use the group IDs from the menu export for the symbols in
+`src/components/WorkSymbols.astro`. Copy the static geometry of
+`GROUP_ICONS` in the matching release's `ui/src/nav.tsx`. Services has
+a pulse here until the product supplies its own symbol. Keep the
+disclosure chevron on the group and the arrow on each destination.
