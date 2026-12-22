@@ -143,14 +143,45 @@ const current = Astro.url.pathname.startsWith(href);
 <style>
   .dropdown {
     position: relative;
-  }
-  .dropdown {
     display: inline-flex;
     align-items: center;
+    align-self: stretch;
+    margin-inline: -12px -8px;
+    padding-inline: 12px 8px;
     gap: 2px;
   }
+  .dropdown.open,
+  .dropdown:not(.dismissed):focus-within {
+    --show-menu: block;
+    --turn: 180deg;
+    --active-ink: var(--color-leaf-text);
+  }
+  @media (hover: hover) {
+    .dropdown:not(.dismissed):hover {
+      --show-menu: block;
+      --turn: 180deg;
+      --active-ink: var(--color-leaf-text);
+    }
+  }
+  /* The tab covers just the first pixel of the sheet's border. */
+  .dropdown::before {
+    content: "";
+    display: var(--show-menu, none);
+    position: absolute;
+    inset: 12px 0 -1px;
+    z-index: 7;
+    border: 1px solid var(--color-control);
+    border-top: 3px solid var(--color-leaf-text);
+    border-bottom: 0;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    background: var(--surface-card);
+    pointer-events: none;
+  }
+  .trigger, .toggle {
+    position: relative;
+    z-index: 8;
+  }
   .trigger {
-    color: var(--color-ink-2);
     text-decoration: none;
   }
   .toggle {
@@ -160,50 +191,36 @@ const current = Astro.url.pathname.startsWith(href);
     border: 0;
     background: none;
     font: inherit;
-    color: var(--color-ink-2);
     cursor: pointer;
   }
-  .trigger:hover,
-  .trigger.current,
-  .toggle:hover,
-  .toggle.current,
-  .dropdown.open .trigger,
-  .dropdown.open .toggle {
-    color: var(--color-indigo);
+  .dropdown .trigger, .dropdown .toggle {
+    color: var(--active-ink, var(--color-ink-2));
+  }
+  .dropdown .current {
+    color: var(--active-ink, var(--color-indigo));
   }
   .chevron {
     transition: transform 0.15s ease;
-  }
-  .dropdown.open .chevron {
-    transform: rotate(180deg);
+    transform: rotate(var(--turn, 0deg));
   }
   .panel {
-    display: none;
+    display: var(--show-menu, none);
     position: absolute;
     top: 100%;
-    left: -48px;
-    width: min(62rem, 80vw);
+    left: 0;
+    width: min(62rem, 78vw);
     z-index: 6;
-    /* the padding bridges the gap to the trigger, so hover is not lost */
-    padding-top: 14px;
     white-space: normal;
-  }
-  .dropdown.open .panel,
-  .dropdown:not(.dismissed):focus-within .panel {
-    display: block;
-  }
-  @media (hover: hover) {
-    .dropdown:not(.dismissed):hover .panel {
-      display: block;
-    }
   }
   .sheet {
     max-height: 78dvh;
     overflow: auto;
     background: var(--surface-card);
     border: 1px solid var(--color-control);
-    border-radius: var(--radius-card);
+    border-radius: 0 var(--radius-card) var(--radius-card) var(--radius-card);
     box-shadow: var(--menu-shadow);
+    /* Leave the navigation above the sheet at full contrast. */
+    clip-path: inset(0 -100vw -100vh);
   }
   .columns {
     display: grid;
@@ -257,6 +274,15 @@ const current = Astro.url.pathname.startsWith(href);
     padding: 10px 12px;
     color: var(--color-ink);
     border-radius: var(--radius-sm);
+  }
+  .folded[open] > summary {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    font-weight: 600;
+    color: var(--color-leaf-text);
+    box-shadow: inset 3px 0 var(--color-leaf-text);
+    background: var(--color-paper);
   }
   .folded summary:hover {
     background: var(--color-paper);
