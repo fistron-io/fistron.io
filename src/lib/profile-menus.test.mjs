@@ -67,3 +67,9 @@ test("every named work group has a symbol keyed by its product ID", () => {
     assert.equal(symbols.split('id="work-icon-' + id + '"').length, 2);
   }
 });
+
+test("the mobile profile layout only applies outside By topic", () => {
+  const menu = read("../components/BrowseSolutions.astro");
+  assert.match(menu, /\.list:not\(\[data-view="topics"\]\) \.profiles/);
+  assert.doesNotMatch(menu, /\.list \.profiles\s*\{\s*display:\s*block/);
+});

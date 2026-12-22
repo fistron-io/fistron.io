@@ -294,7 +294,7 @@ const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults
     text-decoration: underline;
   }
   small { display: block; margin-top: .65rem; color: var(--color-muted); font-size: .8125rem; }
-  .list .profiles { display: block; }
+  .list:not([data-view="topics"]) .profiles { display: block; }
   .list[data-view] .roles { display: none; }
   .list .preview { flex-direction: column; }
   .list[data-view="profiles"] .preview { display: flex; }
