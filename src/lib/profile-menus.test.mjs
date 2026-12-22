@@ -7,6 +7,12 @@ const read = file => readFileSync(new URL(file, import.meta.url), "utf8");
 const { defaults, groups } = JSON.parse(read("./profile-menus.json"));
 const profiles = parse(read("../content/en/sections.yaml")).engineeringProfiles.points;
 
+test("each profile has its own question in the Solutions menu", () => {
+  const questions = profiles.map(p => p.note?.trim());
+  assert.ok(questions.every(Boolean));
+  assert.equal(new Set(questions).size, defaults.length);
+});
+
 test("each profile has both menus, with the work pages of a direct project member", () => {
   assert.deepEqual(defaults.map(p => [p.id, p.title]), profiles.map(p => [p.profile, p.title]));
   for (const p of defaults) {

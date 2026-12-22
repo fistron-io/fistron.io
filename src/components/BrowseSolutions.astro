@@ -1,5 +1,17 @@
 ---
 import { defaults } from "../lib/profile-menus.json";
+import { section } from "../lib/content";
+
+const profiles = await section("engineeringProfiles");
+const icons: Record<string, string> = {
+  "development-engineer": "M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16",
+  "quality-engineer": "M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8.5 12l2.5 2.5L16 9",
+  "platform-engineer": "M3 4h18v6H3z M3 14h18v6H3z M7 7h1m-1 10h1",
+  "development-manager": "M4 3v17h17 M8 15v-4m5 4V5m5 10V8",
+  "quality-manager": "M9 5H5v16h14V5h-4 M9 3h6v4H9z M8.5 14l2.5 2.5L16 11",
+  "platform-manager": "M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5",
+  "engineering-manager": "M9 3h6v5H9z M12 8v4 M5 16v-4h14v4 M2 16h6v5H2z M16 16h6v5h-6z",
+};
 
 interface Props { href: string; variant: "bar" | "list" }
 const { href, variant } = Astro.props;
@@ -20,7 +32,13 @@ const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults
   <div class="profiles">
     <div class="roles">
       {defaults.map(p => (
-        <a href={path(p.id)} data-profile={p.id} aria-current={p.id === active.id ? "true" : undefined}>
+        <a href={path(p.id)} data-profile={p.id}
+          data-question={profiles.points?.find(point => point.profile === p.id)?.note}
+          aria-current={p.id === active.id ? "true" : undefined}>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d={icons[p.id]} />
+          </svg>
           {p.title}
         </a>
       ))}
@@ -38,6 +56,7 @@ const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults
           <option value="local">On my laptop</option>
         </select>
       </div>
+      <p class="question"></p>
       <div class="pages"></div>
       <small>Your permissions can hide pages. Switching profiles keeps your licence.</small>
     </div>
@@ -80,6 +99,7 @@ const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults
     const choices = root.querySelectorAll<HTMLButtonElement>("[data-choice]");
     const roles = root.querySelectorAll<HTMLAnchorElement>("[data-profile]");
     const link = root.querySelector<HTMLAnchorElement>(".profile-link")!;
+    const question = root.querySelector<HTMLElement>(".question")!;
     const where = root.querySelector<HTMLSelectElement>(".where")!;
     const pick = root.querySelector<HTMLSelectElement>(".pick");
     const pages = root.querySelector<HTMLElement>(".pages")!;
@@ -89,6 +109,7 @@ const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults
       const current = selected();
       const profile = defaults.find(p => p.id === current.dataset.profile)!;
       const mode = where.value === "local" ? "local" : "project";
+      question.textContent = current.dataset.question ?? "";
       link.href = current.href;
       link.textContent = profile.title + " →";
       renderGroups(pages, current.href, mode, profile[mode], pick ? "mobile" : "main");
@@ -164,18 +185,67 @@ const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults
   .browser a:hover, .pages :global(a:hover) { text-decoration: underline; }
   .browser .all, .browser .profile-link { color: var(--color-indigo); font-weight: 600; }
   .profiles { display: grid; grid-template-columns: 16rem 1fr; }
-  .roles { padding: 1rem .75rem; background: var(--color-paper); }
-  .roles a { display: flex; justify-content: space-between; align-items: center; padding: .8rem; border-radius: var(--radius-sm); font-weight: 500; }
-  .roles a::after { content: "›"; font-size: 1.25rem; line-height: 1; }
-  .roles a[aria-current] { color: var(--color-indigo); background: var(--surface-page); box-shadow: inset 3px 0 var(--color-indigo); }
-  .preview { padding: 1rem 1.5rem; min-width: 0; }
+  .roles {
+    padding: .8rem 0 .8rem .75rem;
+    background: var(--color-paper);
+    box-shadow: inset -1px 0 var(--color-line);
+  }
+  .roles a {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .9rem .85rem;
+    border: 1px solid transparent;
+    border-inline-end: 0;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    font-weight: 500;
+  }
+  .roles svg { flex: none; }
+  .roles [data-profile="development-manager"] { margin-top: 1rem; }
+  .roles a[aria-current] {
+    color: var(--color-heading);
+    font-weight: 600;
+    background: var(--surface-page);
+    border-color: var(--color-line);
+    box-shadow: inset 3px 0 var(--color-leaf-text);
+  }
+  .roles a[aria-current] svg, .browser .profile-link { color: var(--color-leaf-text); }
+  .preview { padding: 1.15rem 1.5rem 1rem; min-width: 0; background: var(--surface-page); }
   .profile-link { font-size: 1.125rem; }
+  .question { color: var(--color-ink-2); margin: .15rem 0 0; font-size: inherit; }
   select { background: var(--surface-page); border: 1px solid var(--color-control); border-radius: var(--radius-sm); padding: .35rem; }
   .pages > :global(div) { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding: .65rem 0; }
   .pages :global(details) { border-top: 1px solid var(--color-line-soft); }
-  .pages :global(summary) { padding: .55rem 0; color: var(--color-heading); cursor: pointer; font-weight: 600; }
-  .pages :global(summary::marker) { color: var(--color-indigo); }
-  .pages :global(details div) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .1rem 1rem; padding: 0 0 .65rem 1rem; }
+  .pages :global(summary) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .6rem .25rem .6rem 0;
+    color: var(--color-heading);
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .pages :global(summary::-webkit-details-marker) { display: none; }
+  .pages :global(summary::after) {
+    content: "";
+    width: .45rem;
+    height: .45rem;
+    flex: none;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  .pages :global(details[open] summary::after) { transform: rotate(225deg); }
+  .pages :global(summary:hover) { color: var(--color-leaf-text); }
+  .pages :global(details div) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .1rem 1rem;
+    margin: 0 0 .8rem;
+    padding: 0 0 0 1rem;
+    border-left: 2px solid var(--color-line);
+  }
   .pages :global(a) { display: block; padding: .25rem 0; color: var(--color-ink-2); }
   small { display: block; margin-top: .65rem; color: var(--color-muted); font-size: .8125rem; }
   .list .profiles { display: block; }
