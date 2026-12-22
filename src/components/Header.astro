@@ -1,5 +1,6 @@
 ---
 import { site } from "../config/site";
+import WorkSymbols from "./WorkSymbols.astro";
 import Wordmark from "./Wordmark.astro";
 import Fistronek from "./Fistronek.astro";
 import NavLink from "./NavLink.astro";
@@ -8,6 +9,7 @@ import SolutionsMenu from "./SolutionsMenu.astro";
 ---
 
 <header class="header">
+  <WorkSymbols />
   <div class="wrap bar">
     <div class="brand">
       <a href="/" class="home" aria-label="Fistron home"><Wordmark egg /></a>
@@ -20,7 +22,7 @@ import SolutionsMenu from "./SolutionsMenu.astro";
           item.menu === "solutions" && item.href ? (
             <SolutionsMenu label={item.label} href={item.href} />
           ) : (
-            <NavLink item={item} compact />
+            <NavLink item={item} compact navigation />
           ),
         )
       }
@@ -40,7 +42,7 @@ import SolutionsMenu from "./SolutionsMenu.astro";
             item.menu === "solutions" && item.href ? (
               <SolutionsMenu label={item.label} href={item.href} variant="list" />
             ) : (
-              <NavLink item={item} />
+              <NavLink item={item} navigation />
             ),
           )
         }
@@ -73,6 +75,8 @@ import SolutionsMenu from "./SolutionsMenu.astro";
 
 <style>
   .header {
+    --menu-shadow: 0 16px 48px -12px rgb(4 10 32 / 45%),
+      0 2px 6px rgb(4 10 32 / 14%), 0 0 0 150vmax rgb(7 15 41 / 18%);
     position: sticky;
     top: 0;
     z-index: 5;
@@ -84,8 +88,8 @@ import SolutionsMenu from "./SolutionsMenu.astro";
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding-top: 18px;
-    padding-bottom: 18px;
+    --bar-padding: 18px;
+    padding-block: var(--bar-padding);
   }
   .home {
     text-decoration: none;
@@ -132,6 +136,9 @@ import SolutionsMenu from "./SolutionsMenu.astro";
   }
   .nav {
     display: flex;
+    align-items: center;
+    align-self: stretch;
+    margin-block: calc(-1 * var(--bar-padding));
     gap: 20px;
     font-size: 0.9375rem;
     white-space: nowrap;
@@ -145,6 +152,25 @@ import SolutionsMenu from "./SolutionsMenu.astro";
   .nav :global(a:hover),
   .actions :global(a.signin:hover) {
     color: var(--color-indigo);
+  }
+  .nav > :global(a) {
+    position: relative;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    padding-inline: 8px;
+    margin-inline: -8px;
+  }
+  .nav > :global(a:is(:hover, :focus-visible, [aria-current="page"])) {
+    color: var(--color-leaf-text);
+  }
+  .nav > :global(a:is(:hover, :focus-visible, [aria-current="page"])::before) {
+    content: "";
+    position: absolute;
+    inset: 12px 0 0;
+    border-top: 3px solid currentColor;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    pointer-events: none;
   }
   .actions {
     display: flex;
@@ -172,19 +198,30 @@ import SolutionsMenu from "./SolutionsMenu.astro";
   .menu summary::-webkit-details-marker {
     display: none;
   }
+  .menu[open] > summary {
+    position: relative;
+    z-index: 6;
+    color: var(--color-leaf-text);
+    background: var(--surface-card);
+    border-bottom-color: var(--surface-card);
+    border-radius: var(--radius) var(--radius) 0 0;
+    box-shadow: inset 0 3px var(--color-leaf-text);
+  }
   .menu nav {
     position: absolute;
     right: 0;
-    top: calc(100% + 8px);
+    top: calc(100% - 1px);
     z-index: 5;
     display: grid;
     width: min(23rem, calc(100vw - 3rem));
     max-height: calc(100vh - 100px);
     overflow-y: auto;
+    scroll-padding-top: 3.5rem;
     padding: 8px;
-    background: var(--surface-page);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-card);
+    background: var(--surface-card);
+    box-shadow: var(--menu-shadow);
+    border: 1px solid var(--color-control);
+    border-radius: var(--radius-card) 0 var(--radius-card) var(--radius-card);
   }
   .menu nav :global(a),
   .menu nav :global(.soon) {
@@ -194,6 +231,12 @@ import SolutionsMenu from "./SolutionsMenu.astro";
     border-radius: var(--radius-sm);
   }
   .menu nav :global(a:hover) {
+    background: var(--color-paper);
+  }
+
+  .menu nav > :global(a:is(:hover, :focus-visible, [aria-current="page"])) {
+    color: var(--color-leaf-text);
+    box-shadow: inset 3px 0 currentColor;
     background: var(--color-paper);
   }
 

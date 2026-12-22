@@ -475,3 +475,42 @@ only: a programme is its plan's column. `/startups/` takes its words from
 `sections.yaml`; Expand and grow your business links it as its `part`.
 "Trial" is not said as a tier's name: the words "free trial" stay once,
 in the Pilot's `for`.
+
+### People in the profile menu
+
+Each work profile in `src/lib/profile-menus.json` has a matching symbol
+in `public/profile-faces.svg`. The two menu layouts, the Solutions overview and the profile headers share this file.
+The name carries the meaning, so the portrait is decorative.
+Keep the same person in the close-ups of a profile film. Fištrónek
+remains the guide in the action scenes.
+
+For a film, take the symbol with its definitions and set the reference
+on its `expression` element to `#tired`, then `#frustrated` or `#worried`,
+and finally `#happy`. The menu uses the last frame. Keep the glasses,
+hair, headset and palette fixed across shots. Check the result at
+portrait size and in motion. A shared film may appear in several
+playlists. Preview a cut separately before replacing any shared asset.
+
+Use the group IDs from the menu export for the symbols in
+`src/components/WorkSymbols.astro`. Copy the static geometry of
+`GROUP_ICONS` in the matching release's `ui/src/nav.tsx`. Services has
+a pulse here until the product supplies its own symbol. Keep the
+disclosure chevron on the group and the arrow on each destination.
+
+### Film cuts for work profiles
+
+The seven profile galleries use `public/films/profiles/<profile>/<film>.mp4`.
+They share the original posters, which show the task. The home page, topic
+pages and general gallery keep the originals in `public/films/`.
+
+After changing a portrait, playlist or source film, check the scene boundaries
+before rendering. The source must be silent 1280 × 720 video at 30 fps.
+For the 21-second films, the portrait shots occupy frames 0–53, 150–173
+and 312–386. For Shift Left they occupy 0–26, 105–119 and 810–854.
+Count from zero. Keep the timing of the steps, the action and the end card.
+
+With the site dependencies, FFmpeg and ffprobe installed, run
+`node scripts/profile-films.mjs platform-engineer` for one profile or
+`node scripts/profile-films.mjs` for all profiles. Check playback of each
+changed cut, including the first and last frame of every transition.
+Check both the initial player and a second choice from its playlist.

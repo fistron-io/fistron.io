@@ -8,9 +8,9 @@ const films = read("../content/en/films.yaml");
 const solutions = read("../content/en/solutions.yaml");
 const capabilities = read("../content/en/capabilities.yaml");
 
-test("each film has its video and its still, and nothing else is in public/films/", () => {
+test("each film has its video and its still, alongside the profiles directory", () => {
   const files = readdirSync(new URL("../../public/films/", import.meta.url)).sort();
-  const expected = films.flatMap((film) => [`${film.id}.jpg`, `${film.id}.mp4`]).sort();
+  const expected = films.flatMap((film) => [`${film.id}.jpg`, `${film.id}.mp4`]).concat("profiles").sort();
   assert.deepEqual(files, expected);
 });
 

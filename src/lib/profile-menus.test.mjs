@@ -7,6 +7,12 @@ const read = file => readFileSync(new URL(file, import.meta.url), "utf8");
 const { defaults, groups } = JSON.parse(read("./profile-menus.json"));
 const profiles = parse(read("../content/en/sections.yaml")).engineeringProfiles.points;
 
+test("each profile has its own question in the Solutions menu", () => {
+  const questions = profiles.map(p => p.note?.trim());
+  assert.ok(questions.every(Boolean));
+  assert.equal(new Set(questions).size, defaults.length);
+});
+
 test("each profile has both menus, with the work pages of a direct project member", () => {
   assert.deepEqual(defaults.map(p => [p.id, p.title]), profiles.map(p => [p.profile, p.title]));
   for (const p of defaults) {
@@ -45,4 +51,25 @@ test("every default work page has a unique deep link within its profile", async 
     assert.equal(new Set(ids).size, ids.length);
     assert.ok(ids.every(id => /^work-(local|project)-[a-z0-9-]+$/.test(id)));
   }
+});
+
+test("every work profile has one portrait shared by menus and films", () => {
+  const sprite = read("../../public/profile-faces.svg");
+  const faces = [...sprite.matchAll(/<symbol id="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(faces.sort(), defaults.map(p => p.id).sort());
+});
+
+test("every named work group has a symbol keyed by its product ID", () => {
+  const ids = new Set(groups.filter(g => g.title).map(g => g.id));
+  const symbols = read("../components/WorkSymbols.astro");
+  for (const id of ids) {
+    assert.ok(id);
+    assert.equal(symbols.split('id="work-icon-' + id + '"').length, 2);
+  }
+});
+
+test("the mobile profile layout only applies outside By topic", () => {
+  const menu = read("../components/BrowseSolutions.astro");
+  assert.match(menu, /\.list:not\(\[data-view="topics"\]\) \.profiles/);
+  assert.doesNotMatch(menu, /\.list \.profiles\s*\{\s*display:\s*block/);
 });

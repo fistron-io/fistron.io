@@ -1,0 +1,7 @@
+---
+interface Props { profile: string; size: number }
+const { profile, size } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 120 120" aria-hidden="true">
+  <use href={`/profile-faces.svg#${profile}`} />
+</svg>

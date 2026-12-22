@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
 
 const load = name => parse(readFileSync(new URL("../content/en/" + name + ".yaml", import.meta.url), "utf8"));
@@ -39,4 +39,19 @@ test("choosing a work profile leaves sign-in and licence ownership separate", ()
   assert.doesNotMatch(individual.note, /sign in with GitHub or GitLab/);
   assert.match(individual.note, /Fistron number/);
   assert.match(team.note, /organisation/);
+});
+
+test("every profile has exactly its own playlist with the MP4 index at the start", () => {
+  const root = new URL("../../public/films/profiles/", import.meta.url);
+  assert.deepEqual(readdirSync(root).sort(), profiles.map(p => p.profile).sort());
+  for (const profile of profiles) {
+    const folder = new URL(profile.profile + "/", root);
+    assert.deepEqual(readdirSync(folder).sort(), profile.films.map(id => id + ".mp4").sort());
+    for (const id of profile.films) {
+      const file = new URL(id + ".mp4", folder);
+      const data = readFileSync(file);
+      assert.equal(data.toString("ascii", 4, 8), "ftyp");
+      assert.ok(data.indexOf("moov") > 0 && data.indexOf("moov") < data.indexOf("mdat"));
+    }
+  }
 });

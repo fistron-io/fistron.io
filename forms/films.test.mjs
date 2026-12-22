@@ -67,3 +67,15 @@ test("If-Range of another version gets the whole file; a missing film stays the 
   assert.equal((await film(ask(), { ASSETS: assets(404) })).status, 404);
   assert.equal((await film(ask({}, "POST"), { ASSETS: assets() })).status, 405);
 });
+
+test("the profile player can request the first two bytes through the film route", async () => {
+  const { default: worker } = await import("./worker.mjs");
+  const url = "https://example.test/films/profiles/platform-engineer/cause.mp4";
+  const request = new Request(url, { headers: { Range: "bytes=0-1" } });
+  const env = { ASSETS: assets() };
+  const response = await worker.fetch(request, env);
+  assert.equal(response.status, 206);
+  assert.equal(response.headers.get("Content-Range"), "bytes 0-1/100");
+  assert.deepEqual([...new Uint8Array(await response.arrayBuffer())], [0, 1]);
+  assert.equal(env.ASSETS.seen[0].url, url);
+});

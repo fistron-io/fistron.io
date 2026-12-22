@@ -1,6 +1,7 @@
 {
   "groups": [
     {
+      "id": "start",
       "title": "",
       "pages": [
         "Fištrónek",
@@ -9,6 +10,7 @@
       ]
     },
     {
+      "id": "control",
       "title": "Control and changes",
       "pages": [
         "Pull and merge requests",
@@ -21,6 +23,7 @@
       ]
     },
     {
+      "id": "ci",
       "title": "QA failures",
       "pages": [
         "Investigate a failed build",
@@ -31,6 +34,7 @@
       ]
     },
     {
+      "id": "quality",
       "title": "Quality and delivery",
       "pages": [
         "Test plan",
@@ -45,6 +49,7 @@
       ]
     },
     {
+      "id": "boards",
       "title": "Boards",
       "pages": [
         "Project's dashboard",
@@ -58,6 +63,7 @@
       ]
     },
     {
+      "id": "growth",
       "title": "Transformation and expansion",
       "pages": [
         "My growth",
@@ -68,6 +74,7 @@
       ]
     },
     {
+      "id": "compliance",
       "title": "Compliance, certifications and sovereignty",
       "pages": [
         "Compliance",
@@ -77,6 +84,7 @@
       ]
     },
     {
+      "id": "start",
       "title": "",
       "pages": [
         "Overview",
@@ -84,6 +92,7 @@
       ]
     },
     {
+      "id": "control",
       "title": "Control and changes",
       "pages": [
         "Check my changes",
@@ -91,6 +100,7 @@
       ]
     },
     {
+      "id": "runs",
       "title": "Runs and proposals",
       "pages": [
         "Why your last run failed",
@@ -103,6 +113,7 @@
       ]
     },
     {
+      "id": "growth",
       "title": "Transformation and expansion",
       "pages": [
         "Agile Transformation",
@@ -111,6 +122,7 @@
       ]
     },
     {
+      "id": "setup",
       "title": "Setup and settings",
       "pages": [
         "Get started",
@@ -122,6 +134,7 @@
       ]
     },
     {
+      "id": "control",
       "title": "Control and changes",
       "pages": [
         "Daily CI review",
@@ -134,6 +147,7 @@
       ]
     },
     {
+      "id": "services",
       "title": "Services",
       "pages": [
         "Services",
@@ -142,6 +156,7 @@
       ]
     },
     {
+      "id": "control",
       "title": "Control and changes",
       "pages": [
         "Pull and merge requests",

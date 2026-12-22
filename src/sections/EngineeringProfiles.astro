@@ -1,5 +1,8 @@
 ---
 import { defaults, groups } from "../lib/profile-menus.json";
+import ProfileFace from "../components/ProfileFace.astro";
+import WorkIcon from "../components/WorkIcon.astro";
+import { workPage } from "../lib/work-page.mjs";
 import Section from "../components/Section.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import StatusBadge from "../components/StatusBadge.astro";
@@ -9,7 +12,7 @@ const copy = await section("engineeringProfiles");
 function firstGroup(id?: string) {
   const menu = defaults.find(p => p.id === id);
   if (!menu) throw new Error("Missing profile " + id);
-  return groups[menu.project[1]];
+  return { ...groups[menu.project[1]], profile: menu.id, href: "/solutions/profiles/" + menu.id + "/" };
 }
 const identity = await section("profileIdentity");
 ---
@@ -19,15 +22,25 @@ const identity = await section("profileIdentity");
     <StatusBadge capability="work-profiles" />
   </SectionHeading>
   <div class="profiles">
-    {copy.points?.map((profile) => (
-      <article>
-        <h3>{profile.title}</h3>
-        <p>{profile.note}</p>
-        <p class="sample"><strong>{firstGroup(profile.profile).title}</strong><br />
-          {firstGroup(profile.profile).pages.slice(0, 3).join(" · ")}</p>
-        <a href={`/solutions/profiles/${profile.profile}/`}>Explore {profile.title} →</a>
-      </article>
-    ))}
+    {copy.points?.map((profile) => {
+      const first = firstGroup(profile.profile);
+      return <article>
+        <div class="person">
+          <ProfileFace profile={first.profile} size={72} />
+          <div>
+            <h3>{profile.title}</h3>
+            <p>{profile.note}</p>
+          </div>
+        </div>
+        <strong><WorkIcon id={first.id} />{first.title}</strong>
+        <div class="tasks">
+          {first.pages.slice(0, 3).map(page => (
+            <a href={first.href + "#" + workPage("project", page)}>{page}</a>
+          ))}
+        </div>
+        <a class="explore" href={first.href}>Explore {profile.title} →</a>
+      </article>;
+    })}
   </div>
   <p><a href="#films">All films</a> · <a href="#solutions">All solutions</a></p>
   <h3 id="identity">{identity.title}</h3>
@@ -43,8 +56,24 @@ const identity = await section("profileIdentity");
     gap: 2rem 3rem;
     margin-block: 2rem;
   }
-  .sample strong { color: var(--color-heading); font-weight: 500; }
+  .person { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.2rem; }
+  .person :global(svg) { flex: none; }
+  .person p { margin: .25rem 0 0; }
+  strong { color: var(--color-heading); font-weight: 600; }
+  .tasks { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .7rem 1rem; }
+  .tasks a {
+    padding: .5rem .75rem;
+    background: var(--surface-card);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+  }
+  .tasks a::after { content: " →"; color: var(--color-leaf-text); white-space: pre; }
+  .tasks a:hover, .tasks a:focus-visible { border-color: var(--color-leaf-text); text-decoration: underline; }
+  .explore { align-self: flex-start; margin-top: auto; }
   article {
+    display: flex;
+    flex-direction: column;
     border-top: 1px solid var(--color-line);
     padding-top: 1.25rem;
   }
