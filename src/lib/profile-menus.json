@@ -1,0 +1,300 @@
+{
+  "groups": [
+    {
+      "title": "",
+      "pages": [
+        "Fištrónek",
+        "Work",
+        "Tickets"
+      ]
+    },
+    {
+      "title": "Control and changes",
+      "pages": [
+        "Pull and merge requests",
+        "Daily CI review",
+        "Check my changes",
+        "The audit",
+        "Quality health audit",
+        "Where your data went",
+        "Notifications"
+      ]
+    },
+    {
+      "title": "QA failures",
+      "pages": [
+        "Investigate a failed build",
+        "Flaky tests",
+        "Broken tests",
+        "Investigate an issue",
+        "Repairs"
+      ]
+    },
+    {
+      "title": "Quality and delivery",
+      "pages": [
+        "Test plan",
+        "Fast feedback",
+        "Proposed tests",
+        "Manual verification",
+        "Install each pull request",
+        "The organisation's test plan",
+        "Distributed Continuous Verification",
+        "Migrations",
+        "Shift Left"
+      ]
+    },
+    {
+      "title": "Boards",
+      "pages": [
+        "Project's dashboard",
+        "Improvement Plan",
+        "For management",
+        "The team's priorities",
+        "Goals",
+        "Reports",
+        "The organisation's dashboard",
+        "Solutions"
+      ]
+    },
+    {
+      "title": "Transformation and expansion",
+      "pages": [
+        "My growth",
+        "Your team's growth",
+        "Grow your capacity and become a developer",
+        "Agile Transformation",
+        "Expand and grow your business"
+      ]
+    },
+    {
+      "title": "Compliance, certifications and sovereignty",
+      "pages": [
+        "Compliance",
+        "Tasks and findings",
+        "Approvals",
+        "Audit packages"
+      ]
+    },
+    {
+      "title": "",
+      "pages": [
+        "Overview",
+        "Fištrónek"
+      ]
+    },
+    {
+      "title": "Control and changes",
+      "pages": [
+        "Check my changes",
+        "Where your data went"
+      ]
+    },
+    {
+      "title": "Runs and proposals",
+      "pages": [
+        "Why your last run failed",
+        "Investigate a failed build",
+        "Investigate an issue",
+        "Runs",
+        "Operations",
+        "Proposals",
+        "Documents"
+      ]
+    },
+    {
+      "title": "Transformation and expansion",
+      "pages": [
+        "Agile Transformation",
+        "My growth",
+        "Grow your capacity and become a developer"
+      ]
+    },
+    {
+      "title": "Setup and settings",
+      "pages": [
+        "Get started",
+        "Setup",
+        "Add Fistron to your CI",
+        "Settings",
+        "Model endpoints",
+        "Repository settings"
+      ]
+    },
+    {
+      "title": "Control and changes",
+      "pages": [
+        "Daily CI review",
+        "Pull and merge requests",
+        "Check my changes",
+        "The audit",
+        "Quality health audit",
+        "Where your data went",
+        "Notifications"
+      ]
+    },
+    {
+      "title": "Services",
+      "pages": [
+        "Services",
+        "Incidents",
+        "Deployments"
+      ]
+    },
+    {
+      "title": "Control and changes",
+      "pages": [
+        "Pull and merge requests",
+        "Check my changes",
+        "The audit",
+        "Quality health audit",
+        "Where your data went",
+        "Notifications"
+      ]
+    }
+  ],
+  "defaults": [
+    {
+      "id": "development-engineer",
+      "title": "Development Engineer",
+      "project": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "local": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "quality-engineer",
+      "title": "Quality Engineer",
+      "project": [
+        0,
+        12,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "local": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "platform-engineer",
+      "title": "Platform Engineer",
+      "project": [
+        0,
+        13,
+        14,
+        6,
+        2,
+        3,
+        4,
+        5
+      ],
+      "local": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "development-manager",
+      "title": "Development Manager",
+      "project": [
+        0,
+        4,
+        1,
+        3,
+        2,
+        5,
+        6
+      ],
+      "local": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "quality-manager",
+      "title": "Quality Manager",
+      "project": [
+        0,
+        4,
+        3,
+        2,
+        1,
+        5,
+        6
+      ],
+      "local": [
+        7,
+        9,
+        8,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "platform-manager",
+      "title": "Platform Manager",
+      "project": [
+        0,
+        13,
+        4,
+        6,
+        3,
+        1,
+        2,
+        5
+      ],
+      "local": [
+        7,
+        9,
+        8,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "engineering-manager",
+      "title": "Engineering Manager",
+      "project": [
+        0,
+        4,
+        3,
+        1,
+        2,
+        5,
+        6
+      ],
+      "local": [
+        7,
+        9,
+        8,
+        10,
+        11
+      ]
+    }
+  ]
+}

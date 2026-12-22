@@ -1,10 +1,16 @@
 ---
+import { defaults, groups } from "../lib/profile-menus.json";
 import Section from "../components/Section.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import StatusBadge from "../components/StatusBadge.astro";
 import { section } from "../lib/content";
 
 const copy = await section("engineeringProfiles");
+function firstGroup(id?: string) {
+  const menu = defaults.find(p => p.id === id);
+  if (!menu) throw new Error("Missing profile " + id);
+  return groups[menu.project[1]];
+}
 const identity = await section("profileIdentity");
 ---
 
@@ -17,6 +23,8 @@ const identity = await section("profileIdentity");
       <article>
         <h3>{profile.title}</h3>
         <p>{profile.note}</p>
+        <p class="sample"><strong>{firstGroup(profile.profile).title}</strong><br />
+          {firstGroup(profile.profile).pages.slice(0, 3).join(" · ")}</p>
         <a href={`/solutions/profiles/${profile.profile}/`}>Explore {profile.title} →</a>
       </article>
     ))}
@@ -35,6 +43,7 @@ const identity = await section("profileIdentity");
     gap: 2rem 3rem;
     margin-block: 2rem;
   }
+  .sample strong { color: var(--color-heading); font-weight: 500; }
   article {
     border-top: 1px solid var(--color-line);
     padding-top: 1.25rem;

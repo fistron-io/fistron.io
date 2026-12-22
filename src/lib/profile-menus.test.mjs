@@ -1,0 +1,38 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { parse } from "yaml";
+
+const read = file => readFileSync(new URL(file, import.meta.url), "utf8");
+const { defaults, groups } = JSON.parse(read("./profile-menus.json"));
+const profiles = parse(read("../content/en/sections.yaml")).engineeringProfiles.points;
+
+test("each profile has both menus, with the work pages of a direct project member", () => {
+  assert.deepEqual(defaults.map(p => [p.id, p.title]), profiles.map(p => [p.profile, p.title]));
+  for (const p of defaults) {
+    const project = p.project.map(n => groups[n]);
+    const local = p.local.map(n => groups[n]);
+    assert.deepEqual(project[0].pages, ["Fištrónek", "Work", "Tickets"]);
+    assert.deepEqual(local[0].pages, ["Overview", "Fištrónek"]);
+    assert.equal(project[1].title === "Services", p.id.startsWith("platform-"));
+    assert.equal(project.flatMap(g => g.pages).includes("Daily CI review"), p.id !== "platform-engineer");
+    if (p.id === "quality-engineer") assert.equal(project[1].pages[0], "Daily CI review");
+    assert.ok(!local.some(g => g.title === "Services"));
+    assert.ok(local.some(g => g.pages.includes("Model endpoints")));
+    for (const menu of [local, project]) {
+      const pages = menu.flatMap(g => g.pages);
+      assert.equal(new Set(pages).size, pages.length);
+      assert.ok(!menu.some(g => g.title === "Administration"));
+    }
+  }
+});
+
+test("all menu items explain the task, with existing films only", async () => {
+  const { tasks } = await import("./profile-tasks.mjs");
+  const films = parse(read("../content/en/films.yaml")).map(f => f.id);
+  assert.deepEqual(new Set(Object.keys(tasks)), new Set(groups.flatMap(g => g.pages)));
+  for (const [description, film] of Object.values(tasks)) {
+    assert.ok(description.length > 10);
+    if (film) assert.ok(films.includes(film));
+  }
+});
