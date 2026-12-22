@@ -464,7 +464,7 @@ pricingDays:
 
 engineeringProfiles:
   title: "What do you need to decide?"
-  intro: "Choose the question closest to your work. Each profile links to relevant solutions and short films."
+  intro: "See the first group in each project menu. Open a profile to compare the full project and laptop menus and watch short films."
   points:
     - profile: development-engineer
       title: "Development Engineer"

@@ -1,0 +1,78 @@
+---
+import Section from "./Section.astro";
+import SectionHeading from "./SectionHeading.astro";
+import { defaults, groups } from "../lib/profile-menus.json";
+import { tasks } from "../lib/profile-tasks.mjs";
+import { listWithIds } from "../lib/content";
+
+interface Props { profile: string }
+const current = defaults.find(p => p.id === Astro.props.profile);
+if (!current) throw new Error("Missing menu for " + Astro.props.profile);
+const films = await listWithIds("films");
+const modes = [
+  { id: "project", label: "In a shared project", groups: current.project,
+    note: "Shown for a project member with access to all work pages. Your permissions can hide pages. Administration opens separately." },
+  { id: "local", label: "On my laptop", groups: current.local,
+    note: "The local app uses the files and connections on your machine. To investigate a service ticket, open Documents under Runs and proposals." },
+];
+const entries: Record<string, string[]> = tasks;
+---
+<Section id="menu" labelledby="menu-heading" tone="mist">
+  <SectionHeading id="menu-heading" title={current.title + " menu"}
+    intro="Explore the default order before you pin or hide anything. Switching profiles keeps your account, licence and permissions." />
+  <fieldset>
+    <legend>Where will you work?</legend>
+    {modes.map((mode, i) => <label>
+      <input type="radio" name="installation" value={mode.id} checked={i === 0} />
+      {mode.label}
+    </label>)}
+    {modes.map(mode => (
+      <div class="menu" data-menu={mode.id}>
+        <p>{mode.note}</p>
+        <div class="start">
+          {groups[mode.groups[0]].pages.map(page => <span title={entries[page][0]}>{page}</span>)}
+        </div>
+        {mode.groups.slice(1).map((id, i) => (
+          <details open={i === 0}>
+            <summary>{groups[id].title}</summary>
+            <dl>
+              {groups[id].pages.map(page => {
+                const [text, film] = entries[page];
+                const related = film && films.find(f => f.id === film);
+                return <div>
+                  <dt>{page}</dt>
+                  <dd>{text} {related && <a href={`/solutions/${related.solution}/`}>Related film · {related.label} →</a>}</dd>
+                </div>;
+              })}
+            </dl>
+          </details>
+        ))}
+      </div>
+    ))}
+  </fieldset>
+  <p>In Fistron, open <strong>Choose profiles</strong> at the foot of the work menu.
+    Save one or more profiles, then switch between them in the header.</p>
+  <p>In a project, <strong>Document scope</strong> starts at All.
+    {current.id.startsWith("platform-") ? " Choose a service to narrow the results."
+      : current.id === "engineering-manager" ? " Choose a service, product or stream to narrow the results."
+      : " Choose a product or stream to narrow the results."}</p>
+</Section>
+<style>
+  fieldset { border: 0; margin: 1.5rem 0 0; padding: 0; min-width: 0; }
+  legend { color: var(--color-heading); font-weight: 600; padding: 0; }
+  label { display: inline-flex; gap: .55rem; margin-right: 1.75rem; align-items: center; min-height: 3rem; cursor: pointer; }
+  input { accent-color: var(--color-indigo); width: 1.1rem; height: 1.1rem; margin: 0; }
+  fieldset:has([value="project"]:checked) [data-menu="local"],
+  fieldset:has([value="local"]:checked) [data-menu="project"] { display: none; }
+  p { color: var(--color-muted); max-width: 76ch; }
+  .start { display: flex; gap: .5rem 1.5rem; flex-wrap: wrap; padding: 1.25rem 0; }
+  .start, summary, dt { color: var(--color-heading); font-weight: 600; }
+  details { border-top: 1px solid var(--color-line); }
+  summary { padding: 1rem 0; font-size: 1.15rem; cursor: pointer; }
+  summary::marker { color: var(--color-indigo); }
+  dl, dd { margin: 0; }
+  dl { padding-bottom: 1rem; }
+  dl div { display: grid; grid-template-columns: minmax(12rem, 32%) 1fr; gap: .25rem 2rem; padding: .6rem 0; }
+  a { color: var(--color-indigo); font-weight: 500; display: block; width: fit-content; }
+  @media (max-width: 44rem) { dl div { grid-template-columns: 1fr; } }
+</style>
