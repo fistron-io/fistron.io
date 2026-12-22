@@ -73,3 +73,22 @@ test("the mobile profile layout only applies outside By topic", () => {
   assert.match(menu, /\.list:not\(\[data-view="topics"\]\) \.profiles/);
   assert.doesNotMatch(menu, /\.list \.profiles\s*\{\s*display:\s*block/);
 });
+
+
+test("engineer menus omit growth and compliance and managers retain the available groups", () => {
+  for (const p of defaults) {
+    const manager = p.id.endsWith("-manager");
+    const ids = menu => menu.map(index => groups[index].id);
+    assert.equal(ids(p.project).includes("growth"), manager, p.id);
+    assert.equal(ids(p.project).includes("compliance"), manager, p.id);
+    assert.equal(ids(p.local).includes("growth"), manager, p.id);
+  }
+});
+
+test("start links have visible explanations at the destination without hover", () => {
+  const component = read("../components/ProfileMenu.astro");
+  const start = component.slice(component.indexOf('class="start"'), component.indexOf("mode.groups.slice"));
+  assert.match(start, /id=\{workPage\(mode.id, page\)\}/);
+  assert.match(start, /<dt>\{page\}<\/dt>/);
+  assert.match(start, /<dd>\{entries\[page\]\[0\]\}<\/dd>/);
+});

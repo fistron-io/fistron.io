@@ -31,9 +31,14 @@ const entries: Record<string, string[]> = tasks;
     {modes.map(mode => (
       <div class="menu" data-menu={mode.id}>
         <p>{mode.note}</p>
-        <div class="start">
-          {groups[mode.groups[0]].pages.map(page => <span id={workPage(mode.id, page)} tabindex="-1" title={entries[page][0]}>{page}</span>)}
-        </div>
+        <dl class="start">
+          {groups[mode.groups[0]].pages.map(page => (
+            <div id={workPage(mode.id, page)} tabindex="-1">
+              <dt>{page}</dt>
+              <dd>{entries[page][0]}</dd>
+            </div>
+          ))}
+        </dl>
         {mode.groups.slice(1).map((id, i) => (
           <details open={i === 0}>
             <summary><WorkIcon id={groups[id].id} />{groups[id].title}</summary>
@@ -52,7 +57,7 @@ const entries: Record<string, string[]> = tasks;
       </div>
     ))}
   </fieldset>
-  <p>In Fistron, open <strong>Choose profiles</strong> at the foot of the work menu.
+  <p>In a shared project, open <strong>Your profile</strong> and select <strong>Choose profiles</strong>. On your laptop, find it at the foot of the work menu.
     Save one or more profiles, then switch between them in the header.</p>
   <p>In a project, <strong>Document scope</strong> starts at All.
     {current.id.startsWith("platform-") ? " Choose a service to narrow the results."
@@ -98,8 +103,8 @@ const entries: Record<string, string[]> = tasks;
   fieldset:has([value="project"]:checked) [data-menu="local"],
   fieldset:has([value="local"]:checked) [data-menu="project"] { display: none; }
   p { color: var(--color-muted); max-width: 76ch; }
-  .start { display: flex; gap: .5rem 1.5rem; flex-wrap: wrap; padding: 1.25rem 0; }
-  .start, summary, dt { color: var(--color-heading); font-weight: 600; }
+  .start { padding-top: .75rem; }
+  summary, dt { color: var(--color-heading); font-weight: 600; }
   details { border-top: 1px solid var(--color-line); }
   summary { padding: 1rem 0; font-size: 1.15rem; cursor: pointer; }
   summary::marker { color: var(--color-indigo); }
