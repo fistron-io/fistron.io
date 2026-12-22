@@ -13,10 +13,11 @@ interface Film {
 interface Props {
   films: Film[];
   linked?: boolean;
+  profile?: string;
   tone?: "light" | "dark";
   mode?: "slides" | "gallery" | "single";
 }
-const { films, linked = false, tone = "light", mode = "single" } = Astro.props;
+const { films, profile, linked = false, tone = "light", mode = "single" } = Astro.props;
 const copy = await section("film");
 const gallery = await section("filmGallery");
 const solutions = await listWithIds("solutions");
@@ -24,7 +25,8 @@ const shown = films.map((film) => {
   const solution = solutions.find((s) => s.id === film.solution);
   if (!solution || (solution.status !== "available") !== film.preview)
     throw new Error("Check preview status for " + film.solution);
-  return { ...film, solution };
+  const folder = profile ? "/films/profiles/" + profile : "/films";
+  return { ...film, solution, video: folder + "/" + film.id + ".mp4" };
 });
 // the gallery's filter: every film, then each audience that has films, with its count
 const [everyone, ...named] = gallery.groups ?? [];
@@ -44,9 +46,9 @@ const filtered = mode === "gallery" && everyone && audiences.length > 1;
 <div class:list={["films", tone, mode]} data-films={mode}>
   <div class="stage">
     <div class="player">
-      <video src={`/films/${shown[0].id}.mp4`} poster={`/films/${shown[0].id}.jpg`}
+      <video src={shown[0].video} poster={`/films/${shown[0].id}.jpg`}
         width="1280" height="720" muted playsinline controls preload="none" aria-label={shown[0].label}>
-        <a href={`/films/${shown[0].id}.mp4`}>{shown[0].label} (MP4)</a>
+        <a href={shown[0].video}>{shown[0].label} (MP4)</a>
       </video>
     </div>
     {mode !== "single" && (
@@ -59,7 +61,7 @@ const filtered = mode === "gallery" && everyone && audiences.length > 1;
     )}
     <div aria-live="polite">
       {shown.map((film, index) => (
-        <div data-film={film.id} data-audience={film.audience} hidden={index !== 0}>
+        <div data-film={film.id} data-video={film.video} data-audience={film.audience} hidden={index !== 0}>
           <div class="caption">
             {film.preview && <strong>{gallery.caption} · </strong>}
             <strong>{film.label}.</strong> {copy.caption?.replace("{seconds}", String(film.seconds))}
@@ -76,7 +78,7 @@ const filtered = mode === "gallery" && everyone && audiences.length > 1;
   {mode !== "single" && (
     <div class="playlist" role="group" aria-label={gallery.title}>
       {shown.map((film,i) => (
-        <a href={`/films/${film.id}.mp4`} data-select={i} data-audience={film.audience} aria-current={i===0?"true":"false"}>
+        <a href={film.video} data-select={i} data-audience={film.audience} aria-current={i===0?"true":"false"}>
           <img src={`/films/${film.id}.jpg`} alt="" loading="lazy" width="160" height="90" />
           <span>{film.preview && <small>{gallery.caption}</small>}{film.label}</span>
         </a>
@@ -105,7 +107,7 @@ const filtered = mode === "gallery" && everyone && audiences.length > 1;
       const shown = within();
       if (controls) controls.querySelector("[data-count]")!.textContent = (shown.indexOf(active)+1)+" / "+shown.length;
       video.poster = "/films/" + item.dataset.film + ".jpg";
-      video.src = "/films/" + item.dataset.film + ".mp4";
+      video.src = item.dataset.video!;
       video.setAttribute("aria-label",item.querySelector(".caption strong:last-of-type")!.textContent!);
       held = false;
       if (start) play();

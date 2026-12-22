@@ -51,7 +51,7 @@ const { role, playlist, links, copy } = Astro.props;
       intro="Choose a silent illustration or open its description below the player.">
       <a href="/solutions/#films">All films →</a>
     </SectionHeading>
-    <div class="gallery"><Film films={playlist} linked mode="gallery" /></div>
+    <div class="gallery"><Film films={playlist} profile={role.profile} linked mode="gallery" /></div>
   </Section>
   {role.profile === "platform-engineer" && copy.lead && (
     <Section labelledby="example" tone="mist">
