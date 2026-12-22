@@ -11,16 +11,18 @@ interface Props {
   class?: string;
   /** Short "Soon" tag for tight spaces such as the header. */
   compact?: boolean;
+  navigation?: boolean;
 }
-const { item, class: className, compact = false } = Astro.props;
+const { item, class: className, compact = false, navigation = false } = Astro.props;
 const service = item.service ? site.services[item.service] : undefined;
 const href = service ? service.url : item.href;
+const current = navigation && item.href && Astro.url.pathname === item.href;
 const live = service ? service.live : true;
 ---
 
 {
   live ? (
-    <a href={href} class={className}>
+    <a href={href} class={className} aria-current={current ? "page" : undefined}>
       {item.label}
     </a>
   ) : (

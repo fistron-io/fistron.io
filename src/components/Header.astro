@@ -22,7 +22,7 @@ import SolutionsMenu from "./SolutionsMenu.astro";
           item.menu === "solutions" && item.href ? (
             <SolutionsMenu label={item.label} href={item.href} />
           ) : (
-            <NavLink item={item} compact />
+            <NavLink item={item} compact navigation />
           ),
         )
       }
@@ -42,7 +42,7 @@ import SolutionsMenu from "./SolutionsMenu.astro";
             item.menu === "solutions" && item.href ? (
               <SolutionsMenu label={item.label} href={item.href} variant="list" />
             ) : (
-              <NavLink item={item} />
+              <NavLink item={item} navigation />
             ),
           )
         }
@@ -153,6 +153,25 @@ import SolutionsMenu from "./SolutionsMenu.astro";
   .actions :global(a.signin:hover) {
     color: var(--color-indigo);
   }
+  .nav > :global(a) {
+    position: relative;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    padding-inline: 8px;
+    margin-inline: -8px;
+  }
+  .nav > :global(a:is(:hover, :focus-visible, [aria-current="page"])) {
+    color: var(--color-leaf-text);
+  }
+  .nav > :global(a:is(:hover, :focus-visible, [aria-current="page"])::before) {
+    content: "";
+    position: absolute;
+    inset: 12px 0 0;
+    border-top: 3px solid currentColor;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    pointer-events: none;
+  }
   .actions {
     display: flex;
     gap: 16px;
@@ -212,6 +231,12 @@ import SolutionsMenu from "./SolutionsMenu.astro";
     border-radius: var(--radius-sm);
   }
   .menu nav :global(a:hover) {
+    background: var(--color-paper);
+  }
+
+  .menu nav > :global(a:is(:hover, :focus-visible, [aria-current="page"])) {
+    color: var(--color-leaf-text);
+    box-shadow: inset 3px 0 currentColor;
     background: var(--color-paper);
   }
 

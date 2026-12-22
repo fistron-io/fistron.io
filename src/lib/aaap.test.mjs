@@ -32,7 +32,7 @@ test("platform partners offer Fistron's AaaP inside their own services", () => {
 
 test("Solutions in the header's menu is a link to /solutions/, the chevron opens the menu", () => {
   const menu = read("../components/SolutionsMenu.astro");
-  assert.match(menu, /<a class:list=\{\["trigger", \{ current \}\]\} href=\{href\}>/);
+  assert.match(menu, /<a class:list=\{\["trigger", \{ current \}\]\} href=\{href\} aria-current=/);
   assert.match(menu, /class:list=\{\["toggle", \{ current \}\]\}[\s\S]*?data-dropdown-trigger/);
   assert.match(read("../config/site.ts"), /\{ label: "Solutions", href: "\/solutions\/", menu: "solutions" \}/);
 });

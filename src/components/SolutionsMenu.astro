@@ -31,7 +31,7 @@ const current = Astro.url.pathname.startsWith(href);
 {
   variant === "bar" ? (
     <div class="dropdown" data-dropdown>
-      <a class:list={["trigger", { current }]} href={href}>
+      <a class:list={["trigger", { current }]} href={href} aria-current={current ? Astro.url.pathname === href ? "page" : "true" : undefined}>
         {label}
       </a>
       <button
@@ -153,12 +153,14 @@ const current = Astro.url.pathname.startsWith(href);
   .dropdown.open,
   .dropdown:not(.dismissed):focus-within {
     --show-menu: block;
+    --hide-current: none;
     --turn: 180deg;
     --active-ink: var(--color-leaf-text);
   }
   @media (hover: hover) {
     .dropdown:not(.dismissed):hover {
       --show-menu: block;
+      --hide-current: none;
       --turn: 180deg;
       --active-ink: var(--color-leaf-text);
     }
@@ -199,6 +201,16 @@ const current = Astro.url.pathname.startsWith(href);
   .dropdown .current {
     color: var(--active-ink, var(--color-indigo));
   }
+  .dropdown:has(.current) { --active-ink: var(--color-leaf-text); }
+  .dropdown:has(.current)::after {
+    content: "";
+    display: var(--hide-current, block);
+    position: absolute;
+    inset: 12px 0 0;
+    border-top: 3px solid var(--color-leaf-text);
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    pointer-events: none;
+  }
   .chevron {
     transition: transform 0.15s ease;
     transform: rotate(var(--turn, 0deg));
@@ -225,8 +237,14 @@ const current = Astro.url.pathname.startsWith(href);
   .columns {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px 20px;
-    padding: 20px 20px 12px;
+    gap: 12px;
+    padding: 18px;
+    background: var(--color-paper);
+  }
+  .group {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
   }
   .group-art {
     display: inline-block;
@@ -235,8 +253,8 @@ const current = Astro.url.pathname.startsWith(href);
     vertical-align: middle;
   }
   .group-label {
-    margin: 0 0 6px;
-    padding: 0 10px;
+    margin: 0;
+    padding: 0 4px;
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -248,16 +266,24 @@ const current = Astro.url.pathname.startsWith(href);
     margin: 0;
     padding: 0;
   }
-  .columns a {
+  .columns li + li { margin-top: .5rem; }
+  .columns a, .folded-group a {
     display: grid;
-    gap: 2px;
-    padding: 9px 10px;
+    gap: .25rem;
+    padding: .6rem .7rem;
+    border: 1px solid var(--color-line);
     border-radius: var(--radius-sm);
+    background: var(--surface-card);
     text-decoration: none;
   }
-  .columns a:hover,
-  .columns a:focus-visible {
-    background: var(--color-paper);
+  .columns a:is(:hover, :focus-visible), .folded-group a:is(:hover, :focus-visible) {
+    border-color: var(--color-leaf-text);
+    background: color-mix(in srgb, var(--surface-card) 94%, var(--color-leaf-text));
+  }
+  .title::after, .folded-group a::after {
+    content: " →";
+    white-space: pre;
+    color: var(--color-leaf-text);
   }
   .title {
     font-size: 0.9375rem;
@@ -289,18 +315,18 @@ const current = Astro.url.pathname.startsWith(href);
   }
   .folded-group {
     display: grid;
-    padding: 4px 0 4px 12px;
+    padding: .5rem;
+    gap: .45rem;
+    background: var(--color-paper);
   }
   .folded .group-label {
     padding: 6px 12px 2px;
   }
-  .folded a {
-    padding: 8px 12px;
-    text-decoration: none;
-    color: var(--color-ink);
-    border-radius: var(--radius-sm);
-  }
-  .folded a:hover {
-    background: var(--color-paper);
+  .folded-group a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 500;
+    color: var(--color-heading);
   }
 </style>
