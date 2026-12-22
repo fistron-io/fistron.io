@@ -290,7 +290,7 @@ status:
 
 solutionsPage:
   title: "Solutions for development, quality and platform teams"
-  intro: "Start with a change, a failed build or a service ticket. See which tools you can use today and how the new work profiles will bring them together."
+  intro: "Start with your role or browse all solutions. Each page shows which capabilities are available and which are still in development."
   caption: "Who it is for"
 
 solutionPage:
@@ -463,39 +463,74 @@ pricingDays:
     - "On site: in Central Europe (Czechia) and Italy at the day rate; elsewhere (farther in Europe, the US, Australia) travel and accommodation at cost, estimated in the offer and agreed beforehand"
 
 engineeringProfiles:
-  title: "Where does your work start?"
-  intro: "Choose a profile for each part of your job. Keep a separate menu for each and find the rest of your authorised tools in All functions. Switching profiles keeps your existing permissions."
+  title: "What do you need to decide?"
+  intro: "Choose a profile to see its questions, solutions and short films. You can explore every profile. In Fistron, switching profiles changes your menu and keeps your existing permissions. All functions shows your authorised tools."
   points:
-    - title: "Development Engineer"
-      text: "Review a pull request, trace a failed build to the change behind it and check the proposed fix in the right product stream."
-      capability: work-profiles
-      note: "Development Manager · See which reviews and changes are blocking delivery."
+    - profile: development-engineer
+      title: "Development Engineer"
+      note: "Which change broke the build?"
+      text: "Trace an error in the CI log to a commit, review the patch and choose the tests that can confirm the fix."
+      films: ["cause", "code-review", "aicode", "developer-assistant", "become-a-developer", "documentation-from-code"]
+      capability: "work-profiles"
       links:
-        - label: "Investigate a failed build"
+        - label: "Trace a failed build"
           href: /solutions/failed-build/
-    - title: "Quality Engineer"
-      text: "Start with Daily CI Review. Separate new failures from known ones and collect the evidence for a release."
-      capability: work-profiles
-      note: "Quality Manager · Compare release risks with the team’s quality goals."
+    - profile: quality-engineer
+      title: "Quality Engineer"
+      note: "Is this a regression or a flaky test?"
+      text: "Compare recent runs, check the steps a customer takes and capture what still needs manual verification."
+      films: ["flaky", "happy-path-story", "manual-verification", "pr-installation", "continuous-verification"]
+      capability: "work-profiles"
+      links:
+        - label: "Investigate unstable tests"
+          href: /solutions/quality-improvement/
+    - profile: platform-engineer
+      title: "Platform Engineer"
+      note: "Did the permission change reach production?"
+      text: "Start with the affected service. Compare the ticket with the pipeline and check whether the deploy job actually ran. A successful diff alone cannot confirm a deployment."
+      films: ["continuous-verification", "resilience", "migration-assurance", "cause", "slowci"]
+      capability: "service-ticket-investigation"
+      links:
+        - label: "Check the target environment"
+          href: /solutions/continuous-verification/
+    - profile: development-manager
+      title: "Development Manager"
+      note: "Where does the team lose time on a change?"
+      text: "Find the checks that report too late, agree on review rules and decide which checks to move into the pull request."
+      films: ["slowci", "shift-left", "code-review-rules", "fewer-tokens", "expand-and-grow"]
+      capability: "work-profiles"
+      links:
+        - label: "Shorten the feedback loop"
+          href: /solutions/fast-feedback-loop/
+    - profile: quality-manager
+      title: "Quality Manager"
+      note: "What evidence supports this release?"
+      text: "Follow the release report back to tickets and test results. Identify gaps in supplier evidence and decide which risks still need an owner."
+      films: ["release-validation-report", "measurable-quality", "supplier-acceptance", "compliance", "cyber-resilience-act"]
+      capability: "work-profiles"
       links:
         - label: "Review release evidence"
           href: /solutions/release-validation-report/
-    - title: "Platform Engineer"
-      text: "Pick the affected service. Compare a ticket and a log excerpt with the team’s procedures and open the dashboard your organisation uses."
-      capability: service-ticket-investigation
-      note: "Platform Manager · Review service risks and prioritise preventive work."
+    - profile: platform-manager
+      title: "Platform Manager"
+      note: "Could we restore the service in time?"
+      text: "Compare recovery drills with service objectives. Check the impact of a migration and where logs and code may be processed."
+      films: ["resilience", "migration-assurance", "sovereignty", "platform-partners"]
+      capability: "work-profiles"
       links:
-        - label: "Explore operational resilience"
+        - label: "Review recovery readiness"
           href: /solutions/resilience/
-    - title: "Engineering Manager"
-      text: "Connect development, quality and platform priorities. Follow goals, the improvement plan and sovereignty decisions across the projects you manage."
-      capability: work-profiles
-      note: "Open the underlying evidence or investigate a build with your existing permissions."
+    - profile: engineering-manager
+      title: "Engineering Manager"
+      note: "Which improvement deserves the next investment?"
+      text: "Compare delivery time, risk and workload across teams. Use the same evidence to agree on a goal and measure progress."
+      films: ["measurable-quality", "end-to-end", "agile-transformation", "expand-and-grow", "sovereignty"]
+      capability: "work-profiles"
       links:
-        - label: "Explore sovereignty controls"
-          href: /solutions/sovereignty/
-  lead: "A ticket says mail login fails. What evidence would help?"
+        - label: "Compare engineering outcomes"
+          href: /solutions/measurable-quality/
+  lead: "A service still returns 403 after a permission change"
   paragraphs:
-    - "The profile preview uses a selected service, a ticket summary and a redacted log excerpt. A matching error code points to a specific procedure and a way to check recovery. If the evidence is missing, it asks for the relevant log."
-    - "A dashboard link can lead to your own monitoring tool. Reading metrics directly requires a compatible connection. This preview does not fetch Jira tickets, change a service or close a ticket."
-  note: "Guided service deployment from infrastructure as code {status:service-deployment}."
+    - "The ticket reports a failed upload. The infrastructure diff shows a new permission. Look for a successful deploy job for the same commit and environment before changing the policy again."
+    - "If that record is missing, the deployment is unconfirmed. Ask the service owner to check the apply step and repeat the upload with the same identity."
+  note: "Service ticket investigation {status:service-ticket-investigation}. Guided deployment from infrastructure as code {status:service-deployment}."
