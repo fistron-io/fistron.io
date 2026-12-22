@@ -5,6 +5,7 @@ import StatusBadge from "../components/StatusBadge.astro";
 import { section } from "../lib/content";
 
 const copy = await section("engineeringProfiles");
+const identity = await section("profileIdentity");
 ---
 
 <Section id="profiles" labelledby="profiles-title" tone="mist">
@@ -21,6 +22,10 @@ const copy = await section("engineeringProfiles");
     ))}
   </div>
   <p><a href="#films">All films</a> · <a href="#solutions">All solutions</a></p>
+  <h3 id="identity">{identity.title}</h3>
+  <p>{identity.intro}</p>
+  {identity.paragraphs?.map((text) => <p>{text}</p>)}
+  <a href={identity.linkHref}>{identity.linkLabel} →</a>
 </Section>
 
 <style>

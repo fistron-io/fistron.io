@@ -257,7 +257,7 @@ notFound:
 solutions:
   title: "Solutions"
   linkHref: "/solutions/#profiles"
-  line: "Explore the new engineering and management profiles"
+  line: "Choose your work profile and watch a short film"
   intro: "Each solution is what the Fistron platform does on the tools you already run: it analyses, proposes, reviews, verifies and produces the evidence. Start with the one that hurts most; they share one evidence base."
   linkLabel: "All solutions"
   note: "Each card says where the solution stands today. Nothing is shown as available before it works in Fistron's own repositories."
@@ -365,7 +365,7 @@ sovereign:
 
 pricingPage:
   title: "Pricing"
-  intro: "The price follows your team: what you pay grows with the people who change your code, not with who reads the reports. Individual and Team are software licences bought by card; Business and Enterprise add Fistron Memory, compliance in the tool and the proof your auditors accept, under a contract. One engineer on their own machine starts with Individual."
+  intro: "Individual covers one engineer on their own machine. Team covers an organisation and is priced by active committers. Switching work profiles leaves your licence and project permissions unchanged. Business and Enterprise add Fistron Memory and compliance evidence under a contract."
   note: "Prices are + VAT and yearly, set in your contract. Features marked planned are not yet available."
   caption: "Software add-ons"
   # every card bought by card says what it is (the founder's brief of 2026-12-04)
@@ -464,7 +464,7 @@ pricingDays:
 
 engineeringProfiles:
   title: "What do you need to decide?"
-  intro: "Choose a profile to see its questions, solutions and short films. You can explore every profile. In Fistron, switching profiles changes your menu and keeps your existing permissions. All functions shows your authorised tools."
+  intro: "Choose the question closest to your work. Each profile links to relevant solutions and short films."
   points:
     - profile: development-engineer
       title: "Development Engineer"
@@ -534,3 +534,12 @@ engineeringProfiles:
     - "The ticket reports a failed upload. The infrastructure diff shows a new permission. Look for a successful deploy job for the same commit and environment before changing the policy again."
     - "If that record is missing, the deployment is unconfirmed. Ask the service owner to check the apply step and repeat the upload with the same identity."
   note: "Service ticket investigation {status:service-ticket-investigation}. Guided deployment from infrastructure as code {status:service-deployment}."
+
+profileIdentity:
+  title: "Can I use Fistron with an internal GitLab?"
+  intro: "Yes. Your work profile organises your menu. Switching from Platform Engineer to Platform Manager keeps the same project permissions. All functions shows the tools you can use."
+  paragraphs:
+    - "On installations with e-mail sign-in enabled, you can get a Fistron account without a public GitHub or GitLab account. Access to your internal GitLab and Jira still depends on the connections and permissions set up for your project."
+    - "Individual belongs to one engineer and runs on their machine. Team belongs to an organisation and gives its members a shared workspace. You can explore all seven profiles here before choosing a plan."
+  linkLabel: "Compare Individual and Team"
+  linkHref: "/pricing/#plans-title"

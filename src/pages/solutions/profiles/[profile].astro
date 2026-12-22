@@ -37,6 +37,7 @@ const { role, playlist, links, copy } = Astro.props;
     <div class="next">
       {role.links?.[0] && <a href={role.links[0].href}>{role.links[0].label} →</a>}
       <a href="#topics">Explore solutions ↓</a>
+      <a href="/solutions/#identity">Accounts, permissions and licences →</a>
     </div>
   </PageHeader>
   <Section labelledby="films-title">

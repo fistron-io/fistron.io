@@ -26,3 +26,17 @@ test("profile playlists reach every film and lead with the relevant solution", (
     assert.equal(p.links[0].href, "/solutions/" + filmById.get(p.films[0]).solution + "/");
   }
 });
+
+test("choosing a work profile leaves sign-in and licence ownership separate", () => {
+  const identity = load("sections").profileIdentity;
+  const plans = load("pricing");
+  const individual = plans.find(plan => plan.id === "individual");
+  const team = plans.find(plan => plan.id === "team");
+  assert.match(identity.intro, /permissions/);
+  assert.match(identity.paragraphs.join(" "), /e-mail/);
+  assert.match(identity.paragraphs.join(" "), /internal GitLab/);
+  assert.equal(identity.linkHref, "/pricing/#plans-title");
+  assert.doesNotMatch(individual.note, /sign in with GitHub or GitLab/);
+  assert.match(individual.note, /Fistron number/);
+  assert.match(team.note, /organisation/);
+});
