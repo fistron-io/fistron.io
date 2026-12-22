@@ -1,18 +1,9 @@
 ---
 import { defaults } from "../lib/profile-menus.json";
 import { section } from "../lib/content";
+import ProfileFace from "./ProfileFace.astro";
 
 const profiles = await section("engineeringProfiles");
-const icons: Record<string, string> = {
-  "development-engineer": "M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16",
-  "quality-engineer": "M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8.5 12l2.5 2.5L16 9",
-  "platform-engineer": "M3 4h18v6H3z M3 14h18v6H3z M7 7h1m-1 10h1",
-  "development-manager": "M4 3v17h17 M8 15v-4m5 4V5m5 10V8",
-  "quality-manager": "M9 5H5v16h14V5h-4 M9 3h6v4H9z M8.5 14l2.5 2.5L16 11",
-  "platform-manager": "M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5",
-  "engineering-manager": "M9 3h6v5H9z M12 8v4 M5 16v-4h14v4 M2 16h6v5H2z M16 16h6v5h-6z",
-};
-
 interface Props { href: string; variant: "bar" | "list" }
 const { href, variant } = Astro.props;
 const path = (id: string) => href + "profiles/" + id + "/";
@@ -35,10 +26,7 @@ const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults
         <a href={path(p.id)} data-profile={p.id}
           data-question={profiles.points?.find(point => point.profile === p.id)?.note}
           aria-current={p.id === active.id ? "true" : undefined}>
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d={icons[p.id]} />
-          </svg>
+          <ProfileFace profile={p.id} size={44} />
           {p.title}
         </a>
       ))}
@@ -50,13 +38,14 @@ const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults
         </select>
       )}
       <div class="context">
+        <ProfileFace profile={active.id} size={70} />
         <a class="profile-link" href={path(active.id)}>{active.title} →</a>
         <select class="where" aria-label="Where will you work?">
           <option value="project">Shared project</option>
           <option value="local">On my laptop</option>
         </select>
+        <p class="question"></p>
       </div>
-      <p class="question"></p>
       <div class="pages"></div>
       <small>Your permissions can hide pages. Switching profiles keeps your licence.</small>
     </div>
@@ -99,6 +88,7 @@ const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults
     const choices = root.querySelectorAll<HTMLButtonElement>("[data-choice]");
     const roles = root.querySelectorAll<HTMLAnchorElement>("[data-profile]");
     const link = root.querySelector<HTMLAnchorElement>(".profile-link")!;
+    const portrait = root.querySelector<SVGUseElement>(".context use")!;
     const question = root.querySelector<HTMLElement>(".question")!;
     const where = root.querySelector<HTMLSelectElement>(".where")!;
     const pick = root.querySelector<HTMLSelectElement>(".pick");
@@ -109,6 +99,7 @@ const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults
       const current = selected();
       const profile = defaults.find(p => p.id === current.dataset.profile)!;
       const mode = where.value === "local" ? "local" : "project";
+      portrait.setAttribute("href", current.querySelector("use")!.getAttribute("href")!);
       question.textContent = current.dataset.question ?? "";
       link.href = current.href;
       link.textContent = profile.title + " →";
@@ -172,7 +163,7 @@ const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults
   .browser:not([data-view]) .preview,
   .browser:not([data-view]) .switches div,
   [data-view="profiles"] .topics, [data-view="topics"] .profiles { display: none; }
-  .switches, .context { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+  .switches { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
   .switches { border-bottom: 1px solid var(--color-line); padding: 0 1.5rem; }
   .destinations { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; }
   .switches .buy { padding: .5rem 1rem; color: var(--btn-fg); }
@@ -184,34 +175,46 @@ const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults
   .browser a, .pages :global(a) { text-decoration: none; }
   .browser a:hover, .pages :global(a:hover) { text-decoration: underline; }
   .browser .all, .browser .profile-link { color: var(--color-indigo); font-weight: 600; }
-  .profiles { display: grid; grid-template-columns: 16rem 1fr; }
+  .profiles {
+    display: grid;
+    grid-template-columns: 17.5rem 1fr;
+    --detail: color-mix(in srgb, var(--surface-card) 97%, var(--color-indigo));
+  }
   .roles {
     padding: .8rem 0 .8rem .75rem;
-    background: var(--color-paper);
+    background: color-mix(in srgb, var(--color-paper) 92%, var(--color-indigo));
     box-shadow: inset -1px 0 var(--color-line);
   }
   .roles a {
     display: flex;
     align-items: center;
     gap: .75rem;
-    padding: .9rem .85rem;
+    padding: .55rem .8rem;
     border: 1px solid transparent;
     border-inline-end: 0;
     border-radius: var(--radius-sm) 0 0 var(--radius-sm);
     font-weight: 500;
   }
-  .roles svg { flex: none; }
+  .roles :global(svg) { flex: none; }
   .roles [data-profile="development-manager"] { margin-top: 1rem; }
   .roles a[aria-current] {
     color: var(--color-heading);
     font-weight: 600;
-    background: var(--surface-page);
+    background: var(--detail);
     border-color: var(--color-line);
     box-shadow: inset 3px 0 var(--color-leaf-text);
   }
-  .roles a[aria-current] svg, .browser .profile-link { color: var(--color-leaf-text); }
-  .preview { padding: 1.15rem 1.5rem 1rem; min-width: 0; background: var(--surface-page); }
-  .profile-link { font-size: 1.125rem; }
+  .browser .profile-link { color: var(--color-leaf-text); }
+  .preview { padding: 1.15rem 1.5rem 1rem; min-width: 0; background: var(--detail); }
+  .context {
+    display: grid;
+    align-items: center;
+    grid-template-columns: auto 1fr auto;
+    column-gap: .9rem;
+  }
+  .context :global(svg) { grid-row: 1 / 3; }
+  .profile-link { font-size: 1.2rem; justify-self: start; }
+  .question { grid-column: 2 / -1; align-self: start; }
   .question { color: var(--color-ink-2); margin: .15rem 0 0; font-size: inherit; }
   select { background: var(--surface-page); border: 1px solid var(--color-control); border-radius: var(--radius-sm); padding: .35rem; }
   .pages > :global(div) { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding: .65rem 0; }
@@ -253,8 +256,12 @@ const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults
   .list .preview { flex-direction: column; }
   .list[data-view="profiles"] .preview { display: flex; }
   .list select { width: 100%; min-height: 2.75rem; }
-  .list .context { display: contents; }
-  .list .profile-link { order: 1; }
+  .list .context { grid-template-columns: auto 1fr; row-gap: .5rem; }
+  .list .context :global(svg) { grid-row: 2; width: 52px; height: 52px; }
+  .list .where, .list .profile-link { grid-column: 1 / -1; }
+  .list .profile-link { grid-row: 3; font-size: 1rem; }
+  .list .question { grid-row: 2; align-self: center; }
+  .list .preview { background: var(--surface-card); }
   .pick { margin: .85rem 0 .45rem; font-weight: 600; }
   .list .switches, .list .preview { padding: 0 .5rem .5rem; }
   .list .destinations { width: 100%; justify-content: space-between; column-gap: .5rem; }

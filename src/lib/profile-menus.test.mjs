@@ -52,3 +52,9 @@ test("every default work page has a unique deep link within its profile", async 
     assert.ok(ids.every(id => /^work-(local|project)-[a-z0-9-]+$/.test(id)));
   }
 });
+
+test("every work profile has one portrait shared by menus and films", () => {
+  const sprite = read("../../public/profile-faces.svg");
+  const faces = [...sprite.matchAll(/<symbol id="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(faces.sort(), defaults.map(p => p.id).sort());
+});

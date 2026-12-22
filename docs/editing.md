@@ -475,3 +475,18 @@ only: a programme is its plan's column. `/startups/` takes its words from
 `sections.yaml`; Expand and grow your business links it as its `part`.
 "Trial" is not said as a tier's name: the words "free trial" stay once,
 in the Pilot's `for`.
+
+### People in the profile menu
+
+Each work profile in `src/lib/profile-menus.json` has a matching symbol
+in `public/profile-faces.svg`. The two menu layouts share this file.
+The name carries the meaning, so the portrait is decorative.
+Keep the same person in the close-ups of a profile film. Fištrónek
+remains the guide in the action scenes.
+
+For a film, take the symbol with its definitions and set the reference
+on its `expression` element to `#tired`, then `#frustrated` or `#worried`,
+and finally `#happy`. The menu uses the last frame. Keep the glasses,
+hair, headset and palette fixed across shots. Check the result at
+portrait size and in motion. A shared film may appear in several
+playlists. Preview a cut separately before replacing any shared asset.
