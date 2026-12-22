@@ -80,6 +80,8 @@ const sections = defineCollection({
           capability,
           status,
           note: z.string().optional(),
+          profile: z.string().regex(/^[a-z-]+$/).optional(),
+          films: z.array(z.string()).min(1).optional(),
           pose: z.enum(POSES).optional(),
           picture: z.string().optional(),
           links: z.array(z.object({ label: z.string(), href: z.string() })).min(1),

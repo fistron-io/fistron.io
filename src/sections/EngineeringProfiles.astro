@@ -5,6 +5,7 @@ import StatusBadge from "../components/StatusBadge.astro";
 import { section } from "../lib/content";
 
 const copy = await section("engineeringProfiles");
+const identity = await section("profileIdentity");
 ---
 
 <Section id="profiles" labelledby="profiles-title" tone="mist">
@@ -15,17 +16,16 @@ const copy = await section("engineeringProfiles");
     {copy.points?.map((profile) => (
       <article>
         <h3>{profile.title}</h3>
-        <p>{profile.text}</p>
         <p>{profile.note}</p>
-        {profile.links.map(({ href, label }) => <a href={href}>{label} →</a>)}
+        <a href={`/solutions/profiles/${profile.profile}/`}>Explore {profile.title} →</a>
       </article>
     ))}
   </div>
-  <aside>
-    <h3>{copy.lead}</h3>
-    {copy.paragraphs?.map((line) => <p>{line}</p>)}
-    <p>{copy.note}</p>
-  </aside>
+  <p><a href="#films">All films</a> · <a href="#solutions">All solutions</a></p>
+  <h3 id="identity">{identity.title}</h3>
+  <p>{identity.intro}</p>
+  {identity.paragraphs?.map((text) => <p>{text}</p>)}
+  <a href={identity.linkHref}>{identity.linkLabel} →</a>
 </Section>
 
 <style>
@@ -35,7 +35,7 @@ const copy = await section("engineeringProfiles");
     gap: 2rem 3rem;
     margin-block: 2rem;
   }
-  article, aside {
+  article {
     border-top: 1px solid var(--color-line);
     padding-top: 1.25rem;
   }

@@ -1,0 +1,80 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageHeader from "../../../components/PageHeader.astro";
+import Section from "../../../components/Section.astro";
+import SectionHeading from "../../../components/SectionHeading.astro";
+import Film from "../../../components/Film.astro";
+import StatusBadge from "../../../components/StatusBadge.astro";
+import { listWithIds, section } from "../../../lib/content";
+
+export const getStaticPaths = (async () => {
+  const copy = await section("engineeringProfiles");
+  const films = await listWithIds("films");
+  const solutions = await listWithIds("solutions");
+  return (copy.points ?? []).map((role) => {
+    if (!role.profile || !role.films?.length) throw new Error("Missing playlist for " + role.title);
+    const playlist = role.films.map((id) => {
+      const film = films.find((item) => item.id === id);
+      if (!film) throw new Error("Missing film " + id);
+      return film;
+    });
+    const topics = new Set(playlist.map((film) => film.solution));
+    const links = Array.from(topics, (id) => {
+      const solution = solutions.find((item) => item.id === id);
+      if (!solution) throw new Error("Missing solution " + id);
+      return solution;
+    });
+    return { params: { profile: role.profile }, props: { role, playlist, links, copy } };
+  });
+}) satisfies GetStaticPaths;
+
+const { role, playlist, links, copy } = Astro.props;
+---
+<BaseLayout title={role.title + " solutions"} description={role.text}>
+  <PageHeader parent={{ label: "Solutions", href: "/solutions/#profiles" }}
+    kicker={role.title} title={role.note ?? role.title} intro={role.text}>
+    <div class="next">
+      {role.links?.[0] && <a href={role.links[0].href}>{role.links[0].label} →</a>}
+      <a href="#topics">Explore solutions ↓</a>
+      <a href="/solutions/#identity">Accounts, permissions and licences →</a>
+    </div>
+  </PageHeader>
+  <Section labelledby="films-title">
+    <SectionHeading id="films-title" title="Short films"
+      intro="Choose a silent illustration or open its description below the player.">
+      <a href="/solutions/#films">All films →</a>
+    </SectionHeading>
+    <div class="gallery"><Film films={playlist} linked mode="gallery" /></div>
+  </Section>
+  {role.profile === "platform-engineer" && copy.lead && (
+    <Section labelledby="example" tone="mist">
+      <SectionHeading id="example" title={copy.lead} />
+      {copy.paragraphs?.map((line) => <p>{line}</p>)}
+      <p>{copy.note}</p>
+    </Section>
+  )}
+  <Section id="topics" labelledby="topics-title">
+    <SectionHeading id="topics-title" title={"Solutions for " + role.title + "s"}>
+      <a href="/solutions/#profiles">Choose another profile →</a>
+    </SectionHeading>
+    <ul>
+      {links.map((solution) => (
+        <li>
+          <a href={`/solutions/${solution.id}/`}>{solution.title} →</a>
+          <StatusBadge status={solution.status} />
+        </li>
+      ))}
+    </ul>
+    <a href="/solutions/#solutions">All solutions →</a>
+  </Section>
+</BaseLayout>
+<style>
+  .next { display: grid; gap: .75rem; }
+  .gallery { margin-block-start: 1.5rem; }
+  p { max-width: 72ch; margin-block: 1rem; }
+  ul { padding: 0; margin: 1.5rem 0; }
+  li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem;
+    padding-block: 1rem; border-top: 1px solid var(--color-line); }
+  a { color: var(--color-indigo); font-weight: 500; }
+</style>

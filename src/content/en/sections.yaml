@@ -257,7 +257,7 @@ notFound:
 solutions:
   title: "Solutions"
   linkHref: "/solutions/#profiles"
-  line: "Explore the new engineering and management profiles"
+  line: "Choose your work profile and watch a short film"
   intro: "Each solution is what the Fistron platform does on the tools you already run: it analyses, proposes, reviews, verifies and produces the evidence. Start with the one that hurts most; they share one evidence base."
   linkLabel: "All solutions"
   note: "Each card says where the solution stands today. Nothing is shown as available before it works in Fistron's own repositories."
@@ -290,7 +290,7 @@ status:
 
 solutionsPage:
   title: "Solutions for development, quality and platform teams"
-  intro: "Start with a change, a failed build or a service ticket. See which tools you can use today and how the new work profiles will bring them together."
+  intro: "Start with your role or browse all solutions. Each page shows which capabilities are available and which are still in development."
   caption: "Who it is for"
 
 solutionPage:
@@ -365,7 +365,7 @@ sovereign:
 
 pricingPage:
   title: "Pricing"
-  intro: "The price follows your team: what you pay grows with the people who change your code, not with who reads the reports. Individual and Team are software licences bought by card; Business and Enterprise add Fistron Memory, compliance in the tool and the proof your auditors accept, under a contract. One engineer on their own machine starts with Individual."
+  intro: "Individual covers one engineer on their own machine. Team covers an organisation and is priced by active committers. Switching work profiles leaves your licence and project permissions unchanged. Business and Enterprise add Fistron Memory and compliance evidence under a contract."
   note: "Prices are + VAT and yearly, set in your contract. Features marked planned are not yet available."
   caption: "Software add-ons"
   # every card bought by card says what it is (the founder's brief of 2026-12-04)
@@ -463,39 +463,83 @@ pricingDays:
     - "On site: in Central Europe (Czechia) and Italy at the day rate; elsewhere (farther in Europe, the US, Australia) travel and accommodation at cost, estimated in the offer and agreed beforehand"
 
 engineeringProfiles:
-  title: "Where does your work start?"
-  intro: "Choose a profile for each part of your job. Keep a separate menu for each and find the rest of your authorised tools in All functions. Switching profiles keeps your existing permissions."
+  title: "What do you need to decide?"
+  intro: "Choose the question closest to your work. Each profile links to relevant solutions and short films."
   points:
-    - title: "Development Engineer"
-      text: "Review a pull request, trace a failed build to the change behind it and check the proposed fix in the right product stream."
-      capability: work-profiles
-      note: "Development Manager · See which reviews and changes are blocking delivery."
+    - profile: development-engineer
+      title: "Development Engineer"
+      note: "Which change broke the build?"
+      text: "Trace an error in the CI log to a commit, review the patch and choose the tests that can confirm the fix."
+      films: ["cause", "code-review", "aicode", "developer-assistant", "become-a-developer", "documentation-from-code"]
+      capability: "work-profiles"
       links:
-        - label: "Investigate a failed build"
+        - label: "Trace a failed build"
           href: /solutions/failed-build/
-    - title: "Quality Engineer"
-      text: "Start with Daily CI Review. Separate new failures from known ones and collect the evidence for a release."
-      capability: work-profiles
-      note: "Quality Manager · Compare release risks with the team’s quality goals."
+    - profile: quality-engineer
+      title: "Quality Engineer"
+      note: "Is this a regression or a flaky test?"
+      text: "Compare recent runs, check the steps a customer takes and capture what still needs manual verification."
+      films: ["flaky", "happy-path-story", "manual-verification", "pr-installation", "continuous-verification"]
+      capability: "work-profiles"
+      links:
+        - label: "Investigate unstable tests"
+          href: /solutions/quality-improvement/
+    - profile: platform-engineer
+      title: "Platform Engineer"
+      note: "Did the permission change reach production?"
+      text: "Start with the affected service. Compare the ticket with the pipeline and check whether the deploy job actually ran. A successful diff alone cannot confirm a deployment."
+      films: ["continuous-verification", "resilience", "migration-assurance", "cause", "slowci"]
+      capability: "service-ticket-investigation"
+      links:
+        - label: "Check the target environment"
+          href: /solutions/continuous-verification/
+    - profile: development-manager
+      title: "Development Manager"
+      note: "Where does the team lose time on a change?"
+      text: "Find the checks that report too late, agree on review rules and decide which checks to move into the pull request."
+      films: ["slowci", "shift-left", "code-review-rules", "fewer-tokens", "expand-and-grow"]
+      capability: "work-profiles"
+      links:
+        - label: "Shorten the feedback loop"
+          href: /solutions/fast-feedback-loop/
+    - profile: quality-manager
+      title: "Quality Manager"
+      note: "What evidence supports this release?"
+      text: "Follow the release report back to tickets and test results. Identify gaps in supplier evidence and decide which risks still need an owner."
+      films: ["release-validation-report", "measurable-quality", "supplier-acceptance", "compliance", "cyber-resilience-act"]
+      capability: "work-profiles"
       links:
         - label: "Review release evidence"
           href: /solutions/release-validation-report/
-    - title: "Platform Engineer"
-      text: "Pick the affected service. Compare a ticket and a log excerpt with the team’s procedures and open the dashboard your organisation uses."
-      capability: service-ticket-investigation
-      note: "Platform Manager · Review service risks and prioritise preventive work."
+    - profile: platform-manager
+      title: "Platform Manager"
+      note: "Could we restore the service in time?"
+      text: "Compare recovery drills with service objectives. Check the impact of a migration and where logs and code may be processed."
+      films: ["resilience", "migration-assurance", "sovereignty", "platform-partners"]
+      capability: "work-profiles"
       links:
-        - label: "Explore operational resilience"
+        - label: "Review recovery readiness"
           href: /solutions/resilience/
-    - title: "Engineering Manager"
-      text: "Connect development, quality and platform priorities. Follow goals, the improvement plan and sovereignty decisions across the projects you manage."
-      capability: work-profiles
-      note: "Open the underlying evidence or investigate a build with your existing permissions."
+    - profile: engineering-manager
+      title: "Engineering Manager"
+      note: "Which improvement deserves the next investment?"
+      text: "Compare delivery time, risk and workload across teams. Use the same evidence to agree on a goal and measure progress."
+      films: ["measurable-quality", "end-to-end", "agile-transformation", "expand-and-grow", "sovereignty"]
+      capability: "work-profiles"
       links:
-        - label: "Explore sovereignty controls"
-          href: /solutions/sovereignty/
-  lead: "A ticket says mail login fails. What evidence would help?"
+        - label: "Compare engineering outcomes"
+          href: /solutions/measurable-quality/
+  lead: "A service still returns 403 after a permission change"
   paragraphs:
-    - "The profile preview uses a selected service, a ticket summary and a redacted log excerpt. A matching error code points to a specific procedure and a way to check recovery. If the evidence is missing, it asks for the relevant log."
-    - "A dashboard link can lead to your own monitoring tool. Reading metrics directly requires a compatible connection. This preview does not fetch Jira tickets, change a service or close a ticket."
-  note: "Guided service deployment from infrastructure as code {status:service-deployment}."
+    - "The ticket reports a failed upload. The infrastructure diff shows a new permission. Look for a successful deploy job for the same commit and environment before changing the policy again."
+    - "If that record is missing, the deployment is unconfirmed. Ask the service owner to check the apply step and repeat the upload with the same identity."
+  note: "Service ticket investigation {status:service-ticket-investigation}. Guided deployment from infrastructure as code {status:service-deployment}."
+
+profileIdentity:
+  title: "Can I use Fistron with an internal GitLab?"
+  intro: "Yes. Your work profile organises your menu. Switching from Platform Engineer to Platform Manager keeps the same project permissions. All functions shows the tools you can use."
+  paragraphs:
+    - "On installations with e-mail sign-in enabled, you can get a Fistron account without a public GitHub or GitLab account. Access to your internal GitLab and Jira still depends on the connections and permissions set up for your project."
+    - "Individual belongs to one engineer and runs on their machine. Team belongs to an organisation and gives its members a shared workspace. You can explore all seven profiles here before choosing a plan."
+  linkLabel: "Compare Individual and Team"
+  linkHref: "/pricing/#plans-title"

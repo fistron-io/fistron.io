@@ -19,7 +19,7 @@
     - "Readiness for one compliance framework: controls, state and gaps"
     - "Started on this website, without a call and without a card"
     - "Fistron Sovereign Rules — Deterministic, or the model you bring"
-  note: "Coming: sign in with GitHub or GitLab, one pilot per account and per repository. A pilot agreed with us lasts up to 60 days."
+  note: "One pilot per account and per repository. A pilot agreed with us lasts up to 60 days."
   cta: "Start your pilot, free for 30 days"
 - id: individual
   name: "Individual"
@@ -43,7 +43,7 @@
     - "Share an analysis or a review as a comment or a report, \"Analysed by Fistron\" beneath it unless you turn it off {status:shared-analyses}"
     - "Invite your team: a Team pilot that starts with your history {status:team-pilot-history}"
     - "Every new version and fix while your licence is valid; a fix in the newest version, one command away"
-  note: "No team GUI, team history or compliance; help through the guide, Fištrónek and e-mail. Not for an organisation to buy for its people: they get the organisation's licence with Team. Bought after you sign in with GitHub or GitLab."
+  note: "On installations with e-mail sign-in enabled, your Fistron number identifies you for a manual order. If you already have a licence, use your original sign-in method. Individual excludes team history, the shared GUI and compliance."
   bought: true
   cta: "Buy Individual"
   href: "https://account.fistron.io/buy"
@@ -70,7 +70,7 @@
     - "Your team's growth: what it should learn next, as a team, never a person's score {status:team-growth}"
     - "Help through the guide, Fištrónek, Report a problem and e-mail"
     - "Every new version and fix while your licence is valid; from Fistron 1.0, fixes in the previous minor version too"
-  note: "Bought from your pilot: its administrator buys Team on the Organisation page of Fistron's GUI."
+  note: "An authorised representative requests Team for the organisation. The operator verifies the order and the requester's authority. A work profile alone grants no administrative rights."
   bought: true
   cta: "Start a pilot, then buy Team"
   href: "/#trial"

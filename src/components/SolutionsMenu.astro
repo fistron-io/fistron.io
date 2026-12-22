@@ -1,6 +1,6 @@
 ---
 import { site } from "../config/site";
-import { listWithIds } from "../lib/content";
+import { section, listWithIds } from "../lib/content";
 import Fistronek from "./Fistronek.astro";
 import { GROUP_POSES } from "../lib/poses.mjs";
 
@@ -18,6 +18,7 @@ interface Props {
 }
 const { label, href, variant = "bar" } = Astro.props;
 const solutions = await listWithIds("solutions");
+const profiles = (await section("engineeringProfiles")).points ?? [];
 const groups = site.solutionGroups.map((group) => ({
   ...group,
   pose: GROUP_POSES[group.id as keyof typeof GROUP_POSES],
@@ -46,6 +47,9 @@ const current = Astro.url.pathname.startsWith(href);
       </button>
       <div class="panel" id="solutions-menu" data-dropdown-panel>
         <div class="sheet">
+          <div class="roles">
+            {profiles.map((p) => <a href={`${href}profiles/${p.profile}/`}>{p.title}</a>)}
+          </div>
           <div class="columns">
             {groups.map((group) => (
               <div class="group">
@@ -77,6 +81,9 @@ const current = Astro.url.pathname.startsWith(href);
   ) : (
     <details class="folded">
       <summary>{label}</summary>
+      <div class="roles">
+        {profiles.map((p) => <a href={`${href}profiles/${p.profile}/`}>{p.title}</a>)}
+      </div>
       {groups.map((group) => (
         <div class="folded-group">
           <p class="group-label">{group.label}</p>
@@ -191,8 +198,19 @@ const current = Astro.url.pathname.startsWith(href);
       display: block;
     }
   }
+  .roles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem 1rem;
+    padding: 1.25rem 1.75rem;
+    background: var(--color-paper);
+  }
+  .roles a { color: var(--color-indigo); font-weight: 500; }
+  .roles a:hover { text-decoration: underline; }
+  .folded .roles { grid-template-columns: 1fr; padding: 0.75rem; }
   .sheet {
-    overflow: hidden;
+    max-height: 78dvh;
+    overflow: auto;
     background: var(--surface-page);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
