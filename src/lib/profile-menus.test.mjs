@@ -84,3 +84,11 @@ test("engineer menus omit growth and compliance and managers retain the availabl
     assert.equal(ids(p.local).includes("growth"), manager, p.id);
   }
 });
+
+test("start links have visible explanations at the destination without hover", () => {
+  const component = read("../components/ProfileMenu.astro");
+  const start = component.slice(component.indexOf('class="start"'), component.indexOf("mode.groups.slice"));
+  assert.match(start, /id=\{workPage\(mode.id, page\)\}/);
+  assert.match(start, /<dt>\{page\}<\/dt>/);
+  assert.match(start, /<dd>\{entries\[page\]\[0\]\}<\/dd>/);
+});

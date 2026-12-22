@@ -1,8 +1,8 @@
 // The keys are exact application labels. The optional film illustrates a related workflow.
 export const tasks = {
-  "Fištrónek": ["Ask a question about your work and follow the evidence."],
-  "Work": ["Follow queued and completed jobs and open their results."],
-  "Tickets": ["Find a ticket and review the work connected to it."],
+  "Fištrónek": ["Fištrónek is Fistron’s chat assistant. Ask why a build failed, then follow the links to the logs and changes behind the answer."],
+  "Work": ["Track the tasks Fistron runs for your project. See what is waiting or running and open a finished task to read its results."],
+  "Tickets": ["Find an issue by its ticket number and follow the related investigations and changes in one place."],
   "Services": ["Check which services need attention and which readings are missing."],
   "Incidents": ["Trace an outage back to signals and nearby changes."],
   "Deployments": ["Check which version reached each environment."],
@@ -44,7 +44,7 @@ export const tasks = {
   "Tasks and findings": ["Follow up on gaps and outstanding actions."],
   "Approvals": ["Review decisions awaiting approval."],
   "Audit packages": ["Gather supporting records for an audit."],
-  "Overview": ["Find your way around this installation."],
+  "Overview": ["Start here on your laptop to see what is set up and what you can do next."],
   "Why your last run failed": ["Open the explanation of your last failed run."],
   "Runs": ["Inspect local runs and their results."],
   "Operations": ["Find operations available on this machine."],
