@@ -195,6 +195,23 @@ component in `src/sections/`. Shared building blocks are in
 lines, `SectionHeading`, `StatusBadge`, `CheckIcon`, `Wordmark`, `Contours`).
 Names, URLs and navigation are in `src/config/site.ts`.
 
+The Solutions menu opens on the profile of the page you are reading,
+or Development Engineer elsewhere. **By topic** keeps the solution groups.
+**By profile** and the seven profile pages share
+`src/lib/profile-menus.json`. Generate this file only from the trusted
+Fistron checkout for the release you are describing. The script runs its
+menu code. From the website root, run
+`node scripts/sync-profile-menus.mjs ../Fistron/ui/src --check` to compare.
+Omit `--check` to update, review the diff, then run `npm run check`.
+Keep descriptions and film links in `src/lib/profile-tasks.mjs`.
+
+Check the header on a wide and narrow screen. Follow Solutions →
+Development Engineer → Control and changes → Daily CI review. The page
+should scroll to the description. Switch to On my laptop in the header
+and open Setup and settings → Model endpoints. Check that the local
+menu opens even from a shared project page. A profile changes which
+functions you see first. It cannot grant permissions or a licence.
+
 ### Languages
 
 English only. `astro.config.mjs` has i18n configured with `en` as the default

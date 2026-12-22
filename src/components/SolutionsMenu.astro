@@ -1,6 +1,7 @@
 ---
 import { site } from "../config/site";
-import { section, listWithIds } from "../lib/content";
+import { listWithIds } from "../lib/content";
+import BrowseSolutions from "./BrowseSolutions.astro";
 import Fistronek from "./Fistronek.astro";
 import { GROUP_POSES } from "../lib/poses.mjs";
 
@@ -18,7 +19,7 @@ interface Props {
 }
 const { label, href, variant = "bar" } = Astro.props;
 const solutions = await listWithIds("solutions");
-const profiles = (await section("engineeringProfiles")).points ?? [];
+
 const groups = site.solutionGroups.map((group) => ({
   ...group,
   pose: GROUP_POSES[group.id as keyof typeof GROUP_POSES],
@@ -36,7 +37,7 @@ const current = Astro.url.pathname.startsWith(href);
       <button
         type="button"
         class:list={["toggle", { current }]}
-        aria-label={`The ${label.toLowerCase()} by group`}
+        aria-label={`The ${label.toLowerCase()} by profile or topic`}
         aria-expanded="false"
         aria-controls="solutions-menu"
         data-dropdown-trigger
@@ -47,54 +48,46 @@ const current = Astro.url.pathname.startsWith(href);
       </button>
       <div class="panel" id="solutions-menu" data-dropdown-panel>
         <div class="sheet">
-          <div class="roles">
-            {profiles.map((p) => <a href={`${href}profiles/${p.profile}/`}>{p.title}</a>)}
-          </div>
-          <div class="columns">
-            {groups.map((group) => (
-              <div class="group">
-                <p class="group-label">
-                  <span class="group-art">
-                    <Fistronek pose={group.pose} />
-                  </span>
-                  {group.label}
-                </p>
-                <ul>
-                  {group.solutions.map((s) => (
-                    <li>
-                      <a href={`${href}${s.id}/`}>
-                        <span class="title">{s.title}</span>
-                        <span class="for">{s.for}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <a class="all" href={href}>
-            All solutions →
-          </a>
+          <BrowseSolutions {variant} {href}>
+            <div class="columns">
+              {groups.map((group) => (
+                <div class="group">
+                  <p class="group-label">
+                    <span class="group-art">
+                      <Fistronek pose={group.pose} />
+                    </span>
+                    {group.label}
+                  </p>
+                  <ul>
+                    {group.solutions.map((s) => (
+                      <li>
+                        <a href={`${href}${s.id}/`}>
+                          <span class="title">{s.title}</span>
+                          <span class="for">{s.for}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </BrowseSolutions>
         </div>
       </div>
     </div>
   ) : (
     <details class="folded">
       <summary>{label}</summary>
-      <div class="roles">
-        {profiles.map((p) => <a href={`${href}profiles/${p.profile}/`}>{p.title}</a>)}
-      </div>
-      {groups.map((group) => (
-        <div class="folded-group">
-          <p class="group-label">{group.label}</p>
-          {group.solutions.map((s) => (
-            <a href={`${href}${s.id}/`}>{s.title}</a>
-          ))}
-        </div>
-      ))}
-      <a class="all" href={href}>
-        All solutions →
-      </a>
+      <BrowseSolutions {variant} {href}>
+        {groups.map((group) => (
+          <div class="folded-group">
+            <p class="group-label">{group.label}</p>
+            {group.solutions.map((s) => (
+              <a href={`${href}${s.id}/`}>{s.title}</a>
+            ))}
+          </div>
+        ))}
+      </BrowseSolutions>
     </details>
   )
 }
@@ -122,6 +115,9 @@ const current = Astro.url.pathname.startsWith(href);
     trigger.addEventListener("click", () =>
       dropdown.classList.contains("open") ? close(true) : open(),
     );
+    panel.addEventListener("click", event => {
+      if (event.target instanceof Element && event.target.closest("a:not([data-profile])")) close(true);
+    });
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape" || !shown()) return;
       const inside = dropdown.contains(document.activeElement);
@@ -132,7 +128,9 @@ const current = Astro.url.pathname.startsWith(href);
       if (!dropdown.contains(event.target as Node)) close(false);
     });
     dropdown.addEventListener("focusout", (event) => {
-      if (!dropdown.contains(event.relatedTarget as Node | null)) close(false);
+      if (!dropdown.contains(event.relatedTarget as Node | null)) {
+        close(dropdown.matches(":hover") && dropdown.classList.contains("dismissed"));
+      }
     });
     dropdown.addEventListener("mouseleave", () => {
       if (!dropdown.classList.contains("open") && !dropdown.contains(document.activeElement)) {
@@ -183,7 +181,8 @@ const current = Astro.url.pathname.startsWith(href);
     display: none;
     position: absolute;
     top: 100%;
-    left: -24px;
+    left: -48px;
+    width: min(62rem, 80vw);
     z-index: 6;
     /* the padding bridges the gap to the trigger, so hover is not lost */
     padding-top: 14px;
@@ -198,16 +197,6 @@ const current = Astro.url.pathname.startsWith(href);
       display: block;
     }
   }
-  .roles {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.6rem 1rem;
-    padding: 1.25rem 1.75rem;
-    background: var(--color-paper);
-  }
-  .roles a { color: var(--color-indigo); font-weight: 500; }
-  .roles a:hover { text-decoration: underline; }
-  .folded .roles { grid-template-columns: 1fr; padding: 0.75rem; }
   .sheet {
     max-height: 78dvh;
     overflow: auto;
@@ -218,7 +207,7 @@ const current = Astro.url.pathname.startsWith(href);
   }
   .columns {
     display: grid;
-    grid-template-columns: repeat(4, 220px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px 20px;
     padding: 20px 20px 12px;
   }
@@ -263,20 +252,6 @@ const current = Astro.url.pathname.startsWith(href);
     line-height: 1.35;
     color: var(--color-muted);
   }
-  .sheet > .all {
-    display: block;
-    padding: 12px 30px 14px;
-    background: var(--color-paper);
-    border-top: 1px solid var(--color-line-soft);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    text-decoration: none;
-    color: var(--color-indigo);
-  }
-  .sheet > .all:hover {
-    text-decoration: underline;
-  }
-
   .folded summary {
     cursor: pointer;
     padding: 10px 12px;
@@ -301,11 +276,5 @@ const current = Astro.url.pathname.startsWith(href);
   }
   .folded a:hover {
     background: var(--color-paper);
-  }
-  .folded > .all {
-    display: block;
-    margin: 4px 0 4px 12px;
-    font-weight: 500;
-    color: var(--color-indigo);
   }
 </style>

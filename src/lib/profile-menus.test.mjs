@@ -36,3 +36,13 @@ test("all menu items explain the task, with existing films only", async () => {
     if (film) assert.ok(films.includes(film));
   }
 });
+
+test("every default work page has a unique deep link within its profile", async () => {
+  const { workPage } = await import("./work-page.mjs");
+  for (const profile of defaults) {
+    const ids = ["local", "project"].flatMap(mode =>
+      profile[mode].flatMap(n => groups[n].pages.map(page => workPage(mode, page))));
+    assert.equal(new Set(ids).size, ids.length);
+    assert.ok(ids.every(id => /^work-(local|project)-[a-z0-9-]+$/.test(id)));
+  }
+});

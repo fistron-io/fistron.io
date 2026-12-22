@@ -1,0 +1,189 @@
+---
+import { defaults } from "../lib/profile-menus.json";
+
+interface Props { href: string; variant: "bar" | "list" }
+const { href, variant } = Astro.props;
+const path = (id: string) => href + "profiles/" + id + "/";
+const active = defaults.find(p => Astro.url.pathname === path(p.id)) ?? defaults[0];
+---
+<div class:list={["browser", variant]} data-browse>
+  <div class="switches">
+    <div role="group" aria-label="Browse solutions">
+      <button type="button" data-choice="profiles" aria-pressed="true">By profile</button>
+      <button type="button" data-choice="topics" aria-pressed="false">By topic</button>
+    </div>
+    <a class="all" href={href}>All solutions →</a>
+  </div>
+  <div class="profiles">
+    <div class="roles">
+      {defaults.map(p => (
+        <a href={path(p.id)} data-profile={p.id} aria-current={p.id === active.id ? "true" : undefined}>
+          {p.title}
+        </a>
+      ))}
+    </div>
+    <div class="preview">
+      {variant === "list" && (
+        <select class="pick" aria-label="Work profile">
+          {defaults.map(p => <option value={p.id} selected={p.id === active.id}>{p.title}</option>)}
+        </select>
+      )}
+      <div class="context">
+        <a class="profile-link" href={path(active.id)}>{active.title} →</a>
+        <select class="where" aria-label="Where will you work?">
+          <option value="project">Shared project</option>
+          <option value="local">On my laptop</option>
+        </select>
+      </div>
+      <div class="pages"></div>
+      <small>Your permissions can hide pages. Switching profiles keeps your licence.</small>
+    </div>
+  </div>
+  <div class="topics"><slot /></div>
+</div>
+
+<script>
+  import { defaults, groups } from "../lib/profile-menus.json";
+  import { workPage } from "../lib/work-page.mjs";
+
+  function renderGroups(pages: HTMLElement, url: string, mode: string, order: number[], scope: string) {
+    pages.replaceChildren();
+    for (const [index, id] of order.entries()) {
+      const { pages: names, title } = groups[id];
+      const items = document.createElement("div");
+      for (const name of names) {
+        const item = document.createElement("a");
+        item.textContent = name;
+        item.href = url + "#" + workPage(mode, name);
+        items.append(item);
+      }
+      if (!title) {
+        pages.append(items);
+        continue;
+      }
+      const group = document.createElement("details");
+      group.name = scope + "-groups";
+      group.open = index === 1;
+      const summary = document.createElement("summary");
+      summary.textContent = title;
+      group.append(summary, items);
+      pages.append(group);
+    }
+  }
+
+  // Build just the selected menu. Without JavaScript, ordinary links still
+  // lead to every profile and topic.
+  function setup(root: HTMLElement) {
+    const choices = root.querySelectorAll<HTMLButtonElement>("[data-choice]");
+    const roles = root.querySelectorAll<HTMLAnchorElement>("[data-profile]");
+    const link = root.querySelector<HTMLAnchorElement>(".profile-link")!;
+    const where = root.querySelector<HTMLSelectElement>(".where")!;
+    const pick = root.querySelector<HTMLSelectElement>(".pick");
+    const pages = root.querySelector<HTMLElement>(".pages")!;
+    const selected = () => root.querySelector<HTMLAnchorElement>("[data-profile][aria-current]")!;
+
+    function render() {
+      const current = selected();
+      const profile = defaults.find(p => p.id === current.dataset.profile)!;
+      const mode = where.value === "local" ? "local" : "project";
+      link.href = current.href;
+      link.textContent = profile.title + " →";
+      renderGroups(pages, current.href, mode, profile[mode], pick ? "mobile" : "main");
+    }
+
+    function choose(role: HTMLAnchorElement) {
+      selected().removeAttribute("aria-current");
+      role.setAttribute("aria-current", "true");
+      for (const option of roles) option.setAttribute("aria-pressed", String(role === option));
+      render();
+    }
+
+    pick?.addEventListener("change", () => {
+      const role = Array.from(roles).find(r => r.dataset.profile === pick.value);
+      if (role) choose(role);
+    });
+    for (const button of choices) {
+      button.addEventListener("click", () => {
+        for (const choice of choices) choice.setAttribute("aria-pressed", String(choice === button));
+        root.dataset.view = button.dataset.choice;
+      });
+    }
+    for (const role of roles) {
+      role.setAttribute("role", "button");
+      role.setAttribute("aria-pressed", String(role === selected()));
+      role.addEventListener("keydown", event => {
+        if (event.key === " ") {
+          event.preventDefault();
+          role.click();
+        }
+      });
+      role.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        choose(role);
+        link.focus({ preventScroll: true });
+      });
+    }
+    root.addEventListener("click", event => {
+      if (!(event.target instanceof Element) || !event.target.closest("a:not([data-profile])")) return;
+      const menu = root.closest<HTMLDetailsElement>("details.menu");
+      if (menu) menu.open = false;
+    });
+    const installation = document.querySelectorAll<HTMLInputElement>('[name="installation"]');
+    for (const choice of installation) {
+      if (choice.checked) where.value = choice.value;
+      choice.addEventListener("change", () => {
+        where.value = choice.value;
+        render();
+      });
+    }
+    where.addEventListener("change", render);
+    render();
+    root.dataset.view = "profiles";
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-browse]").forEach(setup);
+</script>
+<style>
+  .browser:not([data-view]) .preview,
+  .browser:not([data-view]) .switches div,
+  [data-view="profiles"] .topics, [data-view="topics"] .profiles { display: none; }
+  .switches, .context { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+  .switches { border-bottom: 1px solid var(--color-line); padding: 0 1.5rem; }
+  .switches div { display: flex; gap: 1.5rem; }
+  button, select { font: inherit; color: var(--color-ink-2); cursor: pointer; }
+  button { background: none; font-weight: 500; border: 0; border-bottom: 3px solid transparent; padding: 1rem 0 .8rem; }
+  button:hover, button[aria-pressed="true"] { color: var(--color-indigo); border-color: currentColor; }
+  .browser a, .pages :global(a) { text-decoration: none; }
+  .browser a:hover, .pages :global(a:hover) { text-decoration: underline; }
+  .browser .all, .browser .profile-link { color: var(--color-indigo); font-weight: 600; }
+  .profiles { display: grid; grid-template-columns: 16rem 1fr; }
+  .roles { padding: 1rem .75rem; background: var(--color-paper); }
+  .roles a { display: flex; justify-content: space-between; align-items: center; padding: .8rem; border-radius: var(--radius-sm); font-weight: 500; }
+  .roles a::after { content: "›"; font-size: 1.25rem; line-height: 1; }
+  .roles a[aria-current] { color: var(--color-indigo); background: var(--surface-page); box-shadow: inset 3px 0 var(--color-indigo); }
+  .preview { padding: 1rem 1.5rem; min-width: 0; }
+  .profile-link { font-size: 1.125rem; }
+  select { background: var(--surface-page); border: 1px solid var(--color-control); border-radius: var(--radius-sm); padding: .35rem; }
+  .pages > :global(div) { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding: .65rem 0; }
+  .pages :global(details) { border-top: 1px solid var(--color-line-soft); }
+  .pages :global(summary) { padding: .55rem 0; color: var(--color-heading); cursor: pointer; font-weight: 600; }
+  .pages :global(summary::marker) { color: var(--color-indigo); }
+  .pages :global(details div) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .1rem 1rem; padding: 0 0 .65rem 1rem; }
+  .pages :global(a) { display: block; padding: .25rem 0; color: var(--color-ink-2); }
+  small { display: block; margin-top: .65rem; color: var(--color-muted); font-size: .8125rem; }
+  .list .profiles { display: block; }
+  .list[data-view] .roles { display: none; }
+  .list .preview { flex-direction: column; }
+  .list[data-view="profiles"] .preview { display: flex; }
+  .list select { width: 100%; min-height: 2.75rem; }
+  .list .context { display: contents; }
+  .list .profile-link { order: 1; }
+  .pick { margin: .85rem 0 .45rem; font-weight: 600; }
+  .list .switches, .list .preview { padding: 0 .5rem .5rem; }
+  .list .switches div { gap: .75rem; }
+  .list .switches .all { font-size: .875rem; padding: .3rem 0; }
+  .list .profile-link { padding: .5rem 0; }
+  .list .pages :global(details div) { grid-template-columns: 1fr; }
+  .list .pages :global(a) { padding: .6rem 0; }
+</style>

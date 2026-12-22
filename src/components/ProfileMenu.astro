@@ -1,4 +1,5 @@
 ---
+import { workPage } from "../lib/work-page.mjs";
 import Section from "./Section.astro";
 import SectionHeading from "./SectionHeading.astro";
 import { defaults, groups } from "../lib/profile-menus.json";
@@ -30,7 +31,7 @@ const entries: Record<string, string[]> = tasks;
       <div class="menu" data-menu={mode.id}>
         <p>{mode.note}</p>
         <div class="start">
-          {groups[mode.groups[0]].pages.map(page => <span title={entries[page][0]}>{page}</span>)}
+          {groups[mode.groups[0]].pages.map(page => <span id={workPage(mode.id, page)} tabindex="-1" title={entries[page][0]}>{page}</span>)}
         </div>
         {mode.groups.slice(1).map((id, i) => (
           <details open={i === 0}>
@@ -39,7 +40,7 @@ const entries: Record<string, string[]> = tasks;
               {groups[id].pages.map(page => {
                 const [text, film] = entries[page];
                 const related = film && films.find(f => f.id === film);
-                return <div>
+                return <div id={workPage(mode.id, page)} tabindex="-1">
                   <dt>{page}</dt>
                   <dd>{text} {related && <a href={`/solutions/${related.solution}/`}>Related film · {related.label} →</a>}</dd>
                 </div>;
@@ -57,7 +58,38 @@ const entries: Record<string, string[]> = tasks;
       : current.id === "engineering-manager" ? " Choose a service, product or stream to narrow the results."
       : " Choose a product or stream to narrow the results."}</p>
 </Section>
+<script>
+  // Links from Solutions can lead into a closed group in the other installation.
+  function showWorkPage() {
+    if (!location.hash.startsWith("#work-")) return;
+    const target = document.getElementById(location.hash.slice(1));
+    const mode = target?.closest<HTMLElement>("[data-menu]")?.dataset.menu;
+    const choice = document.querySelector<HTMLInputElement>(`[name="installation"][value="${mode}"]`);
+    if (!target || !choice) return;
+    if (!choice.checked) {
+      choice.checked = true;
+      choice.dispatchEvent(new Event("change"));
+    }
+    const group = target.closest("details");
+    if (group) group.open = true;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "center" });
+  }
+  document.addEventListener("click", event => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>("[data-browse] a");
+    if (link?.href === location.href && !event.defaultPrevented) showWorkPage();
+  });
+  showWorkPage();
+  window.addEventListener("hashchange", showWorkPage);
+</script>
 <style>
+  :target[id^="work-"] {
+    outline: 2px solid var(--color-indigo);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
+    scroll-margin-top: 7rem;
+  }
   fieldset { border: 0; margin: 1.5rem 0 0; padding: 0; min-width: 0; }
   legend { color: var(--color-heading); font-weight: 600; padding: 0; }
   label { display: inline-flex; gap: .55rem; margin-right: 1.75rem; align-items: center; min-height: 3rem; cursor: pointer; }
