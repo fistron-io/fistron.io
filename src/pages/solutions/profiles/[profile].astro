@@ -4,6 +4,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PageHeader from "../../../components/PageHeader.astro";
 import Section from "../../../components/Section.astro";
 import SectionHeading from "../../../components/SectionHeading.astro";
+import ProfileFace from "../../../components/ProfileFace.astro";
 import ProfileMenu from "../../../components/ProfileMenu.astro";
 import Film from "../../../components/Film.astro";
 import StatusBadge from "../../../components/StatusBadge.astro";
@@ -35,6 +36,7 @@ const { role, playlist, links, copy } = Astro.props;
 <BaseLayout title={role.title + " solutions"} description={role.text}>
   <PageHeader parent={{ label: "Solutions", href: "/solutions/#profiles" }}
     kicker={role.title} title={role.note ?? role.title} intro={role.text}>
+    <ProfileFace slot="portrait" profile={role.profile!} size={84} />
     <div class="next">
       {role.links?.[0] && <a href={role.links[0].href}>{role.links[0].label} →</a>}
       <a href="#menu">Explore the default menu ↓</a>

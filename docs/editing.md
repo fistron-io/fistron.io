@@ -479,7 +479,7 @@ in the Pilot's `for`.
 ### People in the profile menu
 
 Each work profile in `src/lib/profile-menus.json` has a matching symbol
-in `public/profile-faces.svg`. The two menu layouts share this file.
+in `public/profile-faces.svg`. The two menu layouts, the Solutions overview and the profile headers share this file.
 The name carries the meaning, so the portrait is decorative.
 Keep the same person in the close-ups of a profile film. Fištrónek
 remains the guide in the action scenes.

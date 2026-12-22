@@ -34,7 +34,7 @@ const { title, intro, parent, kicker, art } = Astro.props;
           )
         }
       </nav>
-      {kicker && <p class="kicker">{kicker}</p>}
+      {kicker && <p class="kicker"><slot name="portrait" />{kicker}</p>}
       <h1 id="page-title">{title}</h1>
       {intro && <p class="lead">{intro}</p>}
     </div>
@@ -76,6 +76,7 @@ const { title, intro, parent, kicker, art } = Astro.props;
   .trail a {
     color: var(--color-muted);
   }
+  .kicker:has(:global(svg)) { display: flex; align-items: center; gap: .9rem; font-size: 1.15rem; }
   .kicker {
     margin-top: 24px;
     font-size: 0.9375rem;

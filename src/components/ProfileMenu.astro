@@ -1,5 +1,6 @@
 ---
 import { workPage } from "../lib/work-page.mjs";
+import WorkIcon from "./WorkIcon.astro";
 import Section from "./Section.astro";
 import SectionHeading from "./SectionHeading.astro";
 import { defaults, groups } from "../lib/profile-menus.json";
@@ -35,7 +36,7 @@ const entries: Record<string, string[]> = tasks;
         </div>
         {mode.groups.slice(1).map((id, i) => (
           <details open={i === 0}>
-            <summary>{groups[id].title}</summary>
+            <summary><WorkIcon id={groups[id].id} />{groups[id].title}</summary>
             <dl>
               {groups[id].pages.map(page => {
                 const [text, film] = entries[page];
