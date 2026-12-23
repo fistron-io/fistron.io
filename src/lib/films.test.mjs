@@ -40,12 +40,17 @@ test("a solution has one film, a second only where it is named, and a film says 
 test("every solution has a film and the featured order is unique", () => {
   assert.deepEqual([...new Set(films.map(f => f.solution))].sort(), solutions.map(s => s.id).sort());
   const ranks = films.filter(f => f.featured).map(f => f.featured);
-  assert.deepEqual(ranks.sort((a, b) => a - b), [1, 2, 3, 4, 5]);
+  assert.deepEqual(ranks.sort((a, b) => a - b), [1, 2, 3, 4]);
 });
 
-test("the homepage keeps its five films, and each film is in one audience's playlist", () => {
-  const featured = films.filter(f => f.featured).sort((a, b) => a.featured - b.featured).map(f => f.id);
-  assert.deepEqual(featured, ["flaky", "cause", "slowci", "end-to-end", "platform-partners"]);
+test("the homepage keeps its four films, each named by its problem, and each film is in one audience's playlist", () => {
+  const featured = films.filter(f => f.featured).sort((a, b) => a.featured - b.featured);
+  assert.deepEqual(featured.map(f => f.id), ["flaky", "cause", "slowci", "aicode"]);
+  // a film on the homepage shows what works today and says its problem and its punchline
+  for (const film of featured) {
+    assert.ok(!film.preview, film.id);
+    assert.ok(film.problem && film.punchline, film.id);
+  }
   const counted = Object.groupBy(films, (film) => film.audience);
   assert.deepEqual(Object.keys(counted).sort(), ["engineering", "management"]);
   assert.equal(counted.engineering.length, 16);

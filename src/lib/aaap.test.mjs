@@ -84,7 +84,10 @@ test("the term for machines: an inline DefinedTerm, nothing fetched from elsewhe
 
 test("the vision's title and the footer lead to the term; the menu's AaaP stays on /platform/", () => {
   assert.equal(sections.vision.linkHref, "/aaap/");
-  assert.match(read("../sections/Hero.astro"), /<a href=\{vision\.linkHref\}>\{vision\.title\}<\/a>/);
+  // the homepage's vision is in its purpose band; the hero links the term by its name
+  assert.match(read("../sections/Purpose.astro"), /<a href=\{vision\.linkHref\}>\{vision\.title\}<\/a>/);
+  assert.match(read("../sections/Hero.astro"), /<a href=\{vision\.linkHref \?\? "\/aaap\/"\}>\{term\.title\}<\/a>/);
+  assert.match(read("../pages/index.astro"), /<Purpose \/>/);
   assert.match(read("../components/Footer.astro"), /\{ label: "AaaP – Assurance as a Platform", href: "\/aaap\/" \}/);
   assert.match(read("../config/site.ts"), /\{ label: "AaaP", href: "\/platform\/" \}/);
 });

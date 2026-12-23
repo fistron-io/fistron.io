@@ -7,7 +7,7 @@ import Section from "../components/Section.astro";
 const copy = await section("expertHelp");
 ---
 
-<Section labelledby="expert-help-line">
+<Section labelledby="expert-help-line" flushTop>
   <p class="line" id="expert-help-line">
     {copy.line}
     <a href="/expert-help/">{copy.linkLabel} →</a>

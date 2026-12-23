@@ -8,16 +8,16 @@ form and the plans. Moved from the README, which keeps what does not age fast.
 
 | Page | What it holds |
 |---|---|
-| `/` | The story in order: hero, the problem, the solutions, how Fistron differs, how it works, conclusions you can check, where Fistron is today, the Pilot form |
+| `/` | Nine bands: the hero that names the visitor's pain, with the role switch; where it hurts first (a failed CI and its example output); the problem; four films, each named by its problem; six solutions that work today; Fistron on Fistron; the two pillars with the principle and Fistron Sovereign in a line; our purpose with the vision and the mission; two ways in, the Pilot form beside the Startup Pilot |
 | `/solutions/` and `/solutions/<id>/` | Every solution as a card, and a page each (`solutions.yaml`), with the questions Fistron answers. A switch above the cards leaves only the solutions available now |
 | `/why-fistron/` | How Fistron differs in detail, why now, Fistron on Fistron, starting with one project |
 | `/platform/` | How it works, CI platforms, integrations, deployment |
-| `/roadmap/` | The roadmap (`roadmap.yaml`); the homepage shows the same stages in three columns |
+| `/roadmap/` | The roadmap (`roadmap.yaml`) |
 | `/partners/` | Platform partners |
 | `/legal/` and `/legal/<id>/` | Who runs the site and sells Fistron, and the legal pages: privacy, terms and licence, refunds |
 | `/contact/` | The contact form with a purpose (`contact-purposes.yaml`) |
 
-The Pilot form lives on the homepage (`/#trial`); every other page ends with a band that links to it, or to the contact form (`/contact/?purpose=<id>`).
+The Pilot form lives on the homepage (`/#trial`, its card `/#pilot`, the Startup Pilot beside it `/#startup-pilot`); every other page ends with a band that links to it, or to the contact form (`/contact/?purpose=<id>`). How Fistron differs, how it works and where it stands left the homepage on 2026-12-23 for `/why-fistron/`, `/platform/` and `/roadmap/`; a link with a former band's fragment (`/#how`) is led there by the homepage's script.
 
 ## Editing content
 
@@ -31,7 +31,8 @@ touching layout:
 | `steps.yaml`, `trust.yaml`, `governance.yaml`, `deployment.yaml`, `audiences.yaml`, `roadmap.yaml` | Section lists, shown in file order |
 | `signals.yaml` | Market signals in the "Why now" section: third-party survey figures exactly as published, with source, link and date. Re-verify before going public |
 | `partner-models.yaml` | The two platform partner models (marketplace add-on, own brand) in the partners section; Fistron ADR 0064 |
-| `solutions.yaml` | The solutions: a card on the homepage and on `/solutions/` (its one line is `card`, at most 18 words; `short` stays for the solution's own page), and a page of each at `/solutions/<id>/` (the problem, what you get, where it stands, the questions it answers by id from `questions.yaml`, the homepage sections shown with it). A solution may have a `plan`: stages with what each involves, needs and waits for and what tells it worked (Shift Left's, from Fistron's `src/fistron/shift_left`). Source: Fistron's `value-proposition.md`; each names its `capability` |
+| `hero-roles.yaml` | The hero's role switch: four work profiles (an item's `id` is the profile), each with its button's label, three lines of what Fistron does for it, Fištrónek's pose and line, and the link to its page. The profile's name, question and status come from `engineeringProfiles` in `sections.yaml` |
+| `solutions.yaml` | The solutions: a card on `/solutions/` and on the work profiles' pages (its one line is `card`, at most 18 words; `short` stays for the solution's own page), six of them on the homepage (`home`: its order there, who it is for, a title and a line; only a solution available now), and a page of each at `/solutions/<id>/` (the problem, what you get, where it stands, the questions it answers by id from `questions.yaml`, the homepage sections shown with it). A solution may have a `plan`: stages with what each involves, needs and waits for and what tells it worked (Shift Left's, from Fistron's `src/fistron/shift_left`). Source: Fistron's `value-proposition.md`; each names its `capability` |
 | `differentiators.yaml` | How Fistron differs from categories of alternatives (never named products), on the homepage and on `/why-fistron/` |
 | `engagement.yaml`, `included.yaml`, `guarantees.yaml` | How an engagement runs, what every subscription includes besides the software, and what the offer commits to (offer section, "What we deliver"); no prices |
 | `outcomes.yaml`, `messages.yaml` | The quality, schedule and cost baselines and what each audience gets (outcomes section, in development as a whole) |
@@ -302,8 +303,11 @@ development" badge, the roadmap's stages and parts, the pricing's models
 and tiers' lines). Each group of solutions has its pose (`GROUP_POSES`),
 on /solutions/ and in the Solutions menu, the same as in Fistron's GUI.
 
-The tone is serious where it carries the message (hero, how it works, CI
-failure analysis, deployment) and playful around it:
+The tone is serious where it carries the message (how it works, CI
+failure analysis, deployment) and playful around it. Since 2026-12-23 the
+hero's headline names the visitor's pain in their own words ("You didn't
+become an engineer to chase failed builds."); it stays a plain statement,
+and Fištrónek stays out of headlines, table rows and prices:
 
 - illustrations in the problem, questions (quarantine), outcomes (broom at
   the triangle), trust, dogfooding (chef), platforms (conductor), governance
@@ -348,10 +352,10 @@ film first, then the audiences in that order). The homepage's playlist has
 no filter.
 
 Set `preview: true` on concepts until the capability becomes available.
-The player labels previews and keeps them out of the Pilot form. The form
-picks one available film at random. Positive, unique `featured` numbers
-set the homepage playlist order. Featured previews keep their label.
-The homepage advances
+The player labels previews. Positive, unique `featured` numbers set the
+homepage playlist order; a film there shows what works today (never a
+preview) and has a `problem` and a `punchline`, which the homepage's
+playlist shows above the solution's name. The homepage advances
 after each film ends unless the visitor disables it, pauses playback or
 requests reduced motion. The gallery waits for user input.
 

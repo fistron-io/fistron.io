@@ -1,43 +1,53 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../sections/Hero.astro";
+import CiFailure from "../sections/CiFailure.astro";
 import Problem from "../sections/Problem.astro";
 import FilmGallery from "../sections/FilmGallery.astro";
-import Solutions from "../sections/Solutions.astro";
-import Pipeline from "../sections/Pipeline.astro";
+import HomeSolutions from "../sections/HomeSolutions.astro";
+import Dogfood from "../sections/Dogfood.astro";
 import Pillars from "../sections/Pillars.astro";
-import Differentiators from "../sections/Differentiators.astro";
 import ExpertHelpLine from "../sections/ExpertHelpLine.astro";
-import Sovereign from "../sections/Sovereign.astro";
-import HowItWorks from "../sections/HowItWorks.astro";
-import Trust from "../sections/Trust.astro";
-import StatusSummary from "../sections/StatusSummary.astro";
+import Purpose from "../sections/Purpose.astro";
 import DemoRequest from "../sections/DemoRequest.astro";
 ---
 
 <!--
-  The homepage tells the story in order: what Fistron is and, under the
-  headline, its purpose ("Elevate engineering potential.") with its three points
-  as pictures beside it, its vision and mission (Assurance as a Platform); the problem, the
-  solutions (each with a page of its own), Fistron in your own CI in one
-  pull request, one line on expert help by contract (its page /expert-help/),
-  how Fistron decides (Fistron Sovereign), how Fistron differs, how it
-  works, why its conclusions can be checked, where it stands, and the demo.
-  The details are on /solutions/, /why-fistron/, /platform/, /roadmap/ and
-  /partners/ and /pricing/.
+  The homepage in nine bands (the founder's approval of 2026-12-23): the hero names the
+  visitor's pain and lets them pick their role; where it hurts first (a failed CI, with
+  the example's output and Fistron in your own CI); the problem; a few films, each named
+  by its problem; a few solutions that work today, with a link to all of them; Fistron
+  on Fistron, with its measured figures; the two pillars (engineers, leadership) with
+  the principle and Fistron Sovereign in a line, and one line on expert help by
+  contract; our purpose with its three points, the vision and the mission; and two ways
+  in, the Pilot's form beside the Startup Pilot.
+  How Fistron differs, how it works, why its conclusions can be checked and where it
+  stands are on /why-fistron/, /platform/, the solutions' pages and /roadmap/; every
+  solution is on /solutions/, the plans on /pricing/.
 -->
 <BaseLayout>
   <Hero />
+  <CiFailure brief />
   <Problem />
   <FilmGallery featured />
-  <Solutions />
-  <Pipeline />
+  <HomeSolutions />
+  <Dogfood brief />
   <Pillars />
   <ExpertHelpLine />
-  <Sovereign />
-  <Differentiators />
-  <HowItWorks />
-  <Trust />
-  <StatusSummary />
+  <Purpose />
   <DemoRequest />
 </BaseLayout>
+
+<script>
+  // Bands the homepage showed until 2026-12-23 are on pages of their own: a link
+  // with a former band's fragment leads to where the band is now.
+  const moved: Record<string, string> = {
+    "#different": "/why-fistron/#different",
+    "#how": "/platform/#how",
+    "#trust": "/why-fistron/",
+    "#status": "/roadmap/",
+    "#purpose-points": "/#purpose",
+  };
+  const target = moved[location.hash];
+  if (target) location.replace(target);
+</script>

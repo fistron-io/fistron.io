@@ -1,0 +1,120 @@
+---
+import { section, listWithIds } from "../lib/content";
+import Section from "../components/Section.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import StatusBadge from "../components/StatusBadge.astro";
+
+/**
+ * The homepage's few solutions (the founder's approval of 2026-12-23): those of
+ * solutions.yaml with `home`, in that order, each with who it is for and its words
+ * there, and a link to all of them on /solutions/. Only what works today: a solution
+ * that is not available fails the build here.
+ */
+const copy = await section("homeSolutions");
+const all = await listWithIds("solutions");
+const cards = all
+  .flatMap((solution) => (solution.home ? [{ ...solution, home: solution.home }] : []))
+  .sort((a, b) => a.home.order - b.home.order);
+if (cards.length === 0) throw new Error("solutions.yaml: no solution has a card for the homepage (home)");
+const early = cards.find((solution) => solution.status !== "available");
+if (early) throw new Error(`solutions.yaml: ${early.id} has a homepage card and is not available`);
+const linkLabel = (copy.linkLabel ?? "").replace("{count}", String(all.length));
+---
+
+<Section id="solutions" labelledby="solutions-title">
+  <SectionHeading id="solutions-title" title={copy.title} intro={copy.intro}>
+    {copy.linkHref && linkLabel && <a href={copy.linkHref}>{linkLabel} →</a>}
+  </SectionHeading>
+  <ul class="cards">
+    {
+      cards.map((solution) => (
+        <li>
+          <a href={`/solutions/${solution.id}/`} class="card">
+            <span class="for">{solution.home.for}</span>
+            <h3>{solution.home.title}</h3>
+            <p class="short">{solution.home.text}</p>
+            <span class="foot">
+              <StatusBadge status={solution.status} />
+              <span class="more" aria-hidden="true">
+                Learn more →
+              </span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<style>
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 26px 28px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--surface-card);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+  .card:hover,
+  .card:focus-visible {
+    border-color: var(--color-indigo);
+    transform: translateY(-2px);
+  }
+  .for {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-indigo);
+  }
+  h3 {
+    margin-top: 10px;
+    font-size: 1.3125rem;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+  .short {
+    margin-top: 10px;
+    color: var(--color-muted);
+    flex: 1;
+  }
+  .foot {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .more {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-indigo);
+    white-space: nowrap;
+  }
+  @media (max-width: 1000px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+    .card {
+      padding: 24px;
+    }
+  }
+</style>

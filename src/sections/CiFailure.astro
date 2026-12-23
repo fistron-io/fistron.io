@@ -5,7 +5,18 @@ import SectionHeading from "../components/SectionHeading.astro";
 import StatusBadge from "../components/StatusBadge.astro";
 import output from "../content/en/ci-output.txt?raw";
 
+/**
+ * "CI failed. Tell me why." with the example's output. On a solution's page the whole
+ * text of the first workflow; on the homepage (`brief`, the founder's approval of
+ * 2026-12-23) its short form from `startHere`: the workflow in three steps, Fistron in
+ * the team's own CI (the band's id stays `pipeline`) and a dry line beside the caption.
+ */
+interface Props {
+  brief?: boolean;
+}
+const { brief = false } = Astro.props;
 const copy = await section("ci");
+const start = brief ? await section("startHere") : undefined;
 
 /** Light highlighting: prompt, section headings, provenance and evidence refs dim; outcomes green. */
 type Part = { text: string; kind?: "dim" | "ok" };
@@ -27,15 +38,42 @@ const lines: Part[][] = output.trimEnd().split("\n").map((line) => {
 });
 ---
 
-<Section tone="night" contours={{ cx: 1060, ring: true }} labelledby="ci-title">
+<Section
+  id={start ? "pipeline" : undefined}
+  tone="night"
+  contours={{ cx: 1060, ring: true }}
+  labelledby={start ? "start-title" : "ci-title"}
+>
   <div class="layout">
-    <div class="text">
-      <StatusBadge capability="pipeline-failure" tone="dark" />
-      <div class="heading">
-        <SectionHeading id="ci-title" title={copy.title} tone="dark" />
-      </div>
-      {copy.paragraphs?.map((p) => <p class="para">{p}</p>)}
-    </div>
+    {
+      start ? (
+        <div class="text">
+          {start.eyebrow && <p class="eyebrow">{start.eyebrow}</p>}
+          <div class="heading brief">
+            <SectionHeading id="start-title" title={start.title} tone="dark" />
+          </div>
+          {start.intro && <p class="para">{start.intro}</p>}
+          <ol class="steps">
+            {start.paragraphs?.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ol>
+          <p class="promise">
+            <span>{start.note}</span>
+            <StatusBadge capability="pipeline" tone="dark" />
+            {start.linkLabel && <a href="/solutions/end-to-end/#pipeline">{start.linkLabel} →</a>}
+          </p>
+        </div>
+      ) : (
+        <div class="text">
+          <StatusBadge capability="pipeline-failure" tone="dark" />
+          <div class="heading">
+            <SectionHeading id="ci-title" title={copy.title} tone="dark" />
+          </div>
+          {copy.paragraphs?.map((p) => <p class="para">{p}</p>)}
+        </div>
+      )
+    }
     <figure class="terminal-wrap">
       <div class="terminal">
         <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -45,7 +83,10 @@ const lines: Part[][] = output.trimEnd().split("\n").map((line) => {
           ))}</pre>
         </div>
       </div>
-      <figcaption>{copy.caption}</figcaption>
+      <figcaption>
+        <span>{copy.caption}</span>
+        {start?.quip && <strong class="quip">{start.quip}</strong>}
+      </figcaption>
     </figure>
   </div>
 </Section>
@@ -110,8 +151,70 @@ const lines: Part[][] = output.trimEnd().split("\n").map((line) => {
     color: var(--color-leaf-light);
   }
   figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 24px;
     margin-top: 12px;
     font-size: 0.8125rem;
     color: var(--color-on-dark-muted);
+  }
+  .quip {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-white);
+  }
+  /* the homepage's short form: a line above the title, three numbered steps, the promise */
+  .eyebrow {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--color-leaf-light);
+  }
+  .heading.brief {
+    margin-top: 8px;
+  }
+  .steps {
+    display: grid;
+    gap: 12px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: 1.0625rem;
+    color: var(--color-white);
+    counter-increment: step;
+  }
+  .steps li::before {
+    content: counter(step);
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius);
+    background: var(--color-brand-fill);
+    border: 1px solid var(--color-night-line);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 28px;
+    text-align: center;
+  }
+  .promise {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin-top: 22px;
+    font-size: 0.9375rem;
+    color: var(--color-on-dark-muted);
+  }
+  .promise a {
+    color: var(--color-leaf-light);
+    font-weight: 500;
   }
 </style>

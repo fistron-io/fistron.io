@@ -9,6 +9,7 @@
   # the leadership counterpart of the engineers' pillar (Fistron's founder, 2026-11-11)
   pillar:
     title: "Expand and grow with Fistron. Don't cut."
+    short: "Keep your engineers, give them Fistron and deliver more. Cutting people saves once; delivering more pays every year."
     text: "Keep your engineers, give them Fistron and deliver more. Cutting people saves once; delivering more pays every year. Hire to deliver more and expand, not to catch up. You see it in what Fistron measures against your baseline: the changes delivered in the same time, the lead time and the failures."
     links:
       - { label: "Expand and grow your business", href: "/solutions/expand-and-grow/" }
@@ -22,6 +23,7 @@
     - "Code review by Google's practices, your own rules, or both. In development."
   pillar:
     title: "AI that makes you a better developer, not a replaceable one."
+    short: "Like fire, AI is a good servant and a bad master. Fistron explains, checks and proposes, and you decide. Your code stays in human hands."
     text: "Like fire, AI is a good servant and a bad master. Fistron makes your work faster and helps you grow: it explains, checks and proposes, and you decide. Every model's word is labelled and held to the evidence, never trusted blindly. Your code stays in human hands: reviewed by your team's rules, understood by its author, cleaner thanks to AI."
     links:
       - { label: "Grow your capacity and become a developer", href: "/solutions/become-a-developer/" }

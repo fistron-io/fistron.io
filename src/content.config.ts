@@ -298,6 +298,8 @@ const messages = defineCollection({
       .object({
         title: z.string(),
         text: z.string(),
+        // its words on the homepage, where the pillars stand side by side
+        short: z.string().optional(),
         links: z.array(z.object({ label: z.string(), href: z.string().startsWith("/") })).default([]),
       })
       .optional(),
@@ -385,6 +387,11 @@ const solutions = defineCollection({
     // one sentence for the solution's card (/solutions/, the profile pages); `short` stays
     // the lead of its own page (the founder's approval of 2026-12-23)
     card: z.string(),
+    // its card among the homepage's few that work today: its place, who it is for and its
+    // words there; only an available solution has one (src/lib/homepage.test.mjs)
+    home: z
+      .object({ order: z.number().int().positive(), for: z.string(), title: z.string(), text: z.string() })
+      .optional(),
     capability,
     status,
     stage: z.string(),
@@ -466,6 +473,10 @@ const films = defineCollection({
     label: z.string(),
     // what it shows, for those who do not watch it
     shows: z.string(),
+    // its name in the visitor's words and its punchline, where a playlist names films by
+    // their problem (the homepage's; the founder's approval of 2026-12-23)
+    problem: z.string().optional(),
+    punchline: z.string().optional(),
     // its length in seconds, said under it
     seconds: z.number().int().positive().default(21),
     // when each step of its solution is on screen: [start, end] in seconds, in the steps' order
@@ -488,6 +499,26 @@ const dogfood = defineCollection({
 const dogfoodStats = defineCollection({
   loader: orderedList("dogfood-stats"),
   schema: z.object({ order, value: z.string(), text: z.string() }),
+});
+
+/**
+ * The hero's role switch (hero-roles.yaml, the founder's approval of 2026-12-23): each
+ * item's id is a work profile of engineeringProfiles, which gives its name, question
+ * and capability.
+ */
+const heroRoles = defineCollection({
+  loader: orderedList("hero-roles"),
+  schema: z.object({
+    order,
+    label: z.string(),
+    lines: z.array(z.string()).length(3),
+    pose: z.enum(POSES),
+    picture: z.string(),
+    caption: z.string(),
+    linkLabel: z.string(),
+    linkHref: z.string().startsWith("/").optional(),
+    more: z.string(),
+  }),
 });
 
 /**
@@ -550,4 +581,5 @@ export const collections = {
   legal,
   contactPurposes,
   films,
+  heroRoles,
 };

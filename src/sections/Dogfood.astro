@@ -2,32 +2,61 @@
 import { section, list } from "../lib/content";
 import Section from "../components/Section.astro";
 import HeadingWithArt from "../components/HeadingWithArt.astro";
+import Fistronek from "../components/Fistronek.astro";
 
+/**
+ * Fistron on Fistron. On /why-fistron/ what runs on its own repositories, the figures
+ * and the story; on the homepage (`brief`, the founder's approval of 2026-12-23) a line
+ * above the title that says why it is here, the short lead and the same figures with
+ * their note.
+ */
+interface Props {
+  brief?: boolean;
+}
+const { brief = false } = Astro.props;
 const copy = await section("dogfood");
-const runs = await list("dogfood");
+const runs = brief ? [] : await list("dogfood");
 const stats = await list("dogfoodStats");
 ---
 
 <Section id="dogfooding" tone="mist" contours={{ cx: 1180 }} labelledby="dogfood-title">
-  <HeadingWithArt
-    id="dogfood-title"
-    title={copy.title}
-    intro={copy.intro}
-    pose="chef"
-    label="Fištrónek in a chef's hat, tasting from a pot marked with the Fistron checkbox"
-    caption={copy.quip}
-  />
+  {
+    brief ? (
+      <div class="brief">
+        <div class="text">
+          {copy.eyebrow && <p class="eyebrow">{copy.eyebrow}</p>}
+          <h2 id="dogfood-title">{copy.title}</h2>
+          <p class="lead">{copy.lead ?? copy.intro}</p>
+        </div>
+        <figure class="art">
+          <Fistronek pose="chef" label="Fištrónek in a chef's hat, tasting from a pot marked with the Fistron checkbox" />
+          {copy.quip && <figcaption>{copy.quip}</figcaption>}
+        </figure>
+      </div>
+    ) : (
+      <HeadingWithArt
+        id="dogfood-title"
+        title={copy.title}
+        intro={copy.intro}
+        pose="chef"
+        label="Fištrónek in a chef's hat, tasting from a pot marked with the Fistron checkbox"
+        caption={copy.quip}
+      />
+    )
+  }
 
-  <ol class="runs">
-    {
-      runs.map((r) => (
-        <li>
-          <h3>{r.when}</h3>
-          <p>{r.text}</p>
-        </li>
-      ))
-    }
-  </ol>
+  {
+    runs.length > 0 && (
+      <ol class="runs">
+        {runs.map((r) => (
+          <li>
+            <h3>{r.when}</h3>
+            <p>{r.text}</p>
+          </li>
+        ))}
+      </ol>
+    )
+  }
 
   <dl class="stats">
     {
@@ -40,11 +69,52 @@ const stats = await list("dogfoodStats");
     }
   </dl>
 
-  {copy.paragraphs?.map((p) => <p class="story">{p}</p>)}
+  {!brief && copy.paragraphs?.map((p) => <p class="story">{p}</p>)}
   {copy.note && <p class="note">{copy.note}</p>}
 </Section>
 
 <style>
+  /* the homepage's short form: the line above the title, the title and the lead, Fištrónek beside them */
+  .brief {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brief .text {
+    flex: 1 1 520px;
+    min-width: 0;
+  }
+  .eyebrow {
+    margin-bottom: 10px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--color-leaf-text);
+  }
+  h2 {
+    font-size: var(--text-h2);
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-heading);
+  }
+  .lead {
+    margin-top: 16px;
+    max-width: 44em;
+  }
+  .art {
+    flex: 0 1 200px;
+    margin: 0 auto;
+    max-width: 200px;
+  }
+  figcaption {
+    margin-top: 6px;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    text-align: center;
+  }
   .runs {
     list-style: none;
     padding: 0;

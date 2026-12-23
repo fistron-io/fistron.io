@@ -1,0 +1,51 @@
+# The hero's role switch on the homepage (the founder's approval of 2026-12-23), in the
+# buttons' order. `id` is a work profile of engineeringProfiles in sections.yaml,
+# which gives the card its name, its question and its capability; here the button's
+# word, three lines of what Fistron does for the role, Fištrónek's pose with what the
+# picture shows, his caption, the link's words and the line under the card. Without
+# `linkHref` the link leads to the profile's page.
+- id: development-engineer
+  label: "Developer"
+  lines:
+    - "The CI error traced to the commit behind it."
+    - "Your patch reviewed by your team's rules."
+    - "The tests that can confirm the fix."
+  pose: investigating
+  picture: "Fištrónek looks at a finding through his magnifier."
+  caption: "Not yours? Now you can prove it."
+  linkLabel: "See the developer view and its films"
+  more: "One of seven profiles. Switching profiles keeps your licence and permissions."
+- id: quality-engineer
+  label: "Quality engineer"
+  lines:
+    - "Recent runs of the same test compared."
+    - "The steps a customer takes, checked."
+    - "What still needs a manual check, captured."
+  pose: quarantine
+  picture: "Fištrónek keeps Flaky, the flaky-test gremlin, behind quarantine tape."
+  caption: "You are not a retry button."
+  linkLabel: "See the quality engineer view and its films"
+  more: "One of seven profiles. Switching profiles keeps your licence and permissions."
+- id: platform-engineer
+  label: "Platform engineer"
+  lines:
+    - "The ticket compared with the pipeline."
+    - "Whether the deploy job actually ran."
+    - "The target environment checked, not only the diff."
+  pose: telescope
+  picture: "Fištrónek looks ahead through a telescope."
+  caption: "Merged is not deployed."
+  linkLabel: "See the platform engineer view and its films"
+  more: "One of seven profiles. Switching profiles keeps your licence and permissions."
+- id: development-manager
+  label: "Manager"
+  lines:
+    - "The checks that report too late."
+    - "Review rules the whole team agreed on."
+    - "Which checks to move into the pull request."
+  pose: newspaper
+  picture: "Fištrónek reads the morning paper with the results."
+  caption: "Green dashboards, slow team. Here is where it happens."
+  linkLabel: "See the manager views and their films"
+  linkHref: "/solutions/#profiles"
+  more: "Also for Quality, Platform and Engineering Managers."

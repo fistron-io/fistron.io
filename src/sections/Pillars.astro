@@ -1,6 +1,7 @@
 ---
-import { listWithIds } from "../lib/content";
+import { listWithIds, section } from "../lib/content";
 import Section from "../components/Section.astro";
+import Fistronek from "../components/Fistronek.astro";
 
 /**
  * The homepage pillars, one story (Fistron's founder): the engineers' (2026-11-06,
@@ -9,56 +10,116 @@ import Section from "../components/Section.astro";
  * cut."): people grow, so the company grows. Each from the entry of
  * messages.yaml with a pillar, its lines beside it and the solutions it links
  * to; the engineers' first. No claim of results until they are measured.
+ *
+ * Since the founder's approval of 2026-12-23 the two stand side by side as cards, each
+ * with its short words (`short`) and Fištrónek beside its audience, and under them one
+ * band: the principle and Fistron Sovereign in a line (sovereignBand), its id `sovereign`.
  */
 const messages = await listWithIds("messages");
 const pillars = messages.flatMap((m) => (m.pillar ? [{ ...m, pillar: m.pillar }] : []));
 const order = ["engineers", "leadership"];
 pillars.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 if (pillars.length === 0) throw new Error("messages.yaml: no entry with a pillar for the homepage");
+const ART = {
+  engineers: { pose: "teacher", label: "Fištrónek in a graduate's cap points at a blackboard." },
+  leadership: { pose: "grow", label: "Fištrónek waters a plant whose flower is a checkbox." },
+} as const;
+const band = await section("sovereignBand");
 ---
 
-<Section id="engineers" tone="mist" labelledby={`${pillars[0].id}-title`}>
-  {
-    pillars.map((m) => (
-      <div class="body" id={m.id === "engineers" ? undefined : m.id}>
-        <div class="promise">
-          <p class="kicker">{m.title}</p>
-          <h2 id={`${m.id}-title`}>{m.pillar.title}</h2>
-          <p class="lead">{m.pillar.text}</p>
-          {m.pillar.links.length > 0 && (
-            <ul class="links">
-              {m.pillar.links.map((l) => (
-                <li>
-                  <a href={l.href}>{l.label} →</a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        <ul class="lines">
-          {m.lines.map((line) => (
-            <li>
-              <span class="dot" aria-hidden="true" />
-              <span>{line}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))
-  }
+<Section id="engineers" labelledby={`${pillars[0].id}-title`}>
+  <div class="pillars">
+    {
+      pillars.map((m) => {
+        const art = ART[m.id as keyof typeof ART];
+        return (
+          <div class="pillar" id={m.id === "engineers" ? undefined : m.id}>
+            <div class="who">
+              <p class="kicker">{m.title}</p>
+              {art && (
+                <span class="art">
+                  <Fistronek pose={art.pose} label={art.label} />
+                </span>
+              )}
+            </div>
+            <h2 id={`${m.id}-title`}>{m.pillar.title}</h2>
+            <p class="lead">{m.pillar.short ?? m.pillar.text}</p>
+            {m.pillar.links.length > 0 && (
+              <ul class="links">
+                {m.pillar.links.map((l) => (
+                  <li>
+                    <a href={l.href}>{l.label} →</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        );
+      })
+    }
+  </div>
+  <div class="band" id="sovereign">
+    <div>
+      <p class="band-title">{band.title}</p>
+      {band.intro && <p class="band-text">{band.intro}</p>}
+    </div>
+    {band.linkHref && band.linkLabel && <a href={band.linkHref}>{band.linkLabel} →</a>}
+  </div>
 </Section>
 
 <style>
-  .body + .body {
-    margin-top: 56px;
-    padding-top: 56px;
-    border-top: 1px solid var(--color-line-soft);
-  }
-  .body {
+  .pillars {
     display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    gap: 48px;
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .pillar {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 30px;
+    background: var(--surface-card);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+  }
+  .who {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .art {
+    flex: none;
+    width: 96px;
+  }
+  .band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 40px;
+    margin-top: 24px;
+    padding: 26px 30px;
+    border-radius: var(--radius-panel);
+    background: var(--color-brand-fill);
+    color: var(--color-on-dark);
+  }
+  .band > div {
+    flex: 1 1 520px;
+    min-width: 0;
+  }
+  .band-title {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--color-white);
+  }
+  .band-text {
+    margin-top: 6px;
+  }
+  .band a {
+    color: var(--color-leaf-light);
+    font-weight: 500;
+    white-space: nowrap;
   }
   .kicker {
     font-size: 0.8125rem;
@@ -69,9 +130,10 @@ if (pillars.length === 0) throw new Error("messages.yaml: no entry with a pillar
   }
   h2 {
     margin-top: 12px;
-    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-size: clamp(1.5rem, 2.4vw, 1.75rem);
     font-weight: 600;
     line-height: 1.2;
+    letter-spacing: -0.015em;
     color: var(--color-heading);
   }
   .lead {
@@ -82,7 +144,8 @@ if (pillars.length === 0) throw new Error("messages.yaml: no entry with a pillar
   .links {
     list-style: none;
     padding: 0;
-    margin-top: 24px;
+    margin-top: auto;
+    padding-top: 20px;
     display: flex;
     flex-wrap: wrap;
     gap: 8px 24px;
@@ -90,30 +153,15 @@ if (pillars.length === 0) throw new Error("messages.yaml: no entry with a pillar
   .links a {
     font-weight: 500;
   }
-  .lines {
-    list-style: none;
-    padding: 0;
-  }
-  .lines li {
-    display: flex;
-    gap: 12px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--color-line-soft);
-  }
-  .lines li:first-child {
-    padding-top: 0;
-  }
-  .dot {
-    flex: 0 0 8px;
-    height: 8px;
-    margin-top: 0.6em;
-    border-radius: 50%;
-    background: var(--color-leaf);
-  }
   @media (max-width: 900px) {
-    .body {
+    .pillars {
       grid-template-columns: 1fr;
-      gap: 32px;
+    }
+  }
+  @media (max-width: 520px) {
+    .pillar,
+    .band {
+      padding: 22px 20px;
     }
   }
 </style>

@@ -1,11 +1,11 @@
 # One silent illustration per solution, in display order; code-review-rules has two, and its
-# page shows the first. Previews never enter the pilot rotation. audience: the playlist the
+# page shows the first. featured: the homepage's playlist and its order, available films
+# only, each with its `problem` and `punchline` there. audience: the playlist the
 # gallery's filter puts a film in (the brand repository's ads/audiences.json). seconds: a
 # film's length where it is not the usual 21.
 - id: end-to-end
   solution: end-to-end
   audience: management
-  featured: 4
   label: "E2E Quality Assurance"
   shows: "A duck falls through a gap between code and proof. Fištrónek checks the tests that connect them."
 - id: flaky
@@ -13,12 +13,16 @@
   audience: engineering
   featured: 1
   label: "Continuous Quality Improvement"
+  problem: "The test that passes on retry"
+  punchline: "Flaky gets a cage. You get your merge."
   shows: "Flaky rocks a test between pass and fail. Fištrónek isolates the unstable test."
 - id: cause
   solution: failed-build
   audience: engineering
   featured: 2
   label: "Autonomous Build Analysis"
+  problem: "Same error, third build"
+  punchline: "One commit did it. Fištrónek names it."
   shows: "Three builds return the same error. Fištrónek traces them to the commit that changed the login redirect."
 - id: pr-installation
   solution: pr-installation
@@ -37,7 +41,6 @@
 - id: platform-partners
   solution: platform-partners
   audience: management
-  featured: 5
   label: "Embedded Platform Assurance"
   shows: "A duck is surrounded by separate tools. Assurance appears alongside deployment in the provider’s platform."
   preview: true
@@ -64,7 +67,10 @@
 - id: aicode
   solution: ai-written-code
   audience: engineering
+  featured: 4
   label: "AI Code Verification"
+  problem: "AI wrote it. Who read it?"
+  punchline: "Fištrónek did. He found verify=False."
   shows: "A duck approves thousands of lines in seconds. Fištrónek spots disabled certificate verification in the AI-generated code."
 - id: compliance
   solution: compliance
@@ -123,6 +129,8 @@
   audience: engineering
   featured: 3
   label: "E2E Fast Feedback Loop"
+  problem: "47 minutes, then red"
+  punchline: "Bad news travels fast now."
   shows: "The final check fails after 47 minutes. Fištrónek shows how the failure could reach the team while the full suite is still running."
 - id: cyber-resilience-act
   solution: cyber-resilience-act

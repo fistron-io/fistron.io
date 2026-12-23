@@ -1,19 +1,33 @@
 # Headings and short copy for each homepage section, keyed by section.
 # Lists (questions, integrations, ...) are in their own files next to this one.
 
+# The hero (the founder's approval of 2026-12-23): the visitor's pain as the headline, the
+# category a line above it (a link to the term), the motto beside it; under the buttons a
+# line for startups, then the purpose's title. Beside it the role switch (heroRoles and
+# hero-roles.yaml). The page's title and description keep the category (site.category).
 hero:
   eyebrow: "Assured, not assumed."
-  title: "End-to-end autonomous Assurance as a Platform"
-  note: "CI failure analysis, change assessment, test plans, coverage gaps and the checks for code written with AI work today. Compliance in the tool, Fištrónek with measurable outcomes, the risk of each change, the repair of tests that work badly, new tests, the Fast Feedback Loop and Distributed Continuous Verification are implemented and being validated. People and guarantees are set per contract."
+  title: "You didn't become an engineer to chase failed builds."
+  intro: "Fistron finds out why the build failed, tells a regression from a flaky test and shows the evidence behind a release, on the tools you already run. You get back to the work you enjoy."
   primaryCta: "Start your pilot, free for 30 days"
-  secondaryCta: "Explore the solutions"
+  # "Watch it in 10 seconds", playing the teaser in place, once the brand's teaser is on the site
+  secondaryCta: "Watch a short film"
+  caption: "No card. No call. No fax."
+  linkLabel: "Startup? Your whole team, free for 12 months"
+  linkHref: "#startup-pilot"
 
-# Our purpose (the founder's handover of 2026-11-29): in the hero directly under the
-# headline, its three points beside it as pictures with their words (the founder's
-# request of 2026-12-02, in place of the example objective and of the band under the
-# hero); the approved wording, not to be rewritten (the third point's words his of
-# 2026-12-02 evening, its title Enjoying work, beside Less firefighting and More building).
+# The role switch beside the hero's words: its question; the roles are hero-roles.yaml
+heroRoles:
+  title: "I work as a"
+
+# Our purpose (the founder's handover of 2026-11-29): its title in the hero under the
+# buttons, and a band of its own lower on the homepage with its three points as pictures
+# with their words (the founder's request of 2026-12-02; moved out of the hero with his
+# approval of 2026-12-23); the approved wording, not to be rewritten (the third point's
+# words his of 2026-12-02 evening, its title Enjoying work, beside Less firefighting and
+# More building).
 purpose:
+  eyebrow: "Our purpose"
   title: "Elevate engineering potential."
   intro: "Engineers did not choose this work to find out why a build failed. Fistron takes over the operational side of quality, so your people do what they enjoy and are strong in, deliver faster, and grow."
   points:
@@ -50,8 +64,9 @@ purpose:
   linkLabel: "Expand and grow your business"
   linkHref: "/solutions/expand-and-grow/"
 
-# Our vision and mission, in the framed band under the hero (the founder's choices of
-# 2026-11-29): a title and one line each, the whole approved texts folded under them. The
+# Our vision and mission, in the framed band under the purpose's points (the founder's
+# choices of 2026-11-29; under the hero until 2026-12-23): a title and one line each, the
+# whole approved texts folded under them. The
 # vision as revised 2026-12-03: tied to the purpose, the platform the means, people the aim.
 vision:
   eyebrow: "Our vision"
@@ -65,11 +80,66 @@ vision:
   paragraphs:
     - "Fistron, the end-to-end autonomous AaaP, turns the tools teams already run into one autonomous assurance platform. It finds what is missing, proves quality and compliance with evidence, and takes over the operational work: why a build failed, flaky tests, manual checks. People get their time back to build, decide and grow in what they do best, under their own control."
 
+# The problem: its dry line is the headline (the founder's approval of 2026-12-23; a
+# note under "Why assurance needs a platform" before)
 problem:
-  title: "Why assurance needs a platform"
+  title: "Your pipeline is green. Your release manager is not."
   intro: "CI knows whether a job passed. The test manager knows which tests exist. Observability knows what happened in production. Whether a change, a release or a service actually meets its quality objective is still assembled by hand, across tools and teams."
-  note: "Your pipeline is green. Your release manager is not."
   caption: "Passed on retry. Again. Fištrónek has questions."
+
+# The homepage's second band (2026-12-23): the first workflow in the visitor's words, three
+# steps and the example's output (ci-output.txt). The quip's number is the example's
+# Confidence (src/lib/homepage.test.mjs).
+startHere:
+  eyebrow: "Start where it hurts"
+  title: "CI failed. Tell me why."
+  intro: "Fistron explains a failed pipeline from evidence, not guesses. When the cause isn't in the log, it names the missing evidence and collects it read-only. If the evidence isn't enough, it says so."
+  paragraphs:
+    - "Add Fistron to your CI in one pull request."
+    - "It analyses each failed build while its environment still exists."
+    - "You get the cause, the evidence behind it and what is still missing."
+  note: "It never edits your pipeline files and never fails your build."
+  linkLabel: "Fistron in your pipeline"
+  quip: "It says 70%, not “definitely”. Refreshing, we know."
+
+# The homepage's films (2026-12-23): the few of films.yaml with `featured`, each named by
+# its problem with its punchline; "It takes 15 seconds." once the films have the new cut
+homeFilms:
+  title: "Pick your problem."
+  intro: "Short silent films, about 20 seconds each."
+  linkLabel: "Browse all films"
+
+# The homepage's solutions (2026-12-23): the few of solutions.yaml with `home`, all
+# available; {count} is the number of all solutions
+homeSolutions:
+  title: "Six things that work today"
+  intro: "Start with the one that hurts most; they share one evidence base. Nothing here says available before it works in Fistron's own repositories."
+  linkLabel: "All {count} solutions, by role or topic"
+  linkHref: "/solutions/"
+
+# Under the homepage's pillars (2026-12-23): the principle, and Fistron Sovereign in one line
+sovereignBand:
+  title: "Deterministic where it counts. AI where it helps."
+  intro: "Verdicts come from rules and recorded evidence. Run Fistron with no AI at all, with your own model, or with Fistron's model in your network {status:sovereign-llm}."
+  linkLabel: "Fistron Sovereign"
+  linkHref: "/solutions/sovereignty/"
+
+# The homepage's last band (the founder's request of 2026-12-23): two ways in side by
+# side, the Pilot with its form and the Startup Pilot of pricing-programmes.yaml; its
+# intro is pricingWays', the same as on /pricing/
+homeWays:
+  title: "Two ways in. Both free."
+homePilot:
+  eyebrow: "Pilot"
+  title: "Free for 30 days"
+  intro: "For your team or organisation: every feature on one project, without a card and without a call."
+  note: "Next: you verify your e-mail and choose your password, Fistron makes your organisation, and you sign in."
+homeStartup:
+  eyebrow: "Startup Pilot"
+  title: "Free for 12 months"
+  quip: "It is not a longer Pilot. It is your whole team on Fistron while you build your product."
+  primaryCta: "Apply for the Startup Pilot"
+  note: "No card in the first year. Not included: on-premises, Business and Enterprise."
 
 whyNow:
   title: "Why now"
@@ -125,6 +195,9 @@ trust:
   caption: "An evidence item"
 
 dogfood:
+  # on the homepage (2026-12-23): the line above the title, and the short lead
+  eyebrow: "No customer logos yet. So here is our own kitchen."
+  lead: "Fistron investigates the failures in its own pipelines and reports what it finds. A person decides what to change."
   title: "We test Fistron with Fistron"
   intro: "We use Fistron to investigate failures in GitHub Actions across the application, core, control plane and deployment workflows. Fistron reports what it finds. A person decides what to change."
   quip: "Chef's rule: taste it before you serve it."

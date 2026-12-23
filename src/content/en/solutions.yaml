@@ -14,7 +14,8 @@
 # and the order within a group is the file's (decided 2026-11-12).
 # questions: ids from questions.yaml, shown with their own status.
 # card: one sentence of at most 18 words for the solution's card on /solutions/ and on
-# the profile pages (`short` stays its page's lead).
+# the profile pages (`short` stays its page's lead). home: its card among the homepage's
+# few that work today (place, who it is for, its words there); available solutions only.
 - id: end-to-end
   title: "End-to-end quality solution"
   for: "For organisations that want the result, not one more tool"
@@ -58,6 +59,11 @@
   ci: true
   short: "Explain failed pipelines from evidence, plan the tests a change needs, find what no test covers, quarantine flaky tests and repair the tests that work badly, with the tools you already run."
   card: "Failed pipelines explained, missing tests planned, flaky tests quarantined, bad tests repaired."
+  home:
+    order: 2
+    for: "For engineers"
+    title: "Flaky tests stop blocking you"
+    text: "Each one named with the runs that show it, and with an owner. Quarantine runs in shadow mode today."
   capability: quality-improvement
   stage: "CI failure analysis, change assessment, test plans and coverage gaps work today. Flaky quarantine, evidence selection and the Suite Health audit run in shadow mode; the repair of bad tests, the risk of each change with its measured accuracy, the value of end-to-end tests, Gherkin and unit tests written for your plan and tests in your own tools for infrastructure changes are implemented and being validated. A quality audit of a project shows where to start. An analysis may also read evidence from your own MCP servers (a product, monitoring, ticketing), through the tools you allow that only read."
   problem: "Red pipelines nobody can explain, flaky re-runs, test plans assembled by hand, thousands of tests run for a one-line change, and suites full of tests that check nothing. Each tool answers its own question; nobody answers whether the change is good enough."
@@ -82,6 +88,11 @@
   ci: true
   short: "A nightly build with forty failed tests rarely has forty causes, and seldom one. Fistron finds every cause: the failures in groups, the tests that only followed another, a cause for each with the layer it is fixed in and the evidence it rests on, and asks you what it cannot read itself."
   card: "Forty failed tests rarely have forty causes. Fistron groups them and names each one."
+  home:
+    order: 1
+    for: "For QE and platform teams"
+    title: "Every cause of a failed build, and its fix"
+    text: "Forty failed tests rarely have forty causes. Fistron groups them and names each one."
   capability: failed-build
   stage: "Implemented and being validated: the groups and cascades, a cause for each, the history of the files a cause cites, the open pull requests that already touch it, the questions to you on the command line, in your coding assistant and on the page Investigate a failed build, and the Daily CI review by causes. In development: the fixes by repository and their verification plan, and the benchmark with several causes."
   problem: "One analysis of a build with many failed tests explains one of its causes and hides the others. Tests that failed only because an earlier one did look like failures of their own, a change made on purpose looks like a product bug, and the evidence a cause needs is often where only a person can reach it."
@@ -119,6 +130,11 @@
   group: quality
   short: "Shift-left is easy to say, hard to do. This is how: five concrete steps that find a problem before the merge instead of the day after, each a Fistron feature with its own page and its own state."
   card: "Five concrete steps that find a problem before the merge instead of the day after."
+  home:
+    order: 5
+    for: "For teams told to shift left"
+    title: "Shift left, step by step"
+    text: "Five concrete steps that find a problem before the merge."
   capability: shift-left
   stage: "A signpost: the steps are Fistron's features, each with its own state on its page. The review by your team's rules, the Fast Feedback Loop and tests in your repository's conventions are implemented and being validated. The installation of each pull request is in development. Your team's rules given to the coding assistant before it writes are a preview: built, not yet tested with a team. No speed-up is claimed until your own CI shows it."
   problem: "Everyone agrees that a problem found before the merge costs less than one found the day after. Then the slide ends. Which checks move earlier, who runs them, and how do you know it worked? Teams wrestle with it for quarters: the full suite still runs at night, reviewers still write the same comments by hand, and the installer still breaks after the merge."
@@ -288,6 +304,11 @@
   ci: true
   short: "An evidence gate on every change, whoever wrote it: does it do what was asked, do the tests really check it, would they fail without it, are its new dependencies real."
   card: "An evidence gate on every change, whoever wrote it: do the tests really check it?"
+  home:
+    order: 4
+    for: "For teams using AI assistants"
+    title: "AI-written code, checked before the merge"
+    text: "An evidence gate on every change, whoever wrote it: do the tests really check it?"
   capability: ai-written-code
   stage: "The checks of a change and the evidence gate on pull requests work today; stricter rules for AI-authored changes are set by policy. Broader validation continues."
   problem: "A large share of committed code is now written with AI, and most developers don't fully trust it. A model that writes both the code and its tests can make both wrong in the same way, and changes often do more than was asked."
@@ -399,6 +420,11 @@
   ci: true
   short: "Every pull or merge request reviewed against Google's code review practices, your own rules, or both, and you choose what the review does: the code explained, the AI review, your conventions. Tools and evidence check what they can; a model judges only the rest, and blocks only if you allow it."
   card: "Every pull request reviewed by Google's practices, your own rules, or both."
+  home:
+    order: 3
+    for: "For developers and reviewers"
+    title: "Review by your team's rules"
+    text: "Google's code review practices, your own rules, or both."
   capability: code-review-rules
   stage: "Implemented and being validated: the review of pull and merge requests with Fistron's findings and an AI review; the review rules with Google's practices as the default pack, the language packs for Python, Go and Java, the evidence rules, the model's rules, your branch reviewed by the same rules in your coding assistant, the repository audit and repeated reviewer comments proposed as rules. A preview, not yet tested with a team: the rules given to the assistant before it writes. Its synthetic exit is recorded; next: real pull requests of an open-source project."
   note: "The default rules follow Google's Engineering Practices documentation, published by Google under CC-BY 3.0. Fistron is not affiliated with Google."
@@ -570,6 +596,11 @@
   group: growth
   short: "The report on a release's validation, written by Fistron from your epic, issues, pull requests and CI runs. On demand or by itself once the epic closes, every claim linked to its evidence."
   card: "The report on a release's validation, every claim linked to its evidence."
+  home:
+    order: 6
+    for: "For release and quality managers"
+    title: "Release evidence, not status meetings"
+    text: "Every claim in the release report links to the evidence behind it."
   capability: release-validation-report
   stage: "Implemented and being validated (Fistron ADR 0194): the report of a cycle from its epic, every claim linked to its evidence, in the standard template or your own; on demand on the epic, or by itself the first day the epic is closed (from Team), its comment on the epic proposed; printed or saved as a PDF and as Markdown, from Business with your logo and signed with your installation's key. The quality health audit and the audit's plan offer it where your evidence or your team's words ask for it. Next: the trends across cycles."
   problem: "When a validation cycle ends, someone spends hours collecting dates, resubmissions, bugs and test fixes from issues, pull requests and CI into a report. It arrives late, every report looks different, and nobody compares one cycle with the next."

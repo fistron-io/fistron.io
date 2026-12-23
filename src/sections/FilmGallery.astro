@@ -6,7 +6,10 @@ import { section, listWithIds } from "../lib/content";
 
 interface Props { featured?: boolean }
 const { featured = false } = Astro.props;
-const copy = await section("filmGallery");
+// On the homepage (`featured`): the few films with `featured`, in that order, under the
+// homepage's own words (homeFilms), each named by its problem with its punchline
+// (the founder's approval of 2026-12-23). Elsewhere the whole catalogue.
+const copy = await section(featured ? "homeFilms" : "filmGallery");
 const all = await listWithIds("films");
 const films = featured
   ? all.filter((film) => film.featured).sort((a,b) => a.featured! - b.featured!)
@@ -17,7 +20,7 @@ const films = featured
     {featured && <a href="/solutions/#films">{copy.linkLabel} →</a>}
   </SectionHeading>
   <div class="gallery">
-    <Film films={films} linked mode={featured ? "slides" : "gallery"} />
+    <Film films={films} linked mode={featured ? "slides" : "gallery"} byProblem={featured} />
   </div>
 </Section>
 <style>
