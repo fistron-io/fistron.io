@@ -1,21 +1,39 @@
 ---
 import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import PageHeader from "../../../components/PageHeader.astro";
 import Section from "../../../components/Section.astro";
 import SectionHeading from "../../../components/SectionHeading.astro";
 import ProfileFace from "../../../components/ProfileFace.astro";
 import ProfileMenu from "../../../components/ProfileMenu.astro";
 import Film from "../../../components/Film.astro";
+import Fistronek from "../../../components/Fistronek.astro";
 import StatusBadge from "../../../components/StatusBadge.astro";
+import StatusIcon from "../../../components/StatusIcon.astro";
 import { listWithIds, section } from "../../../lib/content";
+import { statusOfCapability } from "../../../lib/status";
+import { MARKS } from "../../../lib/capabilities.mjs";
 
+/**
+ * A work profile's page, for the person deciding (the founder's approval of
+ * 2026-12-23): the profile's question with the Pilot and its first film; a Monday
+ * without and with Fistron; the solutions behind its films, as cards; the films; the
+ * band that pairs the engineer's and the manager's view; then the profile's menu in
+ * Fistron, which the Solutions menu and the guide link into, so it stays open.
+ * The header says where the profile stands. In the Monday with Fistron a line has the
+ * passed mark only for what works today: a line that names a capability not available
+ * yet, and every line of a profile not available yet, has the pending one.
+ */
 export const getStaticPaths = (async () => {
   const copy = await section("engineeringProfiles");
   const films = await listWithIds("films");
   const solutions = await listWithIds("solutions");
+  const pages = await listWithIds("profilePages");
   return (copy.points ?? []).map((role) => {
     if (!role.profile || !role.films?.length) throw new Error("Missing playlist for " + role.title);
+    const page = pages.find((item) => item.id === role.profile);
+    if (!page) throw new Error("profile-pages.yaml: no page for " + role.profile);
+    if (page.pair && !copy.points?.some((other) => other.profile === page.pair))
+      throw new Error(`profile-pages.yaml: ${page.id} pairs with no profile "${page.pair}"`);
     const playlist = role.films.map((id) => {
       const film = films.find((item) => item.id === id);
       if (!film) throw new Error("Missing film " + id);
@@ -27,60 +45,448 @@ export const getStaticPaths = (async () => {
       if (!solution) throw new Error("Missing solution " + id);
       return solution;
     });
-    return { params: { profile: role.profile }, props: { role, playlist, links, copy } };
+    return { params: { profile: role.profile }, props: { role, page, playlist, links, copy } };
   });
 }) satisfies GetStaticPaths;
 
-const { role, playlist, links, copy } = Astro.props;
+const { role, page, playlist, links, copy } = Astro.props;
+const header = await section("profileHeader");
+const monday = await section("profileMonday");
+const does = await section("profileSolutions");
+const engineer = page.kind === "engineer";
+const band = await section(engineer ? "profileTeamEngineer" : "profileTeamManager");
+// Individual's price a month, as /pricing/ says it
+const individual = (await listWithIds("pricing")).find((plan) => plan.id === "individual");
+if (!individual) throw new Error("pricing.yaml: no individual plan for the profiles' pages");
+const second = engineer
+  ? { label: header.linkLabel?.replace("{price}", individual.price), href: "/pricing/#individual" }
+  : { label: header.line, href: "/pricing/#team" };
+const [without, withFistron] = monday.groups ?? ["Without Fistron", "With Fistron"];
+// where the profile stands, and which of its lines name something not available yet
+const works = role.capability ? statusOfCapability(role.capability) === "available" : true;
+const marks = Object.values(MARKS).map((mark) => `(${mark})`);
+const today = (line: string) => works && !marks.some((mark) => line.includes(mark));
+// the other view of the same problem; a profile with no pair leads to all profiles
+const other = page.pair ? `/solutions/profiles/${page.pair}/` : "/solutions/#profiles";
+const buttons = engineer
+  ? [
+      { label: band.primaryCta, href: other },
+      { label: band.secondaryCta, href: "/pricing/#team" },
+    ]
+  : [
+      { label: band.primaryCta, href: "/#trial" },
+      { label: band.secondaryCta, href: other },
+    ];
 ---
+
 <BaseLayout title={role.title + " solutions"} description={role.text}>
-  <PageHeader parent={{ label: "Solutions", href: "/solutions/#profiles" }}
-    kicker={role.title} title={role.note ?? role.title} intro={role.text}>
-    <ProfileFace slot="portrait" profile={role.profile!} size={84} />
-    <div class="next">
-      {role.links?.[0] && <a href={role.links[0].href}>{role.links[0].label} →</a>}
-      <a href="#menu">Explore the default menu ↓</a>
-      <a href="#films">Watch the short films ↓</a>
-      <a href="#topics">Explore solutions ↓</a>
-      <a href="/solutions/#identity">Accounts, permissions and licences →</a>
+  <Section tone="mist" contours={{ cx: 1180, cy: 120 }} labelledby="page-title">
+    <div class="header">
+      <div class="text">
+        <nav class="trail" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/solutions/#profiles">Solutions</a>
+        </nav>
+        <p class="kicker">
+          <ProfileFace profile={role.profile!} size={64} />
+          <span><strong>{page.for}</strong> · {role.title}</span>
+          {role.capability && <StatusBadge capability={role.capability} />}
+        </p>
+        <h1 id="page-title">{role.note ?? role.title}</h1>
+        <p class="lead">{page.intro ?? role.text}</p>
+        <div class="cta">
+          <a href="/#trial" class="btn btn-primary">{header.primaryCta}</a>
+          <a href="#films" class="btn btn-secondary">{header.secondaryCta}</a>
+        </div>
+        {second.label && <p class="second"><a href={second.href}>{second.label} →</a></p>}
+        <nav class="next" aria-label="On this page">
+          {role.links?.[0] && <a href={role.links[0].href}>{role.links[0].label} →</a>}
+          <a href="#topics">Explore solutions ↓</a>
+          <a href="#menu">Explore the default menu ↓</a>
+          <a href="/solutions/#identity">Accounts, permissions and licences →</a>
+        </nav>
+      </div>
+      <div class="aside">
+        <Film films={[playlist[0]]} profile={role.profile} linked />
+        <figure class="says">
+          <span class="crow"><Fistronek pose={page.pose} label={page.picture} /></span>
+          <figcaption>{page.caption}</figcaption>
+        </figure>
+      </div>
     </div>
-  </PageHeader>
-  <ProfileMenu profile={role.profile!} />
+  </Section>
+
+  <Section id="monday" labelledby="monday-title">
+    <SectionHeading id="monday-title" title={monday.title} />
+    <div class="monday">
+      <div class="day before">
+        <h3>{without}</h3>
+        <ul>
+          {
+            page.before.map((line) => (
+              <li>
+                <StatusIcon state="failed" size={20} />
+                <span>{line}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class:list={["day", "after", { works }]}>
+        <h3>
+          {withFistron}
+          {!works && role.capability && <StatusBadge capability={role.capability} />}
+        </h3>
+        <ul>
+          {
+            page.after.map((line) => (
+              <li>
+                <StatusIcon state={today(line) ? "passed" : "pending"} size={20} />
+                <span>{line}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+    {monday.note && <p class="note">{monday.note}</p>}
+  </Section>
+
+  <Section id="topics" tone="mist" labelledby="topics-title">
+    <SectionHeading id="topics-title" title={page.does} intro={does.intro}>
+      <a href="/solutions/#profiles">Choose another profile →</a>
+    </SectionHeading>
+    <ul class="cards">
+      {
+        links.map((solution) => (
+          <li>
+            <a href={`/solutions/${solution.id}/`} class="card">
+              <h3>{solution.title}</h3>
+              <p class="short">{solution.card}</p>
+              <span class="foot">
+                <StatusBadge status={solution.status} />
+                <span class="more">{does.linkLabel} →</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="all"><a href="/solutions/#solutions">All solutions →</a></p>
+  </Section>
+
   <Section id="films" labelledby="films-title">
-    <SectionHeading id="films-title" title="Short films"
-      intro="Choose a silent illustration or open its description below the player.">
+    <SectionHeading
+      id="films-title"
+      title="Short films"
+      intro="Choose a silent illustration or open its description below the player."
+    >
       <a href="/solutions/#films">All films →</a>
     </SectionHeading>
     <div class="gallery"><Film films={playlist} profile={role.profile} linked mode="gallery" /></div>
   </Section>
-  {role.profile === "platform-engineer" && copy.lead && (
-    <Section labelledby="example" tone="mist">
-      <SectionHeading id="example" title={copy.lead} />
-      {copy.paragraphs?.map((line) => <p>{line}</p>)}
-      <p>{copy.note}</p>
-    </Section>
-  )}
-  <Section id="topics" labelledby="topics-title">
-    <SectionHeading id="topics-title" title={"Solutions for " + role.title + "s"}>
-      <a href="/solutions/#profiles">Choose another profile →</a>
-    </SectionHeading>
-    <ul>
-      {links.map((solution) => (
-        <li>
-          <a href={`/solutions/${solution.id}/`}>{solution.title} →</a>
-          <StatusBadge status={solution.status} />
-        </li>
-      ))}
-    </ul>
-    <a href="/solutions/#solutions">All solutions →</a>
+
+  {
+    role.profile === "platform-engineer" && copy.lead && (
+      <Section labelledby="example" tone="mist">
+        <SectionHeading id="example" title={copy.lead} />
+        {copy.paragraphs?.map((line) => <p class="text-line">{line}</p>)}
+        <p class="text-line">{copy.note}</p>
+      </Section>
+    )
+  }
+
+  <Section id="team" tone="indigo" contours={{ cx: 1200, cy: 140, ring: true }} labelledby="team-title">
+    <div class="band">
+      <div class="band-art"><Fistronek pose="megaphone" label="Fištrónek calls out through a megaphone" /></div>
+      <div class="band-text">
+        <h2 id="team-title">{band.title}</h2>
+        {band.intro && <p>{band.intro}</p>}
+      </div>
+      <div class="band-buttons">
+        {
+          buttons.map(
+            (button, i) =>
+              button.label && (
+                <a href={button.href} class:list={["btn", i === 0 ? "btn-secondary" : "ghost"]}>
+                  {button.label}
+                </a>
+              ),
+          )
+        }
+      </div>
+    </div>
   </Section>
+
+  <ProfileMenu profile={role.profile!} />
 </BaseLayout>
+
 <style>
-  .next { display: grid; gap: .75rem; }
-  .gallery { margin-block-start: 1.5rem; }
-  p { max-width: 72ch; margin-block: 1rem; }
-  ul { padding: 0; margin: 1.5rem 0; }
-  li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem;
-    padding-block: 1rem; border-top: 1px solid var(--color-line); }
-  a { color: var(--color-indigo); font-weight: 500; }
+  /* the header: the question and the way in, the profile's first film beside them */
+  .header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 40px 56px;
+    align-items: center;
+  }
+  .trail {
+    display: flex;
+    gap: 8px;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .trail a {
+    color: var(--color-muted);
+  }
+  .kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-top: 24px;
+    font-size: 1rem;
+    color: var(--color-muted);
+  }
+  .kicker strong {
+    font-weight: 600;
+    color: var(--color-indigo);
+  }
+  h1 {
+    margin-top: 12px;
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    line-height: 1.08;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--color-heading);
+  }
+  .lead {
+    margin-top: 20px;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .second {
+    margin-top: 14px;
+    font-size: 0.9375rem;
+  }
+  .second a,
+  .next a,
+  .all a {
+    color: var(--color-indigo);
+    font-weight: 500;
+  }
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-line);
+    font-size: 0.9375rem;
+  }
+  .aside {
+    min-width: 0;
+  }
+  .says {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 18px 0 0;
+  }
+  .crow {
+    flex: 0 0 84px;
+  }
+  .says figcaption {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-heading);
+  }
+
+  /* a Monday without and with Fistron */
+  .monday {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .day {
+    padding: 28px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--surface-card);
+  }
+  .day.after.works {
+    border-color: var(--color-leaf);
+  }
+  .day h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+  .day ul {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+    display: grid;
+    gap: 12px;
+  }
+  .day li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .day li :global(svg) {
+    flex: none;
+    margin-top: 3px;
+  }
+  .day.before li {
+    color: var(--color-ink-2);
+  }
+  .note {
+    margin-top: 16px;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  /* the solutions behind the profile's films */
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin: 32px 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--surface-card);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+  .card:hover,
+  .card:focus-visible {
+    border-color: var(--color-indigo);
+    transform: translateY(-2px);
+  }
+  .card h3 {
+    font-size: 1.1875rem;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+  .short {
+    margin-top: 10px;
+    flex: 1;
+    font-size: 0.9875rem;
+    color: var(--color-muted);
+  }
+  .foot {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+  .more {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-indigo);
+    white-space: nowrap;
+  }
+  .all {
+    margin-top: 24px;
+  }
+  .gallery {
+    margin-block-start: 1.5rem;
+  }
+  .text-line {
+    max-width: 72ch;
+    margin-block: 1rem;
+  }
+
+  /* the band that pairs the two views of one problem */
+  .band {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+    gap: 24px 40px;
+    align-items: center;
+  }
+  .band h2 {
+    font-size: var(--text-h2);
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-white);
+  }
+  .band p {
+    margin-top: 12px;
+    max-width: 44em;
+    color: var(--color-on-dark-muted);
+  }
+  .band-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .band-buttons .btn {
+    text-align: center;
+  }
+  .ghost {
+    background: transparent;
+    color: var(--color-white);
+    border-color: var(--color-on-dark-muted);
+  }
+  .ghost:hover {
+    border-color: var(--color-white);
+  }
+
+  @media (max-width: 1000px) {
+    .header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .band {
+      grid-template-columns: 96px minmax(0, 1fr);
+    }
+    .band-buttons {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+  @media (max-width: 640px) {
+    .monday,
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .day {
+      padding: 22px;
+    }
+    .band {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .band-art {
+      max-width: 96px;
+    }
+  }
 </style>

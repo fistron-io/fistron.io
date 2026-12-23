@@ -627,3 +627,40 @@ solutionsFilter:
 # to (pricing-chooser.yaml). No prices here, and no Fištrónek.
 pricingChooser:
   title: "Which one is yours?"
+
+# The work profiles' pages (/solutions/profiles/<profile>/, the founder's approval of
+# 2026-12-23): the page speaks to the person deciding; each profile's own words are in
+# profile-pages.yaml. The header: the Pilot, the films, and a second link by the
+# profile's kind: for an engineer Individual with {price}, its price a month from
+# pricing.yaml; for a manager what a team pays.
+profileHeader:
+  title: "Work profile"
+  primaryCta: "Start your pilot, free for 30 days"
+  secondaryCta: "Watch the short films"
+  linkLabel: "Just you? Individual, {price} a month + VAT"
+  line: "What a team pays"
+
+# A Monday without and with Fistron, side by side: an illustration, never a measurement.
+profileMonday:
+  title: "Your Monday, before and after"
+  groups: ["Without Fistron", "With Fistron"]
+  note: "An illustration of the flow, not a measurement."
+
+# The solutions behind the profile's films, as cards; the heading is the profile's own (does).
+profileSolutions:
+  title: "What Fistron does"
+  intro: "Each with its own page, film and honest status."
+  linkLabel: "Film and details"
+
+# The band that pairs the two views of one problem: an engineer's page leads to the
+# manager's and to what a team pays; a manager's to the engineer's and to the Pilot.
+profileTeamEngineer:
+  title: "Works on your machine? Bring it to your team."
+  intro: "Individual runs on your machine, on any code. Team adds the shared history and Fistron's GUI. Your manager has a page of their own."
+  primaryCta: "The manager's view of this problem"
+  secondaryCta: "What a team pays"
+profileTeamManager:
+  title: "Your engineers can start today."
+  intro: "One engineer can try Fistron on their own machine with Individual, or the whole team on one project with the Pilot."
+  primaryCta: "Start your pilot, free for 30 days"
+  secondaryCta: "The engineer's view of this problem"

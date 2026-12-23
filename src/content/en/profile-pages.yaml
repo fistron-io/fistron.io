@@ -1,0 +1,130 @@
+# What each work profile's page says to the person deciding (the founder's approval of
+# 2026-12-23), in the profiles' order; an item's id is a profile of engineeringProfiles
+# in sections.yaml, which keeps its name, its question and its films.
+# kind: engineer or manager (the second link in the header and the band that pairs the
+# two views). for: the line above the question. does: the heading of the solutions'
+# cards. intro: the header's paragraph where it is not the profile's own text.
+# caption, pose, picture: Fištrónek's line under the header's film, his pose and what the
+# picture shows. before, after: a Monday without and with Fistron, an illustration, never
+# a measurement; a line about what is not available yet names it with {status:<id>}.
+# pair: the profile whose view of the same problem this one links to.
+- id: development-engineer
+  kind: engineer
+  for: "For developers"
+  does: "What Fistron does for a developer"
+  intro: "Fistron traces the error in the CI log to a commit, reviews the patch by your team's rules and names the tests that can confirm the fix. If it was your change, you know what to fix. If it wasn't, you get your afternoon back."
+  caption: "Not yours? Now you can prove it."
+  pose: investigating
+  picture: "Fištrónek looks at a finding through his magnifier."
+  before:
+    - "The build is red. Again."
+    - "You scroll the log for the first real error."
+    - "You ask the channel who touched the login code."
+    - "You re-run it. It passes. Nobody knows why."
+  after:
+    - "The build is red. Its analysis is already waiting."
+    - "It names the commit and the log lines it rests on."
+    - "It says which tests can confirm the fix."
+    - "If the evidence isn't enough, it says what is missing."
+  pair: development-manager
+- id: quality-engineer
+  kind: engineer
+  for: "For quality engineers"
+  does: "What Fistron does for a quality engineer"
+  caption: "You are not a retry button."
+  pose: quarantine
+  picture: "Fištrónek keeps Flaky, the flaky-test gremlin, behind quarantine tape."
+  before:
+    - "A test failed. Or did it?"
+    - "You re-run it three times to find out."
+    - "You click through the same checks by hand before every release."
+    - "The ticket says “verified”. Nobody can say how."
+  after:
+    - "Recent runs of the same test are compared for you."
+    - "A flaky test is named as flaky, with the runs that show it."
+    - "The customer's steps are checked against the suite."
+    - "A manual check leaves a record on the ticket you can repeat."
+  pair: quality-manager
+- id: platform-engineer
+  kind: engineer
+  for: "For platform engineers"
+  does: "What Fistron does for a platform engineer"
+  caption: "Merged is not deployed."
+  pose: telescope
+  picture: "Fištrónek looks ahead through a telescope."
+  before:
+    - "The ticket says the upload still fails."
+    - "The diff shows the new permission."
+    - "Everyone assumes it was deployed."
+    - "You change the policy again, just in case."
+  after:
+    - "You start from the affected service."
+    - "The ticket is compared with the pipeline."
+    - "You see whether the deploy job ran for that commit and environment."
+    - "If that record is missing, the deployment is unconfirmed, and it says so {status:service-ticket-investigation}."
+  pair: platform-manager
+- id: development-manager
+  kind: manager
+  for: "For development managers"
+  does: "What Fistron does for a development manager"
+  caption: "Green dashboards, slow team. Here is where it happens."
+  pose: newspaper
+  picture: "Fištrónek reads the morning paper with the results."
+  before:
+    - "The team waits for the full suite to learn about one typo."
+    - "Review comments repeat the same three points."
+    - "“Shift left” is on a slide."
+    - "Nobody can say which check to move first."
+  after:
+    - "You see which checks report too late."
+    - "Repeated review feedback becomes a rule the team agreed on."
+    - "Fistron proposes which checks move into the pull request."
+    - "Each move comes with its reason."
+  pair: development-engineer
+- id: quality-manager
+  kind: manager
+  for: "For quality managers"
+  does: "What Fistron does for a quality manager"
+  caption: "“We tested it” is not evidence."
+  pose: stamp
+  picture: "Fištrónek stamps a report as approved."
+  before:
+    - "The release report says “tested”."
+    - "You ask three people what that means."
+    - "Quality is a status meeting, not a number."
+  after:
+    - "Every claim in the release report links to its ticket and test result."
+    - "Gaps in the evidence are listed, not discovered later."
+    - "Quality, time and cost are compared with your baseline."
+  pair: quality-engineer
+- id: platform-manager
+  kind: manager
+  for: "For platform managers"
+  does: "What Fistron does for a platform manager"
+  caption: "The backup succeeded. That was not the question."
+  pose: suitcase
+  picture: "Fištrónek in a straw hat carries a suitcase with stickers."
+  before:
+    - "The backup succeeded. Nobody tried the restore."
+    - "A migration is “low risk” until the weekend it runs."
+    - "Logs go to a model. Nobody knows which one."
+  after:
+    - "A migration is rehearsed before it runs, and the mismatch is caught there."
+    - "You see where your code and logs were processed."
+    - "Recovery drills against your service objectives {status:resilience}."
+  pair: platform-engineer
+- id: engineering-manager
+  kind: manager
+  for: "For engineering managers"
+  does: "What Fistron does for an engineering manager"
+  caption: "Decide with a baseline, not with the loudest voice."
+  pose: abacus
+  picture: "Fištrónek slides a bead on an abacus."
+  before:
+    - "Every team reports “on track” in its own words."
+    - "Two dashboards disagree."
+    - "The next investment goes to the loudest problem."
+  after:
+    - "Delivery time, risk and workload are compared across teams on the same evidence."
+    - "You agree on a goal and see progress against a baseline."
+    - "The next investment has evidence behind it."

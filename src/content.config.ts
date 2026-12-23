@@ -521,6 +521,28 @@ const heroRoles = defineCollection({
   }),
 });
 
+/**
+ * What a work profile's page says to the person deciding (profile-pages.yaml, the
+ * founder's approval of 2026-12-23): who it is for, Fištrónek's line, a Monday without
+ * and with Fistron, and the profile whose view it pairs with. An item's id is the profile.
+ */
+const profilePages = defineCollection({
+  loader: orderedList("profile-pages"),
+  schema: z.object({
+    order,
+    kind: z.enum(["engineer", "manager"]),
+    for: z.string(),
+    does: z.string(),
+    intro: z.string().optional(),
+    caption: z.string(),
+    pose: z.enum(POSES),
+    picture: z.string(),
+    before: z.array(z.string()).min(3),
+    after: z.array(z.string()).min(3),
+    pair: z.string().regex(/^[a-z-]+$/).optional(),
+  }),
+});
+
 /** The signpost on /pricing/ (pricing-chooser.yaml): an item's id is the anchor of the card it leads to. */
 const pricingChooser = defineCollection({
   loader: orderedList("pricing-chooser"),
@@ -588,5 +610,6 @@ export const collections = {
   contactPurposes,
   films,
   heroRoles,
+  profilePages,
   pricingChooser,
 };
