@@ -108,8 +108,12 @@ const permissions = `${site.services.docs.url}/use-fistron-for-github/#permissio
         }
         <label class="agreement">
           <input type="checkbox" name="agreement" required value={PILOT_AGREEMENT} />
-          <span>I agree to the <a href="/legal/terms/" target="_blank" rel="noopener">Terms of Service and Licence</a>
-            and, for Pilot and Team, the <a href="/legal/dpa/" target="_blank" rel="noopener">Data Processing Agreement</a>.</span>
+          <span
+            >I agree to the <a href="/legal/terms/" target="_blank" rel="noopener">Terms of Service and Licence</a
+            >{" "}and, for Pilot and Team, the{" "}<a href="/legal/dpa/" target="_blank" rel="noopener"
+              >Data Processing Agreement</a
+            >.</span
+          >
         </label>
         <button disabled type="submit" class="btn btn-primary">{copy.primaryCta}</button>
         <p class="hint notice" role="status" hidden>{copy.note}</p>
