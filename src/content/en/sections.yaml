@@ -543,3 +543,9 @@ profileIdentity:
     - "Individual belongs to one engineer and runs on their machine. Team belongs to an organisation and gives its members a shared workspace. You can explore all seven profiles here before choosing a plan."
   linkLabel: "Compare Individual and Team"
   linkHref: "/pricing/#plans-title"
+
+# The switch above the solutions on /solutions/: only those that work today.
+# {available} and {count} are counted from solutions.yaml and capabilities.yaml.
+solutionsFilter:
+  title: "Available now only"
+  note: "{available} of {count} solutions work today."

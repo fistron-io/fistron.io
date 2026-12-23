@@ -46,3 +46,20 @@ test("the plan of shifting left has six stages, the first waiting for nothing, t
   // the page that keeps a project's own plan is not built yet, and the site says so
   assert.match(plan.note, /\{status:shift-left-page\}/);
 });
+
+test("every solution says itself in one line for its card: at most 18 words", () => {
+  for (const solution of solutions) {
+    assert.ok(solution.card, `${solution.id}: no card`);
+    const words = solution.card.trim().split(/\s+/).length;
+    assert.ok(words <= 18, `${solution.id}: ${words} words`);
+    assert.match(solution.card, /[.?!]$/, solution.id);
+  }
+});
+
+test("the switch on /solutions/ counts what works today from the cards' statuses", () => {
+  const band = readFileSync(new URL("../sections/Solutions.astro", import.meta.url), "utf8");
+  assert.match(band, /<li data-status=\{s\.status\}>/);
+  assert.match(band, /data-solutions-filter hidden/);
+  const copy = read("../content/en/sections.yaml").solutionsFilter;
+  assert.ok(copy.note.includes("{available}") && copy.note.includes("{count}"));
+});

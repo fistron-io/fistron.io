@@ -12,7 +12,10 @@ import { GROUP_POSES } from "../lib/poses.mjs";
  * the section's heading, in the order of their groups; on /solutions/
  * without it (the page has its own), under the heading of each group
  * (site.solutionGroups), as the Solutions menu shows them, each with
- * Fištrónek in the group's pose (the same in Fistron's GUI).
+ * Fištrónek in the group's pose (the same in Fistron's GUI). A card says
+ * its solution in one line (card); the solution's page keeps the longer one.
+ * Above the groups, a switch leaves only the solutions that work today; the
+ * order stays, and a group with none of them is hidden with its heading.
  */
 interface Props {
   heading?: boolean;
@@ -20,7 +23,9 @@ interface Props {
 }
 const { heading = true, tone = "white" } = Astro.props;
 const copy = await section("solutions");
+const filter = await section("solutionsFilter");
 const solutions = await listWithIds("solutions");
+const available = solutions.filter((s) => s.status === "available").length;
 const groups = heading
   ? [{ id: "", label: "", solutions }]
   : site.solutionGroups.map((g) => ({ ...g, solutions: solutions.filter((s) => s.group === g.id) }));
@@ -40,6 +45,21 @@ const groups = heading
     )
   }
   {
+    !heading && (
+      <div class="filter" data-solutions-filter hidden>
+        <label>
+          <input type="checkbox" />
+          {filter.title}
+        </label>
+        {filter.note && (
+          <span class="count">
+            {filter.note.replace("{available}", String(available)).replace("{count}", String(solutions.length))}
+          </span>
+        )}
+      </div>
+    )
+  }
+  {
     groups.map((group) => (
       <>
         {group.label && (
@@ -53,11 +73,11 @@ const groups = heading
         <ul class:list={["cards", { flush: !heading }]}>
           {
             group.solutions.map((s) => (
-              <li>
+              <li data-status={s.status}>
                 <a href={`/solutions/${s.id}/`} class="card">
                   <span class="for">{s.for}</span>
                   <h3>{s.title}</h3>
-                  <p class="short">{s.short}</p>
+                  <p class="short">{s.card}</p>
                   <span class="foot">
                     <StatusBadge status={s.status} />
                     <span class="more" aria-hidden="true">
@@ -80,6 +100,31 @@ const groups = heading
   {copy.note && <p class="note">{copy.note}</p>}
 </Section>
 
+<script>
+  // The switch for what works today: shown only where scripts run. It hides the other
+  // cards, and a group left with none; the order of the rest stays.
+  const filter = document.querySelector<HTMLElement>("[data-solutions-filter]");
+  const box = filter?.querySelector<HTMLInputElement>("input");
+  if (filter && box) {
+    const lists = [...document.querySelectorAll<HTMLElement>("#solutions .cards")];
+    const apply = () => {
+      for (const list of lists) {
+        let shown = 0;
+        for (const item of list.querySelectorAll<HTMLElement>(":scope > li")) {
+          item.hidden = box.checked && item.dataset.status !== "available";
+          if (!item.hidden) shown += 1;
+        }
+        list.hidden = shown === 0;
+        const title = list.previousElementSibling;
+        if (title instanceof HTMLElement && title.classList.contains("group")) title.hidden = shown === 0;
+      }
+    };
+    box.addEventListener("change", apply);
+    filter.hidden = false;
+    apply();
+  }
+</script>
+
 <style>
   .group-art {
     display: inline-block;
@@ -91,6 +136,40 @@ const groups = heading
     display: flex;
     gap: 20px;
     flex-wrap: wrap;
+  }
+  .filter:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    margin-bottom: 32px;
+    padding: 14px 18px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--surface-card);
+  }
+  .filter label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 32px;
+    font-weight: 600;
+    color: var(--color-heading);
+    cursor: pointer;
+  }
+  .filter input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-indigo);
+  }
+  .count {
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+  .cards[hidden],
+  .cards > li[hidden],
+  .group[hidden] {
+    display: none;
   }
   .cards {
     list-style: none;

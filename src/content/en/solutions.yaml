@@ -13,11 +13,14 @@
 # group: the column of the Solutions menu (labels in src/config/site.ts),
 # and the order within a group is the file's (decided 2026-11-12).
 # questions: ids from questions.yaml, shown with their own status.
+# card: one sentence of at most 18 words for the solution's card on /solutions/ and on
+# the profile pages (`short` stays its page's lead).
 - id: end-to-end
   title: "End-to-end quality solution"
   for: "For organisations that want the result, not one more tool"
   group: quality
   short: "Fistron runs the solution to your quality problem on your own tools: it assesses where you stand, sets the policies and the evidence each change needs, closes the gaps through pull or merge requests you approve, and proves it with evidence. The certificate, if you need one, through an accredited partner."
+  card: "Fistron runs the solution on your own tools and proves the result with evidence."
   capability: end-to-end
   stage: "Available now, starting with the first pilots. The platform parts the solution uses have their own state, on the pages of the solutions and in the roadmap. Expert help, if you want an engineer beside it, is by contract and invoice."
   problem: "Most organisations don't want to assemble a quality solution from tools and manuals themselves. They want a solved problem: a platform that runs it on their software or service and hands them proof they can show to management, customers, auditors and regulators."
@@ -54,6 +57,7 @@
   group: quality
   ci: true
   short: "Explain failed pipelines from evidence, plan the tests a change needs, find what no test covers, quarantine flaky tests and repair the tests that work badly, with the tools you already run."
+  card: "Failed pipelines explained, missing tests planned, flaky tests quarantined, bad tests repaired."
   capability: quality-improvement
   stage: "CI failure analysis, change assessment, test plans and coverage gaps work today. Flaky quarantine, evidence selection and the Suite Health audit run in shadow mode; the repair of bad tests, the risk of each change with its measured accuracy, the value of end-to-end tests, Gherkin and unit tests written for your plan and tests in your own tools for infrastructure changes are implemented and being validated. A quality audit of a project shows where to start. An analysis may also read evidence from your own MCP servers (a product, monitoring, ticketing), through the tools you allow that only read."
   problem: "Red pipelines nobody can explain, flaky re-runs, test plans assembled by hand, thousands of tests run for a one-line change, and suites full of tests that check nothing. Each tool answers its own question; nobody answers whether the change is good enough."
@@ -77,6 +81,7 @@
   group: quality
   ci: true
   short: "A nightly build with forty failed tests rarely has forty causes, and seldom one. Fistron finds every cause: the failures in groups, the tests that only followed another, a cause for each with the layer it is fixed in and the evidence it rests on, and asks you what it cannot read itself."
+  card: "Forty failed tests rarely have forty causes. Fistron groups them and names each one."
   capability: failed-build
   stage: "Implemented and being validated: the groups and cascades, a cause for each, the history of the files a cause cites, the open pull requests that already touch it, the questions to you on the command line, in your coding assistant and on the page Investigate a failed build, and the Daily CI review by causes. In development: the fixes by repository and their verification plan, and the benchmark with several causes."
   problem: "One analysis of a build with many failed tests explains one of its causes and hides the others. Tests that failed only because an earlier one did look like failures of their own, a change made on purpose looks like a product bug, and the evidence a cause needs is often where only a person can reach it."
@@ -95,6 +100,7 @@
   for: "For teams whose CI never installs the product"
   group: quality
   short: "A label on a pull request installs its build the way your users install it, upgrades it from the last release and runs the tests the change needs, through your own pipeline or Fistron's agent, and answers on the pull request before the merge."
+  card: "A label on a pull request installs its build the way your users do, before the merge."
   capability: pr-installation
   stage: "Implemented and being validated: the installation, the upgrade and the tests run by Fistron's agent with a kit on a clean target, the answer on the pull request with the cause of a failed path. In development until its exit: your own Jenkins, GitHub Actions or GitLab CI pipeline as the one that installs, set up in Fistron with a trial run."
   problem: "Your CI tests the code, but it never installs the product the way a user does. A change of the installer, of the server's setup or of an upgrade path shows itself only after the merge, by hand or in a nightly environment, when it is costly to find what broke it."
@@ -112,6 +118,7 @@
   for: "For teams told to shift left, and left alone with how"
   group: quality
   short: "Shift-left is easy to say, hard to do. This is how: five concrete steps that find a problem before the merge instead of the day after, each a Fistron feature with its own page and its own state."
+  card: "Five concrete steps that find a problem before the merge instead of the day after."
   capability: shift-left
   stage: "A signpost: the steps are Fistron's features, each with its own state on its page. The review by your team's rules, the Fast Feedback Loop and tests in your repository's conventions are implemented and being validated. The installation of each pull request is in development. Your team's rules given to the coding assistant before it writes are a preview: built, not yet tested with a team. No speed-up is claimed until your own CI shows it."
   problem: "Everyone agrees that a problem found before the merge costs less than one found the day after. Then the slide ends. Which checks move earlier, who runs them, and how do you know it worked? Teams wrestle with it for quarters: the full suite still runs at night, reviewers still write the same comments by hand, and the installer still breaks after the merge."
@@ -187,6 +194,7 @@
   for: "For PaaS and SaaS providers"
   group: quality
   short: "Offer Fistron inside your own services: quality and compliance where your customers already deploy and pay, built on the evidence your platform already holds."
+  card: "Offer quality and compliance inside your own services, where your customers already deploy."
   capability: platform-partners
   stage: "Planned with the first partner. The control plane for teams already keeps each organisation in its own tenant; the integration with a partner's console and billing is built together with the first partner, and the commercial terms are agreed per partner."
   problem: "Your customers deploy on your platform and then buy quality, testing and compliance somewhere else, with their evidence copied out of your platform by hand."
@@ -202,6 +210,7 @@
   for: "For QA engineers and teams who verify tickets and releases by hand"
   group: quality
   short: "Fistron turns a manual test into a verified, repeatable record with the ticket's comment ready to post, and step by step into an automated test."
+  card: "A manual test becomes a verified, repeatable record, with the ticket's comment ready to post."
   capability: manual-verification
   stage: "Implemented and being validated: the record and its rounds, the checks by rules, the cross-check with the automated run, the ticket's comment in your team's own format and the manual steps as gaps of the test plan; the guided setup, in which you say what you verify and where, and Fistron proposes the checklist from the ticket, finds each system, checks its access and writes the configuration itself, in the GUI and from the command line. Its synthetic exit is recorded; next: a real team's tickets."
   problem: "A manual verification is slow and error-prone around the test itself: outputs copied from terminals and web pages, a checklist marked by impression, the ticket's comment written by hand, the same work repeated on the next release, and none of it turning into automation."
@@ -223,6 +232,7 @@
   for: "For developers who build features and the QE engineers who test them"
   group: quality
   short: "Developers build it. Fistron turns it into a test story, then into a test. For every feature, Fistron writes from the code what must at least work, the developer confirms it, and QE gets it automated."
+  card: "Fistron writes from the code what must at least work. The developer confirms it, QE gets a test."
   capability: happy-path-story
   stage: "Fistron drafts the story from a change and its ticket. Once you confirm it, Fistron proposes a test using your suite's steps and lists what to check by hand. We verified this workflow on a sample project and a public end-to-end suite. In both, the test caught a deliberately broken feature."
   problem: "The developer knows what the feature should do. The tester gets a diff and a ticket and has to guess. The first test of a new feature is written late, from scratch, and sometimes tests something else than what was built."
@@ -242,6 +252,7 @@
   for: "For vendors of on-premises software"
   group: quality
   short: "Your key customers verify your pre-release builds in their own staging environments, with your test suite and their checks. Each run ends with a signed attestation; what they share with you is agreed."
+  card: "Your key customers verify your pre-release builds in their own staging, with a signed attestation."
   capability: continuous-verification
   stage: "Implemented and being validated: the validation kit with its five runners (script, container, Ansible playbook, Testkube, openQA), the build's digest and signature verified before anything is installed, staging-only targets, the run, its attestation and the sharing with export for air-gapped sites; programmes across customers in the control plane, builds published from your CI, results received and your view of each release by environment, with the regressions test by test; the release gate your release pipeline waits for, with the upgrades from earlier releases a build must pass. Next: the first programme on production."
   problem: "On-premises software meets operating systems, networks, proxies, scale and air-gapped sites its vendor's lab never reproduces. Releases then fail only at customers, upgrades slow down, and customers must test every change before production anyway."
@@ -259,6 +270,7 @@
   for: "For vendors whose customers move to containers or the cloud"
   group: quality
   short: "A server moving from virtual machines or bare metal to containers, Kubernetes or a cloud: what must survive recorded before, the migration rehearsed in staging, the cutover verified with a signed attestation."
+  card: "What must survive is recorded, the migration rehearsed in staging, the cutover verified."
   capability: migration-assurance
   stage: "Implemented and being validated: the inventory of the source installation, read-only, and the required behaviour derived from it; the rehearsal in staging compared before and after; the restore of the backup proven; the cutover verified with a signed attestation; for vendors, the matrix of supported migration paths with those without evidence. Next: a real RPM-to-container migration of an open-source product, rehearsed and attested."
   problem: "Vendors support more migration paths than they test. Large customers hit the combination nobody tried, the migration fails or loses behaviour, and they stop migrating: they stay on old versions and deployment models for years. And every customer must test such a change before production anyway."
@@ -275,6 +287,7 @@
   group: compliance
   ci: true
   short: "An evidence gate on every change, whoever wrote it: does it do what was asked, do the tests really check it, would they fail without it, are its new dependencies real."
+  card: "An evidence gate on every change, whoever wrote it: do the tests really check it?"
   capability: ai-written-code
   stage: "The checks of a change and the evidence gate on pull requests work today; stricter rules for AI-authored changes are set by policy. Broader validation continues."
   problem: "A large share of committed code is now written with AI, and most developers don't fully trust it. A model that writes both the code and its tests can make both wrong in the same way, and changes often do more than was asked."
@@ -294,6 +307,7 @@
   for: "For security, compliance and risk leaders"
   group: compliance
   short: "The controls monitored from the tools your teams already use, the gaps closed through them, the audit evidence package produced by Fistron, and the certificate through an accredited partner."
+  card: "Controls monitored from your own tools, gaps closed through them, the audit evidence package produced."
   capability: compliance
   stage: "Readiness and the audit (remediation, approvals, findings, the signed audit package, auditor access, Fistron's attestation) are implemented and being validated on Fistron's own repositories, first for ISO 27001 mapped to NIS2 Article 21. EU DORA, ISO 22301, ISO/IEC 20000-1, TMMi and the Cyber Resilience Act follow."
   problem: "NIS2 and EU DORA turned proof of security and quality into a purchasing requirement. Evidence is assembled by hand before every audit, and few organisations in scope are confident they comply."
@@ -310,6 +324,7 @@
   for: "For teams that run IT services"
   group: compliance
   short: "Verified restores and recovery within the agreed time as evidence, not only a backup job that succeeded."
+  card: "Verified restores within the agreed time, not only a backup job that succeeded."
   capability: resilience
   stage: "Planned for IT operations, with the EU DORA and ISO 22301 profiles."
   problem: "EU DORA requires testing ICT systems, backups and restoration. A successful backup job is one observation; a restore verified within the agreed time is the evidence."
@@ -324,6 +339,7 @@
   for: "For organisations that outsource development"
   group: compliance
   short: "Each delivery checked against the evidence it must carry before you accept it, with an acceptance record."
+  card: "Each delivery checked against the evidence it must carry before you accept it."
   capability: supplier-acceptance
   stage: "Planned, built on change assessment and coverage gaps (work today) and the compliance profiles."
   problem: "Outsourced development arrives with a release note and a promise. NIS2 Article 21(2)(d) and EU DORA require managing supplier security, and a failed delivery is found in production."
@@ -338,6 +354,7 @@
   for: "For regulated organisations, air-gapped networks and no-AI policies"
   group: compliance
   short: "Choose how Fistron decides: rules only, with no AI at all, or a model you trust inside your network. Your code, logs and test data stay where your policy says."
+  card: "Rules only, with no AI at all, or a model you trust inside your network."
   capability: sovereignty
   stage: "Fistron Sovereign Rules — Deterministic, on-premises and air-gapped installation, a local model and outbound-only agents work today, as does a benchmark of rules, commercial and open-weight models on cases from your own runs. Every run records where its data went (each model and platform contacted, where it is and under whose law, what it was sent and what was withheld), and a policy refuses a contact outside the jurisdictions you allow, or a model of an origin you do not accept, before anything is sent. Fistron Sovereign LLM {status:sovereign-llm} and your own adaptation {status:sovereign-adaptation}."
   problem: "\"We use an LLM\" does not say which endpoint receives which data, in which jurisdiction. Regulated teams and air-gapped networks may not send code and logs out at all, and some organisations forbid AI, or models of certain origins, by policy."
@@ -358,6 +375,7 @@
   for: "For developers who work with a coding assistant"
   group: control
   short: "Your coding assistant asks Fistron while you work: why your pull request failed, what your branch still needs, whether your feature's steps exist, a test for an item of the plan. Answers cite their evidence."
+  card: "Your coding assistant asks Fistron while you work. Answers cite their evidence."
   capability: developer-assistant
   stage: "Implemented and being validated: Fistron's tools in any coding assistant that speaks MCP, with a plugin for coding assistants: the root cause of your pull request, a review of your branch against the suite with your repository's own rules as its rubric, the steps of your feature checked, the tests your change is missing, a test proposed for a plan item, and a pull request reviewed on your project's agent. Fistron's MCP server over a project's reports and records works today."
   problem: "Developers ask their coding assistant why CI failed or whether a change is tested, and the assistant answers from what it can see in the editor. The CI history, the test suite's map, the project's rules and the evidence are somewhere else, so the answer is a plausible guess."
@@ -380,6 +398,7 @@
   group: control
   ci: true
   short: "Every pull or merge request reviewed against Google's code review practices, your own rules, or both, and you choose what the review does: the code explained, the AI review, your conventions. Tools and evidence check what they can; a model judges only the rest, and blocks only if you allow it."
+  card: "Every pull request reviewed by Google's practices, your own rules, or both."
   capability: code-review-rules
   stage: "Implemented and being validated: the review of pull and merge requests with Fistron's findings and an AI review; the review rules with Google's practices as the default pack, the language packs for Python, Go and Java, the evidence rules, the model's rules, your branch reviewed by the same rules in your coding assistant, the repository audit and repeated reviewer comments proposed as rules. A preview, not yet tested with a team: the rules given to the assistant before it writes. Its synthetic exit is recorded; next: real pull requests of an open-source project."
   note: "The default rules follow Google's Engineering Practices documentation, published by Google under CC-BY 3.0. Fistron is not affiliated with Google."
@@ -417,6 +436,7 @@
   for: "For engineers who write code with assistants, and the teams they join"
   group: control
   short: "Own your code. Understand every change before you submit it, even when AI wrote it. Fistron explains what your change does, what it affects and what really tests it, and teaches you your team's rules, privately to you."
+  card: "Understand every change before you submit it, even when AI wrote it."
   capability: become-a-developer
   stage: "Implemented and being validated: your change explained from evidence (what it does and why, what it affects, what really tests it), Line by line, the check of your understanding with the confirmation your team may require, your private learning path and any module explained for newcomers; in your coding assistant, the CLI, the local UI and the control plane. Its synthetic exit is recorded; next: the changes of a real team."
   problem: "You are responsible for what you push, also when an assistant wrote it. Code that works but that nobody on the team understands becomes the next incident, the next reviewer cannot ask the assistant why, and the knowledge of the code leaves with the model instead of staying with people."
@@ -437,6 +457,7 @@
   for: "For leaders who must show the return"
   group: control
   short: "Quality, schedule and cost baselines from your own tools, outcomes agreed as your KPIs and key results, and velocity measured against guardrails, never promised."
+  card: "Quality, schedule and cost baselines from your own tools. Velocity measured, never promised."
   capability: measurable-quality
   stage: "The delivery baseline, velocity included, works today. Outcomes as KPIs and key results and Fištrónek's status reports are implemented and being validated; the Product Quality Index is planned. No savings figures until pilots measure them."
   problem: "The top obstacle to scaling quality and AI investments is unclear return. Leadership asks for one number, teams report story points, and savings are claimed without checking whether quality held."
@@ -454,6 +475,7 @@
   for: "For teams paying for AI by the token"
   group: control
   short: "Fistron sends a model only the evidence that matters, not your whole log, and answers many questions with no model at all. Each run says what it cost against pasting the whole case."
+  card: "A model gets only the evidence that matters, not your whole log."
   capability: fewer-tokens
   stage: "Implemented and being validated: rules first, evidence excerpts, repeated log lines, passing tests and a tool's alike results folded, brief answers asked for, more evidence only when the model asks, cache-friendly prompts, an analysis reused by the failure's signature, and every run's model calls measured against the whole case; the benchmark against the whole log pasted into a model. Fistron's own figures are published once its benchmark has measured them; no saving is claimed before."
   problem: "Pasting a failed job's log into a frontier model works, and costs the whole log in tokens every time, for every engineer and every rerun. The answer cites nothing, and nobody knows what the team spends or what it saved."
@@ -473,6 +495,7 @@
   for: "For developers and QE engineers who change code faster than they document it"
   group: control
   short: "You change the code, Fistron writes its documentation. From your change or a whole area, in your repository's own documentation and style, checked against the code, and you choose where it goes after you read it."
+  card: "You change the code, Fistron drafts its documentation, and you read it first."
   capability: documentation-from-code
   stage: "Use fistron document locally or choose Document this change in Check my changes, the list of pull and merge requests or a review. Check the proposed wording and its sources before you commit or open a draft request."
   problem: "A refactoring of the CI, a new module, a project started from nothing: the code changes and its documentation stays behind. The next engineer reads the code to learn what one page would have said, and the one who knows moves on to the next change."
@@ -492,6 +515,7 @@
   for: "For teams whose full suite runs for hours"
   group: growth
   short: "Shift your tests left, with the reason for every move. Know within minutes, not tomorrow. Fistron measures how long your team waits for a test result, proposes test tiers from your own CI history, shows which slow end-to-end tests can move left and proposes the change of your CI configuration. Your CI runs the tiers; your team decides who owns each."
+  card: "Know within minutes, not tomorrow: test tiers proposed from your own CI history."
   capability: fast-feedback-loop
   stage: "Implemented and being validated: the loop measured from your CI history, the tiers proposed with their reasons, the selection within a tier in shadow mode, the change of your GitHub Actions, GitLab or Jenkins configuration proposed and validated, and the history replayed under the tiers as an estimate. No speed-up is claimed until your own CI runs the tiers. Next: a public end-to-end suite measured, its tiers reviewed by people who know it."
   problem: "The product is big, the components many, the full suite runs for twelve hours. A change pushed today shows its result tomorrow, the developer has moved on, and every failure costs a day. Some tests are slow because they test the API through the user interface; others run on every change though they add nothing."
@@ -511,6 +535,7 @@
   for: "For vendors selling software in the EU"
   group: growth
   short: "Release evidence with the SBOM, vulnerability handling recorded as evidence, and root-cause analysis for the reports the act requires."
+  card: "Release evidence with the SBOM and vulnerability handling, for the reports the act requires."
   capability: cyber-resilience-act
   stage: "Planned as a framework profile of the compliance stage, built on the root-cause analysis and release evidence that work today."
   problem: "Reporting of actively exploited vulnerabilities applies from September 2026; an SBOM per release and a tested vulnerability-handling process follow with the full obligations from December 2027."
@@ -525,6 +550,7 @@
   for: "For engineering leaders and project managers"
   group: growth
   short: "Know where your engineering organisation is and how agile it needs to be. Fistron assesses the current state from a checklist and from your own delivery data, helps leadership choose the target, and writes the plan your project manager runs: stages, actions and measurable success criteria."
+  card: "Where your engineering organisation stands, the target, and the plan your project manager runs."
   capability: agile-transformation
   stage: "Works today in the control plane, in the local UI and on the command line: the checklist of Fistron's own model, the current state per area, the target your leadership approves, and the export as Markdown and CSV. With Fistron's core: the measured signals from your issue tracker and your delivery baseline (throughput, cycle time, work in progress, carry-over, deployment frequency and more, beside the answers), the plan with each success criterion's metric, baseline and target, and the quarterly re-assessment with its progress, read by your agent every quarter."
   problem: "Transformations start with weeks of interviews and slides, aim at a level of agility nobody needs, and stall because no one can show progress. Teams are tired, dependencies block them, and the plan lives in a deck."
@@ -543,6 +569,7 @@
   for: "For QE leads, release managers and the leadership they report to"
   group: growth
   short: "The report on a release's validation, written by Fistron from your epic, issues, pull requests and CI runs. On demand or by itself once the epic closes, every claim linked to its evidence."
+  card: "The report on a release's validation, every claim linked to its evidence."
   capability: release-validation-report
   stage: "Implemented and being validated (Fistron ADR 0194): the report of a cycle from its epic, every claim linked to its evidence, in the standard template or your own; on demand on the epic, or by itself the first day the epic is closed (from Team), its comment on the epic proposed; printed or saved as a PDF and as Markdown, from Business with your logo and signed with your installation's key. The quality health audit and the audit's plan offer it where your evidence or your team's words ask for it. Next: the trends across cycles."
   problem: "When a validation cycle ends, someone spends hours collecting dates, resubmissions, bugs and test fixes from issues, pull requests and CI into a report. It arrives late, every report looks different, and nobody compares one cycle with the next."
@@ -562,6 +589,7 @@
   for: "For leaders who want to grow with the people they have"
   group: growth
   short: "Expand and grow with Fistron. Don't cut. Keep your engineers, give them Fistron and deliver more: cutting people saves once; delivering more pays every year. Hire to deliver more and expand, not to catch up."
+  card: "Keep your engineers, give them Fistron and deliver more."
   capability: expand-and-grow
   stage: "The steps are Fistron's features, each with its own state on its page. The goal Deliver more with the same team, with its page in the control plane, is implemented and being validated. No result is claimed until your own outcomes show it."
   problem: "AI promises more output, and the easy reading is fewer people. A cut saves once and takes the knowledge of the product with the people who leave. Quality work meanwhile grows faster than the team, and a new hire takes months to find and to onboard."

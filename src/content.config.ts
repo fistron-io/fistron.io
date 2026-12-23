@@ -382,6 +382,9 @@ const solutions = defineCollection({
     // the column of the Solutions menu, labelled in src/config/site.ts
     group: z.enum(["quality", "compliance", "control", "growth"]),
     short: z.string(),
+    // one sentence for the solution's card (/solutions/, the profile pages); `short` stays
+    // the lead of its own page (the founder's approval of 2026-12-23)
+    card: z.string(),
     capability,
     status,
     stage: z.string(),
