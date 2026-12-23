@@ -1,0 +1,15 @@
+# The signpost on /pricing/ (the founder's approval of 2026-12-23): who is asking, and
+# the card that answers, in this order. id is the card's anchor on the page: a plan of
+# pricing.yaml (the Pilot's is pilot) or a programme of pricing-programmes.yaml.
+- id: individual
+  label: "Just me"
+- id: team
+  label: "My team"
+- id: business
+  label: "My organisation, with proof"
+- id: enterprise
+  label: "A closed network"
+- id: startup-pilot
+  label: "A startup"
+- id: pilot
+  label: "Not sure yet"

@@ -622,3 +622,8 @@ profileIdentity:
 solutionsFilter:
   title: "Available now only"
   note: "{available} of {count} solutions work today."
+
+# The signpost on /pricing/, above the two ways in: who you are, and the card it leads
+# to (pricing-chooser.yaml). No prices here, and no Fištrónek.
+pricingChooser:
+  title: "Which one is yours?"

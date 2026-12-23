@@ -521,6 +521,12 @@ const heroRoles = defineCollection({
   }),
 });
 
+/** The signpost on /pricing/ (pricing-chooser.yaml): an item's id is the anchor of the card it leads to. */
+const pricingChooser = defineCollection({
+  loader: orderedList("pricing-chooser"),
+  schema: z.object({ order, label: z.string() }),
+});
+
 /**
  * The legal pages (the founder's handover of 2026-11-28): one Markdown file per
  * document and language under src/content/<locale>/legal/, so the advocate's final
@@ -582,4 +588,5 @@ export const collections = {
   contactPurposes,
   films,
   heroRoles,
+  pricingChooser,
 };

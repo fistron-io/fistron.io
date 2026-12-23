@@ -15,7 +15,7 @@ import plans from "../content/en/plans.json";
 
 const page = await section("pricingPage");
 const tiers = await listWithIds("pricing");
-const programmes = await list("pricingProgrammes");
+const programmes = await listWithIds("pricingProgrammes");
 const ways = await section("pricingWays");
 // Two ways in (Fistron ADR 0192): the Pilot (the core's plan trial) beside each
 // programme on a plan, then the plans; the table below has the core's plans only.
@@ -40,6 +40,16 @@ const rows: { id: string; title: string; intro?: string; cards: Card[] }[] = [
   { id: "ways", title: ways.title, intro: ways.intro, cards: [pilot, ...programmes] },
   { id: "plans", title: ways.caption ?? "The plans", cards: paid },
 ];
+// Which one is yours? (the founder's approval of 2026-12-23): who is asking, and the
+// card that answers. A card's anchor is its id; the Pilot's (the plan trial) is pilot.
+const anchor = (id?: string) => (id === "trial" ? "pilot" : id);
+const chooserCopy = await section("pricingChooser");
+const cards = rows.flatMap((row) => row.cards);
+const chooser = (await listWithIds("pricingChooser")).map((choice) => {
+  const card = cards.find((c) => anchor(c.id) === choice.id);
+  if (!card) throw new Error(`pricing-chooser.yaml: no card "${choice.id}" on /pricing/`);
+  return { ...choice, name: card.name };
+});
 const extras = await list("pricingExtras");
 // the services: by contract and invoice only, never online (the founder's brief of 2026-12-04)
 const servicesCopy = await section("pricingServices");
@@ -81,6 +91,21 @@ const teamPeriods = [
   />
 
   <Section labelledby="ways-title">
+    <nav class="chooser" aria-labelledby="chooser-title">
+      <h2 id="chooser-title">{chooserCopy.title}</h2>
+      <ul>
+        {
+          chooser.map((choice) => (
+            <li>
+              <a href={`#${choice.id}`}>
+                <span class="who">{choice.label}</span>
+                <span class="plan">{choice.name} ↓</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
     {
       rows.map((row) => (
         <>
@@ -91,7 +116,7 @@ const teamPeriods = [
           {row.id === "plans" && ways.note && <p class="plans-note">{ways.note}</p>}
           <ul class:list={["tiers", row.id]}>
             {row.cards.map((t) => (
-              <li class:list={{ featured: t.featured }}>
+              <li id={anchor(t.id)} class:list={{ featured: t.featured }}>
                 <h3>{t.name}</h3>
                 <p class="for">{t.for}</p>
                 <p class="price">
@@ -425,6 +450,60 @@ const teamPeriods = [
     font-weight: 600;
     color: var(--color-heading);
     padding-top: 20px;
+  }
+  /* Which one is yours?: who is asking, and the card that answers */
+  .chooser {
+    margin-bottom: 56px;
+  }
+  .chooser h2 {
+    font-size: var(--text-h3, 1.5rem);
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+  .chooser ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .chooser a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    padding: 16px 18px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--surface-card);
+    color: inherit;
+    text-decoration: none;
+  }
+  .chooser a:hover,
+  .chooser a:focus-visible {
+    border-color: var(--color-indigo);
+  }
+  .chooser .who {
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-heading);
+  }
+  .chooser .plan {
+    margin-top: auto;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-indigo);
+  }
+  @media (max-width: 1100px) {
+    .chooser ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .chooser ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   /* Two ways in (Fistron ADR 0192): the Pilot and the Startup Pilot side by
      side, then the four plans, two by two and on a wide screen in one row. */

@@ -10,6 +10,7 @@ form and the plans. Moved from the README, which keeps what does not age fast.
 |---|---|
 | `/` | Nine bands: the hero that names the visitor's pain, with the role switch; where it hurts first (a failed CI and its example output); the problem; four films, each named by its problem; six solutions that work today; Fistron on Fistron; the two pillars with the principle and Fistron Sovereign in a line; our purpose with the vision and the mission; two ways in, the Pilot form beside the Startup Pilot |
 | `/solutions/` and `/solutions/<id>/` | Every solution as a card, and a page each (`solutions.yaml`), with the questions Fistron answers. A switch above the cards leaves only the solutions available now |
+| `/pricing/` | The signpost "Which one is yours?" (`pricing-chooser.yaml`), the two ways in, the plans and what they compare |
 | `/why-fistron/` | How Fistron differs in detail, why now, Fistron on Fistron, starting with one project |
 | `/platform/` | How it works, CI platforms, integrations, deployment |
 | `/roadmap/` | The roadmap (`roadmap.yaml`) |
@@ -32,6 +33,7 @@ touching layout:
 | `signals.yaml` | Market signals in the "Why now" section: third-party survey figures exactly as published, with source, link and date. Re-verify before going public |
 | `partner-models.yaml` | The two platform partner models (marketplace add-on, own brand) in the partners section; Fistron ADR 0064 |
 | `hero-roles.yaml` | The hero's role switch: four work profiles (an item's `id` is the profile), each with its button's label, three lines of what Fistron does for it, Fištrónek's pose and line, and the link to its page. The profile's name, question and status come from `engineeringProfiles` in `sections.yaml` |
+| `pricing-chooser.yaml` | The signpost on `/pricing/`: who is asking and the card that answers; an item's `id` is the card's anchor (a plan's or a programme's id; the Pilot's is `pilot`) |
 | `solutions.yaml` | The solutions: a card on `/solutions/` and on the work profiles' pages (its one line is `card`, at most 18 words; `short` stays for the solution's own page), six of them on the homepage (`home`: its order there, who it is for, a title and a line; only a solution available now), and a page of each at `/solutions/<id>/` (the problem, what you get, where it stands, the questions it answers by id from `questions.yaml`, the homepage sections shown with it). A solution may have a `plan`: stages with what each involves, needs and waits for and what tells it worked (Shift Left's, from Fistron's `src/fistron/shift_left`). Source: Fistron's `value-proposition.md`; each names its `capability` |
 | `differentiators.yaml` | How Fistron differs from categories of alternatives (never named products), on the homepage and on `/why-fistron/` |
 | `engagement.yaml`, `included.yaml`, `guarantees.yaml` | How an engagement runs, what every subscription includes besides the software, and what the offer commits to (offer section, "What we deliver"); no prices |
