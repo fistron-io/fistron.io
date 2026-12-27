@@ -93,7 +93,7 @@ problem:
 startHere:
   eyebrow: "Start where it hurts"
   title: "CI failed. Tell me why."
-  intro: "Fistron explains a failed pipeline from evidence, not guesses. When the cause isn't in the log, it names the missing evidence and collects it read-only. If the evidence isn't enough, it says so."
+  intro: "A build log can repeat the same message hundreds of times. Fistron can send the model one example and a count, keeping the error lines. Fewer input tokens can lower your bill. If the evidence falls short, Fistron tells you what’s missing."
   paragraphs:
     - "Add Fistron to your CI in one pull request."
     - "It analyses each failed build while its environment still exists."
@@ -161,7 +161,7 @@ outcomes:
   intro: "Every project is run against three baselines, and more quality usually costs time or money. Fistron doesn't break that triangle. It removes the waste inside it: tests that add no evidence, flaky reruns, failures waiting for the right person, test plans assembled by hand."
   paragraphs:
     - "Fewer tests, same evidence. Every test that doesn't run for a change has a recorded reason. Flaky tests are quarantined, not deleted. The full suite still runs on a schedule, to catch what selection would have missed."
-    - "A saving counts only if quality holds. Fistron records your baseline first, and reports change failure rate and escaped defects next to every saving."
+    - "A saving counts only if quality holds. Fistron records your baseline first and tracks change failure rate and escaped defects. For AI investigations, selecting relevant log excerpts can reduce the computation and energy needed to process the input. Check the diagnosis against the cited lines."
     - "Time taken back goes to what your customers pay for. Velocity is measured, never promised: lead time, deployment frequency and the share of merged changes that are new work, from your own CI and repository data. Never story points."
   note: "Test plans and the delivery baseline, velocity included, work today. Evidence selection, flaky quarantine and the Suite Health audit run in shadow mode on Fistron's own repositories: they record what they would do, nothing is skipped, quarantined or removed yet. No savings figures yet; pilots must measure them against quality guardrails."
   quip: "Tests that add no evidence. Out."
