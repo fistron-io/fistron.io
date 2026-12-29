@@ -250,7 +250,7 @@
   short: "Developers build it. Fistron turns it into a test story, then into a test. For every feature, Fistron writes from the code what must at least work, the developer confirms it, and QE gets it automated."
   card: "Fistron writes from the code what must at least work. The developer confirms it, QE gets a test."
   capability: happy-path-story
-  stage: "Fistron drafts the story from a change and its ticket. Once you confirm it, Fistron proposes a test using your suite's steps and lists what to check by hand. We verified this workflow on a sample project and a public end-to-end suite. In both, the test caught a deliberately broken feature."
+  stage: "Fistron drafts a story from a change and its ticket. Edit the steps and confirm them. For a documented field edit or search, ask project chat to propose a test using your suite's steps. Review the patch and approve one Jenkins run in your own test environment or a temporary environment on your worker. Check each scenario and the cleanup result in the same chat."
   problem: "The developer knows what the feature should do. The tester gets a diff and a ticket and has to guess. The first test of a new feature is written late, from scratch, and sometimes tests something else than what was built."
   gets:
     - "A happy path story written by Fistron from what the developer built and its ticket: what the feature does, what must be in place, the steps and what should happen. In plain words, no special syntax."
