@@ -22,6 +22,9 @@ const effective = effectiveDay(page.data.effective);
   <Section>
     <div class="layout">
       <article class="legal-text">
+        {["terms", "refund", "privacy", "sub-processors"].includes(page.id) && (
+          <p role="note">Online card payments are currently unavailable. The <a href="/checkout/">checkout page</a> does not load a payment provider. For an invoice, <a href="/contact/">contact us</a>.</p>
+        )}
         {
           page.data.draft ? (
             <p class="state draft" role="note">

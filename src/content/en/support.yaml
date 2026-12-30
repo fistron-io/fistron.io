@@ -27,7 +27,7 @@
 - id: payment
   part: channel
   title: "A refund or a receipt"
-  text: "Paid by card: Paddle, which took the payment, handles the refund and the receipt at paddle.net. Paid by invoice: write to us."
+  text: "For an invoice, contact us. For a previous card purchase, use the support link on your receipt."
   links:
     - { label: "Refund Policy", href: "/legal/refund/" }
 - id: security
