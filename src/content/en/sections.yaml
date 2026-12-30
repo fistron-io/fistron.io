@@ -427,7 +427,7 @@ pricingPage:
   note: "Prices are + VAT and yearly, set in your contract. Features marked planned are not yet available."
   caption: "Software add-ons"
   # every card bought by card says what it is (the founder's brief of 2026-12-04)
-  bought: "Bought by card through Paddle (Merchant of Record): a software licence."
+  bought: "Software licence. Online card payments are unavailable."
 
 # Services on /pricing/ (the founder's brief of 2026-12-04): by contract and invoice only
 pricingServices:
@@ -444,8 +444,7 @@ pricingWays:
   title: "Two ways in"
   intro: "Try Fistron on your own code for 30 days, or, as a startup, run your team on it for a year."
   caption: "The plans"
-  # every price in EUR (the founder, 2026-12-03): Paddle's checkout may convert it
-  note: "Prices are in EUR. Individual and Team are bought by card through Paddle, whose checkout may show and charge them in your country's currency, converted at Paddle's rate. Business and Enterprise are invoiced in EUR."
+  note: "Prices are in EUR. Contact us for an invoice for Individual or Team. Business and Enterprise are invoiced in EUR."
 
 startupsPage:
   title: "Fistron for Startups"
@@ -485,7 +484,7 @@ pricingHow:
 # computes them from plans.json, in EUR), the monthly count
 # and what a change of it does, monthly and yearly; Terms section 6 says the same
 pricingTeam:
-  title: "What a team pays by card"
+  title: "How Team pricing works"
   intro: "The price per active committer × your active committers, at least 3: monthly, or yearly at 20 % less."
   caption: "Active committers"
   groups:
@@ -495,7 +494,7 @@ pricingTeam:
     - "You give the number of active committers when you buy Team. From then on Fistron counts them once a month, in your projects' repositories: people with at least one commit, not a merge, in the last 90 days."
     - "When the count goes up: paid monthly, your next payment is for the number counted; paid yearly, the active committers above those you paid for are charged at once, pro rata for the rest of your year."
     - "When the count goes down: paid monthly, your next payment is for the number counted, at least 3; paid yearly, nothing is refunded, and your renewal is for the number counted, at least 3."
-    - "Prices are in EUR and + VAT: Paddle, our reseller, adds your country's VAT or sales tax at checkout. Its checkout finds your country, lets you change it, and may show and charge the price in your country's currency, converted at Paddle's rate."
+    - "Prices exclude VAT. Contact us to confirm the amount for your team before ordering."
   note: "Your organisation's Licence page shows the total before you pay, and after each count your next payment."
 
 pricingModels:
